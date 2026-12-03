@@ -1,4 +1,4 @@
-export const SITE_URL = process.env.BETTER_AUTH_URL ?? "https://www.tippy.cash";
+export const SITE_URL = process.env.BETTER_AUTH_URL ?? "https://tippy.cash";
 
 export function isProductionSite(): boolean {
   return (

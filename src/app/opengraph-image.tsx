@@ -64,7 +64,7 @@ export default function Image() {
             marginTop: 28,
             color: brand.lilac,
           }}>
-          www.tippy.cash
+          tippy.cash
         </div>
       </div>
     ),
