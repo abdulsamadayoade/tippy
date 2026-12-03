@@ -4,6 +4,7 @@ import { cn } from "@/lib/cn";
 import { useMenuState } from "@/hooks/use-menu-state";
 import { CheckIcon } from "@/components/icons/check";
 import { ChevronDownIcon } from "@/components/icons/chevron-down";
+import { Dropdown } from "@/components/ui/dropdown";
 import { PERIOD_LABELS, PERIOD_OPTIONS } from "../data";
 import type { PeriodMenuProps, TipPeriod } from "../types";
 
@@ -25,20 +26,16 @@ export function PeriodMenu({ period, onPeriodChange }: PeriodMenuProps) {
         aria-label="Change tips period"
         aria-haspopup="menu"
         aria-expanded={state === "open"}
+        data-cuelume-toggle="tick"
         onClick={toggle}>
         {PERIOD_LABELS[period]}
-        <ChevronDownIcon className="size-3.5" aria-hidden="true" />
+        <ChevronDownIcon className="size-4" aria-hidden="true" />
       </button>
 
-      <div
-        role="menu"
+      <Dropdown
         aria-label="Tips period"
-        inert={state === "closed"}
-        className={cn(
-          "t-dropdown absolute top-full left-0 z-30 mt-1.5 min-w-40 rounded-2xl border border-line bg-white p-1 text-left normal-case shadow-[0_16px_44px_-16px_rgba(41,41,41,0.32)]",
-          state === "open" && "is-open",
-          state === "closing" && "is-closing",
-        )}>
+        state={state}
+        className="absolute top-full left-0 z-30 mt-1.5 min-w-40 rounded-2xl bg-menu-bg p-1 text-left normal-case shadow-menu">
         {PERIOD_OPTIONS.map(({ value, label }) => {
           const selected = value === period;
 
@@ -52,15 +49,14 @@ export function PeriodMenu({ period, onPeriodChange }: PeriodMenuProps) {
               role="menuitemradio"
               type="button"
               aria-checked={selected}
+              data-cuelume-toggle="tick"
               onClick={() => select(value)}>
               {label}
-              {selected ? (
-                <CheckIcon className="size-4 stroke-2" aria-hidden="true" />
-              ) : null}
+              {selected && <CheckIcon className="size-4" aria-hidden="true" />}
             </button>
           );
         })}
-      </div>
+      </Dropdown>
     </div>
   );
 }

@@ -4,6 +4,7 @@ const USERNAME_MAX_LENGTH = 30;
 const BIO_MAX_LENGTH = 160;
 
 const RESERVED_USERNAMES = [
+  "about",
   "admin",
   "api",
   "app",
@@ -15,8 +16,10 @@ const RESERVED_USERNAMES = [
   "overview",
   "payouts",
   "privacy",
+  "refunds",
   "register",
   "settings",
+  "status",
   "support",
   "terms",
   "tippy",

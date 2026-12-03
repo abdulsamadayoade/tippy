@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { play } from "cuelume";
 import { CheckIcon } from "@/components/icons/check";
 import { CopyIcon } from "@/components/icons/copy";
 
@@ -24,6 +25,7 @@ export function ShareLinkCard({ username }: { username: string }) {
       textArea.remove();
     }
 
+    play("success", { volume: 0.6 });
     setCopied(true);
     window.clearTimeout(copyTimer.current);
     copyTimer.current = window.setTimeout(() => setCopied(false), 1600);
@@ -34,7 +36,7 @@ export function ShareLinkCard({ username }: { username: string }) {
   }, []);
 
   return (
-    <article className="mt-3 flex flex-wrap items-center justify-between gap-3.5 rounded-surface bg-white px-4.5 py-4 shadow-surface">
+    <article className="mt-3 flex flex-wrap items-center justify-between gap-3.5 rounded-surface bg-card-bg px-4.5 py-4 shadow-surface">
       <div>
         <span className="block text-ui-sm text-muted-text">
           Share your tip link
@@ -46,11 +48,12 @@ export function ShareLinkCard({ username }: { username: string }) {
       <button
         className="major-button inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-2.5 py-1 text-ui-sm font-medium text-white transition-[background-color,transform] duration-150 active:scale-[0.985]"
         type="button"
+        data-cuelume-press=""
         onClick={copyTipLink}>
         {copied ? (
-          <CheckIcon className="size-3.5 stroke-2" />
+          <CheckIcon className="size-4" />
         ) : (
-          <CopyIcon className="size-3.5 stroke-2" />
+          <CopyIcon className="size-4" />
         )}
         {copied ? "Link copied" : "Copy link"}
       </button>

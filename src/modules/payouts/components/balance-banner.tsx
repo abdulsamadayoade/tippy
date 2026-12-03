@@ -1,10 +1,12 @@
 import { CheckIcon } from "@/components/icons/check";
-import { BankBuildingIcon } from "@/components/icons/bank-building";
+import { PayoutsIcon } from "@/components/icons/payouts";
+import { MINIMUM_WITHDRAWAL } from "@/data/constants";
 import { formatDate, formatNaira, getNextPayoutDate } from "@/lib/utils";
 import type { BalanceBannerProps } from "../types";
 
 export function BalanceBanner({
   total,
+  blockedReason,
   hasAccount,
   autoPayout,
   canWithdraw,
@@ -27,30 +29,38 @@ export function BalanceBanner({
           {formatNaira(total)}
         </strong>
         <small className="mt-2.5 block text-xs text-white/50">
-          {hasAccount && autoPayout
-            ? `Next automatic payout · ${nextPayoutDate}`
-            : "Automatic payouts are off"}
+          {blockedReason
+            ? blockedReason
+            : hasAccount && autoPayout
+              ? `Next automatic payout · ${nextPayoutDate} · min ${formatNaira(MINIMUM_WITHDRAWAL)}`
+              : `Automatic payouts are off · min ${formatNaira(MINIMUM_WITHDRAWAL)}`}
         </small>
       </div>
-      {hasAccount ? (
+      {hasAccount && (
         <button
-          className="major-button major-button-light inline-flex cursor-pointer items-center gap-1.75 rounded-full bg-white px-3.5 py-2 text-ui-sm font-medium text-main-heading transition-transform duration-100 active:scale-[0.98] disabled:cursor-default disabled:opacity-70"
+          className="major-button text-[#292929] major-button-light inline-flex cursor-pointer items-center gap-1.75 rounded-full bg-white px-3.5 py-2 text-ui-sm font-medium transition-transform duration-100 active:scale-[0.98] disabled:cursor-default disabled:opacity-70"
           type="button"
           data-no-hover
+          data-cuelume-press=""
+          data-cuelume-release=""
           disabled={!canWithdraw}
           onClick={onWithdraw}>
           {withdrawalRequested ? (
-            <CheckIcon className="size-4 stroke-2" />
+            <CheckIcon className="size-4" />
           ) : (
-            <BankBuildingIcon className="size-4" />
+            <PayoutsIcon className="size-4" />
           )}
           {withdrawalRequested
             ? "Withdrawal pending"
-            : total
-              ? "Withdraw now"
-              : "No balance yet"}
+            : blockedReason
+              ? "Withdrawals paused"
+              : canWithdraw
+                ? "Withdraw now"
+                : total
+                  ? `${formatNaira(MINIMUM_WITHDRAWAL - total)} to go`
+                  : "No balance"}
         </button>
-      ) : null}
+      )}
     </article>
   );
 }

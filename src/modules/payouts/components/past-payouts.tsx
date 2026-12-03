@@ -1,18 +1,7 @@
 import { cn } from "@/lib/cn";
 import { formatDate, formatNaira } from "@/lib/utils";
-import type { PayoutStatus } from "@/types";
+import { STATUS_CHIPS } from "../data";
 import type { PastPayoutsProps } from "../types";
-
-const STATUS_CHIPS: Record<PayoutStatus, { label: string; className: string }> =
-  {
-    paid: { label: "Paid", className: "bg-success-soft text-success" },
-    pending: { label: "Pending", className: "bg-warning-soft text-warning" },
-    processing: {
-      label: "Processing",
-      className: "bg-warning-soft text-warning",
-    },
-    failed: { label: "Failed", className: "bg-danger-soft text-danger" },
-  };
 
 export function PastPayouts({ payouts }: PastPayoutsProps) {
   return (
@@ -22,7 +11,7 @@ export function PastPayouts({ payouts }: PastPayoutsProps) {
         id="payout-history-heading">
         Past payouts
       </h2>
-      <div className="mt-3 flex flex-col rounded-surface bg-white p-1 shadow-surface">
+      <div className="mt-3 flex flex-col rounded-surface bg-card-bg p-1 shadow-surface">
         {payouts.length === 0 ? (
           <p className="px-4 py-8 text-center text-muted-text">
             No payouts yet — your withdrawals will show up here.
@@ -52,6 +41,9 @@ export function PastPayouts({ payouts }: PastPayoutsProps) {
                 </span>
                 <strong className="text-right text-base font-medium whitespace-nowrap text-main-heading max-phone:col-start-2 max-phone:row-span-2 max-phone:row-start-1">
                   {formatNaira(payout.amount)}
+                  <span className="block text-xs font-normal text-muted-text">
+                    Transfer fee {formatNaira(payout.creatorFeeAmount)}
+                  </span>
                 </strong>
               </article>
             );

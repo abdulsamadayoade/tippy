@@ -2,56 +2,12 @@
 
 import { redirect } from "next/navigation";
 import { eq } from "drizzle-orm";
-import { put } from "@vercel/blob";
-import { z } from "zod";
 import { db } from "@/lib/db";
 import { creator } from "@/lib/db/schema";
+import { deleteAvatarBlob, processAndUploadAvatar } from "@/lib/avatar";
 import { getSessionCreator } from "@/lib/session";
-import {
-  BIO_MAX_LENGTH,
-  RESERVED_USERNAMES,
-  USERNAME_MAX_LENGTH,
-  USERNAME_MIN_LENGTH,
-  USERNAME_PATTERN,
-} from "./data";
+import { onboardingSchema, usernameSchema } from "./schema";
 import type { OnboardingError } from "./types";
-
-const MAX_PHOTO_BYTES = 4 * 1024 * 1024;
-
-const usernameSchema = z
-  .string()
-  .trim()
-  .min(
-    USERNAME_MIN_LENGTH,
-    `Your username needs at least ${USERNAME_MIN_LENGTH} characters.`,
-  )
-  .max(
-    USERNAME_MAX_LENGTH,
-    `Your username can’t be longer than ${USERNAME_MAX_LENGTH} characters.`,
-  )
-  .regex(USERNAME_PATTERN, "Only letters, numbers, and underscores.")
-  .transform((value) => value.toLowerCase())
-  .refine(
-    (value) => !RESERVED_USERNAMES.includes(value),
-    "That username isn’t available.",
-  );
-
-const onboardingSchema = z.object({
-  username: usernameSchema,
-  displayName: z
-    .string()
-    .trim()
-    .min(1, "Enter your display name.")
-    .max(50, "Your display name can’t be longer than 50 characters."),
-  categoryId: z.uuid("Pick a category from the list."),
-  bio: z
-    .string()
-    .trim()
-    .max(
-      BIO_MAX_LENGTH,
-      `Your bio can’t be longer than ${BIO_MAX_LENGTH} characters.`,
-    ),
-});
 
 function pgErrorCode(error: unknown): string | undefined {
   if (typeof error !== "object" || error === null) return undefined;
@@ -112,29 +68,11 @@ export async function completeOnboarding(
   const photo = formData.get("photo");
 
   if (photo instanceof File && photo.size > 0) {
-    if (!photo.type.startsWith("image/")) {
-      return {
-        error: {
-          field: "form",
-          message: "Your profile photo must be an image.",
-        },
-      };
+    const uploaded = await processAndUploadAvatar(photo, session.user.id);
+    if (!uploaded.ok) {
+      return { error: { field: "form", message: uploaded.error } };
     }
-    if (photo.size > MAX_PHOTO_BYTES) {
-      return {
-        error: {
-          field: "form",
-          message: "Your profile photo must be 4MB or smaller.",
-        },
-      };
-    }
-
-    const blob = await put(`avatars/${session.user.id}`, photo, {
-      access: "public",
-      addRandomSuffix: true,
-      contentType: photo.type,
-    });
-    avatarUrl = blob.url;
+    avatarUrl = uploaded.url;
   }
 
   try {
@@ -147,6 +85,8 @@ export async function completeOnboarding(
       avatarUrl,
     });
   } catch (error) {
+    // The blob was uploaded before the insert; don't orphan it.
+    await deleteAvatarBlob(avatarUrl);
     if (pgErrorCode(error) === "23505") {
       return {
         error: { field: "username", message: "That username is taken." },

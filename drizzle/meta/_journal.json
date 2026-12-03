@@ -36,6 +36,90 @@
       "when": 1784619193997,
       "tag": "0004_flippant_deathstrike",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1787542932617,
+      "tag": "0005_fresh_ted_forrester",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1787577546941,
+      "tag": "0006_needy_abomination",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1787674778749,
+      "tag": "0007_famous_avengers",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1787678961779,
+      "tag": "0008_fixed_revanche",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1787679098412,
+      "tag": "0009_stormy_wind_dancer",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1787679280898,
+      "tag": "0010_dusty_cammi",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1787699115487,
+      "tag": "0011_polite_famine",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1788660296469,
+      "tag": "0012_cool_tusk",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1788662420127,
+      "tag": "0013_marvelous_boom_boom",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1789074878834,
+      "tag": "0014_payout_identity_and_fees",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1789870391977,
+      "tag": "0015_drop_verification_consent_version",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1789872973227,
+      "tag": "0016_restrict_money_deletes_rename_creator_fee",
+      "breakpoints": true
     }
   ]
 }

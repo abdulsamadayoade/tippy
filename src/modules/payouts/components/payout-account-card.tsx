@@ -8,8 +8,11 @@ import {
   useTransition,
   type SubmitEvent,
 } from "react";
+import { play } from "cuelume";
 import { TrashIcon } from "@/components/icons/trash";
 import { PlusIcon } from "@/components/icons/plus";
+import { CheckIcon } from "@/components/icons/check";
+import { BankBuildingIcon } from "@/components/icons/bank-building";
 import { Modal } from "@/components/ui/modal";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
@@ -23,14 +26,9 @@ import {
   savePayoutAccount,
   setAutoPayout,
 } from "../actions";
+import { EMPTY_PAYOUT_FORM } from "../data";
 import type { BankAccount } from "@/types";
 import type { FormErrors, FormMode, PayoutAccountCardProps } from "../types";
-
-const EMPTY_FORM: BankAccount = {
-  bank: "",
-  accountName: "",
-  accountNumber: "",
-};
 
 function validate(values: BankAccount): FormErrors {
   const errors: FormErrors = {};
@@ -41,25 +39,25 @@ function validate(values: BankAccount): FormErrors {
     errors.accountNumber = `Enter your ${ACCOUNT_NUMBER_LENGTH}-digit account number.`;
   }
 
-  if (values.accountName.trim().length < 2) {
-    errors.accountName = "Enter the account holder’s name.";
-  }
-
   return errors;
 }
 
 export function PayoutAccountCard({
   account,
   autoPayout,
+  automaticPayoutBlocked,
+  identityVerified,
 }: PayoutAccountCardProps) {
   const [formOpen, setFormOpen] = useState(false);
   const [formMode, setFormMode] = useState<FormMode>("add");
   const [deleteOpen, setDeleteOpen] = useState(false);
-  const [values, setValues] = useState<BankAccount>(EMPTY_FORM);
+  const [values, setValues] = useState<BankAccount>(EMPTY_PAYOUT_FORM);
   const [submitAttempted, setSubmitAttempted] = useState(false);
   const [serverErrors, setServerErrors] = useState<FormErrors>({});
   const [saving, setSaving] = useState(false);
   const [removing, setRemoving] = useState(false);
+  const [removeError, setRemoveError] = useState("");
+
   // Holds the optimistic switch value until the action's revalidated props
   // land, so the switch never flashes back to the stale value; reverts
   // automatically if the action fails.
@@ -79,7 +77,7 @@ export function PayoutAccountCard({
 
   function openAdd() {
     setFormMode("add");
-    setValues(EMPTY_FORM);
+    setValues(EMPTY_PAYOUT_FORM);
     setSubmitAttempted(false);
     setServerErrors({});
     setFormOpen(true);
@@ -104,23 +102,29 @@ export function PayoutAccountCard({
     const result = await savePayoutAccount({
       bank: values.bank,
       accountNumber: values.accountNumber,
-      accountName: values.accountName.trim(),
     });
     setSaving(false);
 
     if (result.errors) {
+      play("error");
       setServerErrors(result.errors);
       return;
     }
 
+    play("success");
     setFormOpen(false);
   }
 
   async function confirmDelete() {
     if (removing) return;
     setRemoving(true);
-    await removePayoutAccount();
+    const result = await removePayoutAccount();
     setRemoving(false);
+    if (result.error) {
+      play("error");
+      setRemoveError(result.error);
+      return;
+    }
     setDeleteOpen(false);
   }
 
@@ -134,11 +138,12 @@ export function PayoutAccountCard({
 
   return (
     <>
-      <article className="mt-4 rounded-surface bg-white shadow-surface">
+      <article className="mt-4 rounded-surface bg-card-bg shadow-surface">
         {account ? (
           <div className="flex items-center justify-between gap-3 px-4.5 py-4">
             <div className="min-w-0">
-              <span className="block text-ui-sm text-muted-text">
+              <span className="flex items-center gap-1.5 text-ui-sm text-muted-text">
+                <BankBuildingIcon className="size-4 shrink-0" />
                 Payout account
               </span>
               <strong className="mt-0.5 block truncate text-[15px] font-medium text-main-heading">
@@ -147,12 +152,18 @@ export function PayoutAccountCard({
               </strong>
             </div>
             <div className="flex shrink-0 items-center gap-1.5">
-              <span className="rounded-full bg-success-soft px-2.5 py-1 text-xs font-medium text-success">
-                Verified
+              <span className="inline-flex items-center gap-1 rounded-full bg-success-soft px-2.5 py-1 text-xs font-medium text-success">
+                {identityVerified && (
+                  <CheckIcon className="size-4" aria-hidden="true" />
+                )}
+                {identityVerified ? "Verified" : "Name checked"}
               </span>
               <AccountMenu
                 onEdit={openEdit}
-                onRemove={() => setDeleteOpen(true)}
+                onRemove={() => {
+                  setRemoveError("");
+                  setDeleteOpen(true);
+                }}
               />
             </div>
           </div>
@@ -171,7 +182,7 @@ export function PayoutAccountCard({
           </div>
         )}
 
-        <div className="flex items-center justify-between gap-3 border-t border-line px-4.5 py-4">
+        <div className="flex items-center justify-between gap-3 border-t border-divider px-4.5 py-4">
           <div className="min-w-0">
             <span className="block text-ui-sm text-muted-text">
               Automatic payout
@@ -180,7 +191,9 @@ export function PayoutAccountCard({
               {!account
                 ? "Add an account to enable"
                 : autoPayoutShown
-                  ? "Every Friday · automatic"
+                  ? automaticPayoutBlocked
+                    ? "On · paused for now"
+                    : "Every Friday · automatic"
                   : "Off · withdraw manually"}
             </strong>
           </div>
@@ -200,7 +213,7 @@ export function PayoutAccountCard({
         labelledBy={`${uid}-form-title`}
         describedBy={`${uid}-form-desc`}
         initialFocusRef={bankFieldRef}
-        className="w-full max-w-105 rounded-[20px] bg-white p-5.5 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.4)]">
+        className="w-full max-w-105 rounded-[20px] bg-card-bg p-5.5 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.4)]">
         <h2
           className="text-xl font-medium tracking-display text-main-heading"
           id={`${uid}-form-title`}>
@@ -258,23 +271,10 @@ export function PayoutAccountCard({
             }
           />
 
-          <TextInput
-            id={`${uid}-name`}
-            label="Account name"
-            controlClassName="min-h-12"
-            type="text"
-            autoComplete="off"
-            placeholder="Name on the account"
-            maxLength={80}
-            value={values.accountName}
-            error={errors.accountName}
-            onChange={(event) =>
-              setValues((current) => ({
-                ...current,
-                accountName: event.target.value,
-              }))
-            }
-          />
+          <p className="text-xs text-muted-text">
+            We&apos;ll look up the account holder&apos;s name with your bank.
+            Changing this account requires a new identity check.
+          </p>
 
           <div className="mt-1.5 grid grid-cols-2 gap-2.5">
             <Button
@@ -302,11 +302,11 @@ export function PayoutAccountCard({
         labelledBy={`${uid}-delete-title`}
         describedBy={`${uid}-delete-desc`}
         initialFocusRef={cancelDeleteRef}
-        className="w-full max-w-95 rounded-[20px] bg-white p-5.5 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.4)]">
+        className="w-full max-w-95 rounded-[20px] bg-card-bg p-5.5 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.4)]">
         <span
-          className="mx-auto flex size-12 items-center justify-center rounded-full bg-danger-soft text-danger"
+          className="mx-auto flex size-12 items-center justify-center rounded-full bg-danger-soft dark:bg-danger dark:text-danger-soft text-danger"
           aria-hidden="true">
-          <TrashIcon className="size-5" />
+          <TrashIcon size={24} />
         </span>
         <h2
           className="mt-4 text-center text-xl font-medium tracking-display text-main-heading"
@@ -320,6 +320,11 @@ export function PayoutAccountCard({
           at any time.
         </p>
 
+        {removeError && (
+          <p role="alert" className="mt-3 text-xs text-danger">
+            {removeError}
+          </p>
+        )}
         <div className="mt-5 grid grid-cols-2 gap-2.5">
           <Button
             ref={cancelDeleteRef}
@@ -332,6 +337,8 @@ export function PayoutAccountCard({
           <button
             className="major-button major-button-danger inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full bg-danger px-4 py-3 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-70"
             type="button"
+            data-cuelume-press=""
+            data-cuelume-release=""
             disabled={removing}
             onClick={confirmDelete}>
             {removing ? "Removing…" : "Remove"}

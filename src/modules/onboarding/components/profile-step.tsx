@@ -44,7 +44,7 @@ export function ProfileStep({
 
       <form className="mt-8" noValidate onSubmit={submit}>
         <div className="flex items-center gap-4">
-          <span className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-main-heading text-xl font-medium text-white">
+          <span className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-main-heading text-xl font-medium text-white dark:text-primary">
             {photoUrl ? (
               /* eslint-disable-next-line @next/next/no-img-element*/
               <img
@@ -72,7 +72,7 @@ export function ProfileStep({
             ref={photoInputRef}
             className="sr-only"
             type="file"
-            accept="image/*"
+            accept="image/jpeg,image/png,image/webp"
             aria-label="Add a profile photo"
             onChange={(event) => onPhotoChange(event.target.files?.[0])}
           />
@@ -124,15 +124,15 @@ export function ProfileStep({
           />
         </div>
 
-        {formError ? (
+        {formError && (
           <div className="mt-5">
             <ErrorMessage>{formError}</ErrorMessage>
           </div>
-        ) : null}
+        )}
 
         <div className="mt-7 flex gap-3">
           <Button variant="secondary" className="px-5" onClick={onBack}>
-            <ArrowLeftIcon className="size-4.5" aria-hidden="true" />
+            <ArrowLeftIcon className="size-5" aria-hidden="true" />
             Back
           </Button>
           <Button

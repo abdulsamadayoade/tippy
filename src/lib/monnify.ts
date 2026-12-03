@@ -1,3 +1,12 @@
+import { parseProviderFee } from "./payout-fees";
+import { getPayoutEnvironment } from "./payout-config";
+import {
+  isFullIdentityMatch,
+  simulateVerification,
+  type VerificationResult,
+} from "./identity-verification";
+import { reportError } from "@/lib/monitoring";
+
 const SANDBOX_BASE_URL = "https://sandbox.monnify.com";
 
 type MonnifyEnvelope<Body> = {
@@ -15,6 +24,7 @@ type MonnifyQueryResponse = MonnifyEnvelope<{
   paymentStatus?: string;
   amountPaid?: number;
   totalPayable?: number;
+  settlementAmount?: number;
   transactionReference?: string;
   paymentReference?: string;
   paidOn?: string | null;
@@ -24,6 +34,8 @@ type MonnifyQueryResponse = MonnifyEnvelope<{
 export type MonnifyTransaction = {
   paymentStatus: string;
   amountPaid: number;
+  settlementAmount: number | null;
+  totalPayable: number | null;
   transactionReference: string;
   paymentReference: string;
   paidOn: string | null;
@@ -40,12 +52,14 @@ export type MonnifyTransfer = {
   reference: string;
   status: string;
   amount: number;
+  providerFeeAmount: number | null;
   completedOn: string | null;
 };
 
 export type MonnifyTransferOutcome = {
   status: "SUCCESS" | "PENDING" | "FAILED" | "OTP_REQUIRED";
   providerReference: string | null;
+  providerFeeAmount: number | null;
   failureReason: string | null;
 };
 
@@ -66,13 +80,12 @@ export function getMonnifyConfig() {
   };
 }
 
-/** The merchant wallet transfers are funded from (Monnify dashboard → Wallet). */
 export function getMonnifySourceAccount() {
   return requiredEnv("MONNIFY_SOURCE_ACCOUNT_NUMBER");
 }
 
 export function isMonnifySandbox() {
-  return getMonnifyConfig().baseUrl.includes("sandbox");
+  return getPayoutEnvironment() === "sandbox";
 }
 
 let cachedToken: { value: string; expiresAt: number } | null = null;
@@ -91,14 +104,31 @@ async function getAccessToken() {
   });
 
   if (!response.ok) {
-    throw new Error(`Monnify authentication failed (${response.status}).`);
+    const error = new Error(
+      `Monnify authentication failed (${response.status}).`,
+    );
+    reportError(error, {
+      category: "monnify.auth",
+      tags: {
+        httpStatus: response.status,
+        monnifyEnv: baseUrl.includes("sandbox") ? "sandbox" : "live",
+      },
+      fingerprint: ["monnify-auth-failure"],
+    });
+    throw error;
   }
 
   const payload = (await response.json()) as MonnifyAuthResponse;
   const token = payload.responseBody?.accessToken;
 
   if (!payload.requestSuccessful || !token) {
-    throw new Error("Monnify authentication returned no access token.");
+    const error = new Error("Monnify authentication returned no access token.");
+    reportError(error, {
+      category: "monnify.auth",
+      tags: { monnifyEnv: baseUrl.includes("sandbox") ? "sandbox" : "live" },
+      fingerprint: ["monnify-auth-failure"],
+    });
+    throw error;
   }
 
   const expiresInSeconds = payload.responseBody?.expiresIn ?? 3600;
@@ -171,6 +201,8 @@ export async function getTransactionByPaymentReference(
   return {
     paymentStatus: body.paymentStatus,
     amountPaid: body.amountPaid ?? 0,
+    settlementAmount: body.settlementAmount ?? null,
+    totalPayable: body.totalPayable ?? null,
     transactionReference: body.transactionReference,
     paymentReference: body.paymentReference,
     paidOn: body.paidOn ?? null,
@@ -184,7 +216,7 @@ export async function validateBankAccount(
 ): Promise<MonnifyResolvedAccount | null> {
   const query = `accountNumber=${encodeURIComponent(accountNumber)}&bankCode=${encodeURIComponent(bankCode)}`;
   const response = await monnifyFetch(
-    `/api/v1/disbursements/account/validate?${query}`,
+    `/api/v2/disbursements/account/validate?${query}`,
   );
 
   if (response.status >= 500) {
@@ -222,6 +254,8 @@ export async function getTransferByReference(
     reference?: string;
     status?: string;
     amount?: number;
+    fee?: number;
+    totalFee?: number;
     completedOn?: string | null;
   }>(response);
 
@@ -245,8 +279,29 @@ export async function getTransferByReference(
     reference: body.reference ?? reference,
     status: body.status,
     amount: body.amount ?? 0,
+    providerFeeAmount: parseProviderFee(body),
     completedOn: body.completedOn ?? null,
   };
+}
+
+export async function getWalletBalance(): Promise<number> {
+  const accountNumber = getMonnifySourceAccount();
+  const response = await monnifyFetch(
+    `/api/v2/disbursements/wallet-balance?accountNumber=${encodeURIComponent(accountNumber)}`,
+  );
+  const payload = await readEnvelope<{ availableBalance?: number }>(response);
+  const balance = payload?.responseBody?.availableBalance;
+
+  if (
+    !response.ok ||
+    !payload?.requestSuccessful ||
+    typeof balance !== "number"
+  ) {
+    throw new Error(
+      `Monnify wallet balance query failed (${response.status}): ${payload?.responseMessage ?? "unknown error"}`,
+    );
+  }
+  return balance;
 }
 
 export async function initiateTransfer(request: {
@@ -257,6 +312,8 @@ export async function initiateTransfer(request: {
   destinationAccountNumber: string;
   destinationAccountName: string;
 }): Promise<MonnifyTransferOutcome> {
+  if (!request.destinationAccountName.trim())
+    throw new Error("Destination account name is required.");
   const response = await monnifyFetch("/api/v2/disbursements/single", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -275,6 +332,8 @@ export async function initiateTransfer(request: {
     status?: string;
     reference?: string;
     transactionReference?: string;
+    fee?: number;
+    totalFee?: number;
   }>(response);
   const message = payload?.responseMessage ?? `HTTP ${response.status}`;
 
@@ -290,6 +349,7 @@ export async function initiateTransfer(request: {
                 ? "FAILED"
                 : "PENDING",
           providerReference: null,
+          providerFeeAmount: existing.providerFeeAmount,
           failureReason:
             existing.status === "SUCCESS"
               ? null
@@ -301,6 +361,7 @@ export async function initiateTransfer(request: {
     return {
       status: "FAILED",
       providerReference: null,
+      providerFeeAmount: null,
       failureReason: `Monnify rejected the transfer: ${message}`,
     };
   }
@@ -310,23 +371,75 @@ export async function initiateTransfer(request: {
     payload.responseBody?.transactionReference ??
     payload.responseBody?.reference ??
     null;
+  const providerFeeAmount = parseProviderFee(payload.responseBody ?? {});
 
   if (status === "PENDING_AUTHORIZATION") {
     return {
       status: "OTP_REQUIRED",
       providerReference,
+      providerFeeAmount,
       failureReason:
         "Transfer OTP authorization is enabled on the Monnify dashboard — disable 2FA for API transfers.",
     };
   }
 
   if (status === "FAILED") {
-    return { status: "FAILED", providerReference, failureReason: message };
+    return {
+      status: "FAILED",
+      providerReference,
+      providerFeeAmount,
+      failureReason: message,
+    };
   }
 
   return {
     status: status === "SUCCESS" ? "SUCCESS" : "PENDING",
     providerReference,
+    providerFeeAmount,
     failureReason: null,
   };
+}
+
+export async function verifyBvnAccount(input: {
+  bvn: string;
+  bankCode: string;
+  accountNumber: string;
+}): Promise<VerificationResult> {
+  if (!/^\d{11}$/.test(input.bvn))
+    return { status: "failed", providerReference: null };
+
+  if (getPayoutEnvironment() === "sandbox")
+    return simulateVerification(input.bvn);
+
+  try {
+    const response = await monnifyFetch("/api/v1/vas/bvn-account-match", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(input),
+      signal: AbortSignal.timeout(20_000),
+    });
+    if (!response.ok) return { status: "unavailable", providerReference: null };
+    const payload = await readEnvelope<Record<string, unknown>>(response);
+    if (!payload || !payload.requestSuccessful)
+      return { status: "unavailable", providerReference: null };
+    const body = payload.responseBody;
+    const consistent =
+      (!body?.accountNumber || body.accountNumber === input.accountNumber) &&
+      (!body?.bvn || body.bvn === input.bvn) &&
+      (!body?.bankCode || body.bankCode === input.bankCode);
+    const reference = body?.transactionReference ?? body?.reference;
+    const safeReference =
+      typeof reference === "string" &&
+      /^[A-Za-z0-9_-]{1,100}$/.test(reference) &&
+      !/\d{11}/.test(reference)
+        ? reference
+        : null;
+    return {
+      status:
+        consistent && isFullIdentityMatch(payload) ? "verified" : "failed",
+      providerReference: safeReference,
+    };
+  } catch {
+    return { status: "unavailable", providerReference: null };
+  }
 }

@@ -4,8 +4,7 @@ type Tip = {
   amount: number;
   note: string;
   anonymous: boolean;
-  initial: string;
-  shade: "strong" | "default" | "subtle";
+  avatarSeed: string;
   time: string;
   createdAt: string;
   reference: string;
@@ -46,6 +45,7 @@ type Payout = {
   id: string;
   date: string;
   amount: number;
+  creatorFeeAmount: number;
   status: PayoutStatus;
   reference: string;
 };
@@ -57,6 +57,13 @@ type BankAccount = {
   accountName: string;
   accountNumber: string;
 };
+
+type TipPreset = {
+  amount: number;
+  label: string;
+};
+
+type TipPresets = [TipPreset, TipPreset, TipPreset, TipPreset];
 
 export type {
   Tip,
@@ -71,4 +78,6 @@ export type {
   PayoutStatus,
   TipDraft,
   BankAccount,
+  TipPreset,
+  TipPresets,
 };

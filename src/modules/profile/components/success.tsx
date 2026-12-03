@@ -1,4 +1,5 @@
 import { formatNaira } from "@/lib/utils";
+import { PaySuccessIcon } from "@/components/icons/pay-success";
 import { Button } from "@/components/ui/button";
 import type { SuccessProps } from "../types";
 
@@ -8,12 +9,13 @@ export function Success({
   checkState,
   amount,
   message,
+  receiptEmail,
   creatorName,
   reset,
 }: SuccessProps) {
   return (
     <section
-      className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-white p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-bg p-6"
       aria-labelledby="success-title">
       <canvas
         className="pointer-events-none absolute inset-0 size-full"
@@ -22,24 +24,10 @@ export function Success({
       <div className="relative max-w-95 text-center">
         <span
           ref={checkRef}
-          className="t-success-check"
+          className="group/success inline-block origin-center opacity-0 will-change-[transform,translate,opacity,filter] motion-safe:data-[state=in]:animate-success-reveal motion-reduce:opacity-100"
           data-state={checkState}
           aria-hidden="true">
-          <span className="flex size-16 items-center justify-center rounded-full bg-success text-white">
-            <svg
-              className="size-8"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round">
-              <path
-                pathLength={20}
-                d="M5 13.2592L7.58583 15.9568C8.2525 16.6523 8.58583 17.0001 9.00004 17.0001C9.41425 17.0001 9.74759 16.6523 10.4143 15.9568L19 7.00006"
-              />
-            </svg>
-          </span>
+          <PaySuccessIcon className="block size-16 overflow-visible [&_path]:[stroke-dasharray:20] [&_path]:[stroke-dashoffset:20] motion-safe:group-data-[state=in]/success:[&_path]:animate-success-draw motion-reduce:[&_path]:[stroke-dashoffset:0]" />
         </span>
 
         <h2
@@ -50,12 +38,17 @@ export function Success({
 
         <p className="mt-2 text-base leading-normal">
           Your{" "}
-          <strong className="font-semibold text-primary">
+          <strong className="font-semibold text-primary dark:text-main-heading">
             {formatNaira(amount)}
           </strong>{" "}
-          tip is on its way to {creatorName}. Thanks for the
-          support.
+          tip is on its way to {creatorName}. Thanks for the support.
         </p>
+
+        {receiptEmail && (
+          <p className="mt-1.5 text-ui-sm text-muted-text">
+            A receipt is on its way to {receiptEmail}.
+          </p>
+        )}
 
         {message.trim() && (
           <blockquote className="mt-4.5 rounded-surface bg-soft px-4 py-3.25">

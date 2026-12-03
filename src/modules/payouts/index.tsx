@@ -4,12 +4,32 @@ import { useState } from "react";
 import { BalanceBanner } from "./components/balance-banner";
 import { PastPayouts } from "./components/past-payouts";
 import { PayoutAccountCard } from "./components/payout-account-card";
+import { IdentityCard } from "./components/identity-card";
 import { WithdrawModal } from "./components/withdraw-modal";
+import { MINIMUM_WITHDRAWAL } from "@/data/constants";
 import type { PayoutsProps } from "./types";
 
-export function Payouts({ balance, account, autoPayout, payouts }: PayoutsProps) {
+export function Payouts({
+  balance,
+  account,
+  autoPayout,
+  payouts,
+  identityVerified,
+  environment,
+  destination,
+  payoutBlockReason,
+}: PayoutsProps) {
   const [withdrawOpen, setWithdrawOpen] = useState(false);
-  const canWithdraw = balance > 0 && Boolean(account);
+
+  const destinationKey = `${destination?.id ?? "none"}:${destination?.revision ?? 0}:${environment}`;
+  const blockedReason =
+    payoutBlockReason ??
+    (account && !identityVerified
+      ? "Verify your identity to enable withdrawals."
+      : null);
+
+  const canWithdraw =
+    balance >= MINIMUM_WITHDRAWAL && Boolean(account) && !blockedReason;
   const hasReservedWithdrawal = payouts.some(
     ({ status }) => status === "pending" || status === "processing",
   );
@@ -29,6 +49,7 @@ export function Payouts({ balance, account, autoPayout, payouts }: PayoutsProps)
       </p>
 
       <BalanceBanner
+        blockedReason={blockedReason}
         total={balance}
         hasAccount={Boolean(account)}
         autoPayout={autoPayout}
@@ -37,15 +58,25 @@ export function Payouts({ balance, account, autoPayout, payouts }: PayoutsProps)
         onWithdraw={openWithdraw}
       />
 
-      <PayoutAccountCard account={account} autoPayout={autoPayout} />
+      <PayoutAccountCard
+        account={account}
+        autoPayout={autoPayout}
+        automaticPayoutBlocked={Boolean(blockedReason)}
+        identityVerified={identityVerified}
+      />
+
+      {account && !identityVerified && <IdentityCard key={destinationKey} />}
 
       <PastPayouts payouts={payouts} />
 
       <WithdrawModal
+        key={destinationKey}
         open={withdrawOpen}
         onClose={() => setWithdrawOpen(false)}
         balance={balance}
         account={account}
+        destination={destination}
+        environment={environment}
       />
     </section>
   );
