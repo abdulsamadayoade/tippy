@@ -22,13 +22,13 @@ export function BalanceBanner({
   return (
     <article className="creator-banner-grid mt-5 flex flex-wrap items-end justify-between gap-4 rounded-[18px] bg-primary p-6 text-white max-phone:p-5">
       <div>
-        <p className="text-xs font-medium tracking-label text-white/55 uppercase">
+        <p className="text-xs font-medium tracking-label text-white/70 uppercase">
           Available balance
         </p>
         <strong className="mt-2.5 block text-2xl font-medium tracking-display">
           {formatNaira(total)}
         </strong>
-        <small className="mt-2.5 block text-xs text-white/50">
+        <small className="mt-2.5 block text-xs text-white/70">
           {blockedReason
             ? blockedReason
             : hasAccount && autoPayout

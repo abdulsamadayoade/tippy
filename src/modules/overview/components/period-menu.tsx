@@ -22,7 +22,7 @@ export function PeriodMenu({ period, onPeriodChange }: PeriodMenuProps) {
     <div ref={containerRef} className="relative">
       <button
         ref={triggerRef}
-        className="relative flex cursor-pointer items-center gap-1 text-xs font-medium tracking-label text-white/55 uppercase transition-colors duration-150 hover:text-white/85 max-sm:after:absolute max-sm:after:-inset-x-2 max-sm:after:-inset-y-3.5"
+        className="relative flex cursor-pointer items-center gap-1 text-xs font-medium tracking-label text-white/70 uppercase transition-colors duration-150 hover:text-white max-sm:after:absolute max-sm:after:-inset-x-2 max-sm:after:-inset-y-3.5"
         type="button"
         aria-label="Change tips period"
         aria-haspopup="menu"

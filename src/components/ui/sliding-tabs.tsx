@@ -124,7 +124,7 @@ export function SlidingTabs<Value extends string>({
               else tabRefs.current.delete(option.value);
             }}
             id={`${idPrefix}-${option.value}-tab`}
-            className="relative z-1 h-7.5 cursor-pointer appearance-none rounded-pill bg-transparent px-3 pt-1.5 pb-1 text-center whitespace-nowrap text-pill-inactive-text transition-colors duration-250 ease-(--ease-smooth) hover:text-main-heading aria-selected:text-pill-active-text motion-reduce:transition-none"
+            className="relative z-1 h-7.5 cursor-pointer appearance-none rounded-pill bg-transparent px-3 pt-1.5 pb-1 text-center whitespace-nowrap text-pill-inactive-text transition-colors duration-250 ease-(--ease-smooth) hover:text-main-heading aria-selected:text-pill-active-text motion-reduce:transition-none max-sm:after:absolute max-sm:after:inset-x-0 max-sm:after:-inset-y-1.75"
             key={option.value}
             type="button"
             role="tab"
