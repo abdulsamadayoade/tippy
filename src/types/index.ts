@@ -30,7 +30,7 @@ type TipSummary = {
   supporters: number;
 };
 
-type TipPeriod = "day" | "week" | "month" | "year";
+type TipPeriod = "day" | "week" | "month" | "year" | "all";
 
 type TipPeriodTotals = Record<TipPeriod, { total: number; count: number }>;
 

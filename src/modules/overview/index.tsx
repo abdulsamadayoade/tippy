@@ -18,7 +18,7 @@ export function Overview({
   periodTotals,
   automaticPayoutActive,
 }: OverviewProps) {
-  const [period, setPeriod] = useState<TipPeriod>("month");
+  const [period, setPeriod] = useState<TipPeriod>(periodTotals.month.count > 0 ? "month" : "all");
   const periodSummary = periodTotals[period];
 
   return (
