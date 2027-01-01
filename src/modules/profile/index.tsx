@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import Script from "next/script";
 import { play } from "cuelume";
 import { cn } from "@/lib/cn";
@@ -18,8 +19,10 @@ import { AmountCustom } from "@/components/ui/amount-custom";
 import { AmountPreset } from "@/components/ui/amount-preset";
 import { Header } from "./components/header";
 import { ReportPage } from "./components/report-modal";
+import { ArrowRightIcon } from "@/components/icons/arrow-right";
 import { PlusIcon } from "@/components/icons/plus";
 import { ErrorMessage } from "@/components/elements/error-message";
+import { Logo } from "@/components/elements/logo";
 import { Secured } from "@/components/elements/secured";
 import { Success } from "./components/success";
 import { TopBar } from "./components/top-bar";
@@ -37,7 +40,12 @@ async function waitForMonnify() {
   return window.MonnifySDK;
 }
 
-export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
+export function Profile({
+  creator,
+  viewerSignedIn,
+  viewerIsOwner,
+  monnify,
+}: ProfileProps) {
   const presets = resolvePresets(creator.tipPresets, creator.categoryName);
   const defaultAmount = (
     presets.find(({ suggested }) => suggested) ??
@@ -241,7 +249,7 @@ export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
         strategy="afterInteractive"
       />
       <div className="min-h-screen flex flex-col justify-between">
-        <TopBar signedIn={viewerSignedIn} />
+        {viewerIsOwner && <TopBar />}
 
         <main className="md:min-h-screen overflow-x-hidden pt-10 flex-1 flex flex-col justify-between">
           <Header creator={creator} />
@@ -376,6 +384,19 @@ export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
               )}
             </Button>
             <Secured />
+            <div
+              className="mx-auto mt-5 h-px w-16 bg-divider"
+              aria-hidden="true"
+            />
+            <Link
+              className="group mx-auto mt-2 flex min-h-11 w-fit items-center gap-1.5 px-3 text-xs text-muted-text transition-colors duration-150 hover:text-main-heading [&_span]:text-sm [&_svg]:size-4"
+              href="/">
+              {!viewerSignedIn && "Get your own page on"}
+              <Logo />
+              {!viewerSignedIn && (
+                <ArrowRightIcon className="-ml-1 size-3! -rotate-45 transition-[translate] duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" />
+              )}
+            </Link>
             <ReportPage username={creator.username} />
           </section>
 

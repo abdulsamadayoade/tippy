@@ -19,6 +19,7 @@ type MonnifyClientConfig = {
 type ProfileProps = {
   creator: PublicCreator;
   viewerSignedIn: boolean;
+  viewerIsOwner: boolean;
   monnify: MonnifyClientConfig | null;
 };
 
