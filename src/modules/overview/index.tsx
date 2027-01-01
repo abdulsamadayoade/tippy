@@ -66,7 +66,7 @@ export function Overview({
           </h2>
           {summary.count > tips.length && (
             <Link
-              className="text-ui-sm font-medium text-body-text/80 transition-colors duration-150 hover:text-main-heading"
+              className="relative text-ui-sm font-medium text-body-text/80 transition-colors duration-150 hover:text-main-heading max-sm:after:absolute max-sm:after:-inset-x-2 max-sm:after:-top-3.5 max-sm:after:-bottom-3"
               href="/tips">
               View all
             </Link>

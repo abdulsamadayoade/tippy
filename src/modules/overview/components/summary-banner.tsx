@@ -25,7 +25,7 @@ export function SummaryBanner({
       {hasPayableBalance && (
         <div className="text-right max-phone:flex max-phone:w-full max-phone:items-center max-phone:justify-between max-phone:border-t max-phone:border-white/12 max-phone:pt-3.5 max-phone:text-left">
           <div>
-            <span className="block text-xs text-white/50">
+            <span className="block text-xs text-white/70">
               {automaticPayoutActive ? "Next payout" : "Automatic payout"}
             </span>
             <strong className="mt-0.75 block text-sm font-medium max-phone:mt-0">
@@ -38,7 +38,7 @@ export function SummaryBanner({
                 : "Paused"}
             </strong>
           </div>
-          <small className="mt-2 block text-xs text-white/50 max-phone:mt-0">
+          <small className="mt-2 block text-xs text-white/70 max-phone:mt-0">
             {automaticPayoutActive ? (
               <span className="inline-flex items-center justify-end gap-1 max-phone:justify-start">
                 <span>via</span>
