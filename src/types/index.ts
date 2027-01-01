@@ -61,6 +61,7 @@ type BankAccount = {
 type TipPreset = {
   amount: number;
   label: string;
+  suggested?: boolean;
 };
 
 type TipPresets = [TipPreset, TipPreset, TipPreset, TipPreset];

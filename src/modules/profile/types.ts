@@ -62,7 +62,7 @@ type PresetLabels = [string, string, string, string];
 type ResolvedPreset = {
   amount: number;
   label: string;
-  popular: boolean;
+  suggested: boolean;
 };
 
 export type {

@@ -40,6 +40,7 @@ const presetSlotSchema = z.object({
       PRESET_LABEL_MAX_LENGTH,
       `Keep labels under ${PRESET_LABEL_MAX_LENGTH} characters.`,
     ),
+  suggested: z.boolean().optional(),
 });
 
 const presetsSchema = z
@@ -53,6 +54,10 @@ const presetsSchema = z
     (presets) =>
       new Set(presets.map(({ amount }) => amount)).size === presets.length,
     "Each preset needs a different amount.",
+  )
+  .refine(
+    (presets) => presets.filter(({ suggested }) => suggested).length <= 1,
+    "Suggest only one preset.",
   );
 
 export { profileSchema, presetsSchema };

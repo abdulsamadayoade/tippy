@@ -9,7 +9,7 @@ import { reportError } from "@/lib/monitoring";
 import { isValidEmail } from "@/modules/auth/utils";
 import { Modal } from "@/components/ui/modal";
 import { MAXIMUM_TIP, MINIMUM_TIP } from "@/data/constants";
-import { POPULAR_PRESET_INDEX, resolvePresets } from "./data";
+import { DEFAULT_SUGGESTED_INDEX, resolvePresets } from "./data";
 import { AnimatedNaira } from "./components/animated-naira";
 import { fireConfetti } from "./components/confetti";
 import { Button } from "@/components/ui/button";
@@ -27,7 +27,10 @@ import type { CheckoutResponse, Step, ProfileProps } from "./types";
 
 export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
   const presets = resolvePresets(creator.tipPresets, creator.categoryName);
-  const defaultAmount = presets[POPULAR_PRESET_INDEX].amount;
+  const defaultAmount = (
+    presets.find(({ suggested }) => suggested) ??
+    presets[DEFAULT_SUGGESTED_INDEX]
+  ).amount;
   const [amount, setAmount] = useState(defaultAmount);
   // Tracked separately from the amount so typing ₦1,000 keeps the custom tile
   // selected instead of lighting up the ₦1,000 preset.
@@ -261,7 +264,7 @@ export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
                   key={index}
                   amount={preset.amount}
                   label={preset.label}
-                  popular={preset.popular}
+                  suggested={preset.suggested}
                   selected={!customSelected && amount === preset.amount}
                   onSelect={() => selectPreset(preset.amount)}
                 />

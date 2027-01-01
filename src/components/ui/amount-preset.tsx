@@ -7,7 +7,7 @@ import { formatNaira } from "@/lib/utils";
 export type AmountPresetProps = {
   amount: number;
   label: ReactNode;
-  popular?: boolean;
+  suggested?: boolean;
   selected: boolean;
   onSelect: () => void;
   className?: string;
@@ -16,7 +16,7 @@ export type AmountPresetProps = {
 export function AmountPreset({
   amount,
   label,
-  popular = false,
+  suggested = false,
   selected,
   onSelect,
   className,
@@ -33,13 +33,13 @@ export function AmountPreset({
           : "bg-card-bg text-main-heading shadow-surface",
         className,
       )}>
-      <span className="flex w-full items-center justify-between gap-1.5">
+      <span className="flex w-full flex-wrap items-center justify-between gap-x-1.5 gap-y-1">
         <span className="text-lg font-medium tracking-display">
           {formatNaira(amount)}
         </span>
-        {popular && (
-          <span className="rounded-full px-2 py-0.75 text-xs leading-none font-medium whitespace-nowrap">
-            Popular
+        {suggested && (
+          <span className="text-xs leading-none font-medium whitespace-nowrap">
+            Suggested
           </span>
         )}
       </span>
