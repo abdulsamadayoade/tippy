@@ -58,7 +58,7 @@ export function CheckoutPanel({
           {formatNaira(amount)}
         </strong>
         <span className="mt-1 block text-sm wrap-break-word text-muted-text">
-          From {tipperName.trim() || "Anonymous"}
+          {tipperName.trim() ? `From ${tipperName.trim()}` : "Anonymously"}
         </span>
       </div>
 
