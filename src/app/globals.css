@@ -54,6 +54,13 @@
   --color-menu-item-hover: #f4f4f5;
   /* ✅ */
 
+  --color-success: #29612d;
+  --color-success-soft: oklch(0.97 0.03 145);
+  --color-warning: #8a5b18;
+  --color-warning-soft: #fff7e8;
+  --color-danger: #8f3030;
+  --color-danger-soft: #fff1f1;
+
   --page-background-light: url("/images/fan-mail.webp");
   --page-background-dark: url("/images/fan-mail-dark.webp");
   --page-background-dark-opacity: 0;
@@ -79,7 +86,7 @@
   --color-main-heading: #f2f3f5;
   --color-body-text: #ffffffbf;
   --color-muted-text: #b8acbd;
-  --color-muted-text-2: #7f7f7f;
+  --color-muted-text-2: #8c8c8c;
   --color-bg: #121212;
   /* ✅ */
   --color-logo: var(--color-brand-ink);
@@ -118,6 +125,13 @@
   /* ✅ */
   --color-menu-item-hover: #ffffff0a;
   /* ✅ */
+
+  --color-success: #7bf1a8;
+  --color-success-soft: #05df7226;
+  --color-warning: #ffd230;
+  --color-warning-soft: #ffb90026;
+  --color-danger: #ffa2a2;
+  --color-danger-soft: #ff646726;
 
   --page-background-dark-opacity: 1;
 
@@ -166,12 +180,13 @@
   --color-menu-item-text: var(--color-menu-item-text);
   --color-menu-item-hover: var(--color-menu-item-hover);
 
-  --color-success: #29612d;
-  --color-success-soft: oklch(0.97 0.03 145);
-  --color-warning: #8a5b18;
-  --color-warning-soft: #fff7e8;
-  --color-danger: #8f3030;
-  --color-danger-soft: #fff1f1;
+  --color-success: var(--color-success);
+  --color-success-soft: var(--color-success-soft);
+  --color-warning: var(--color-warning);
+  --color-warning-soft: var(--color-warning-soft);
+  --color-danger: var(--color-danger);
+  --color-danger-soft: var(--color-danger-soft);
+  --color-danger-solid: #8f3030;
 
   --font-sans: var(--font-geist), system-ui, sans-serif;
   --text-ui-sm: 0.8125rem;
