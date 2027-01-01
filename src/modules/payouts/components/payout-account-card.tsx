@@ -321,7 +321,7 @@ export function PayoutAccountCard({
         </p>
 
         {removeError && (
-          <p role="alert" className="mt-3 text-xs text-danger">
+          <p role="alert" className="mt-3 text-xs text-danger dark:text-red-300">
             {removeError}
           </p>
         )}

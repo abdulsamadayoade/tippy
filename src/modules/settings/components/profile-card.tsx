@@ -109,7 +109,7 @@ export function ProfileCard({ creator, categories }: ProfileCardProps) {
             JPEG, PNG, or WebP · a square image works best
           </span>
           {photoError && (
-            <p className="text-xs text-danger" role="alert">
+            <p className="text-xs text-danger dark:text-red-300" role="alert">
               {photoError}
             </p>
           )}
@@ -177,7 +177,7 @@ export function ProfileCard({ creator, categories }: ProfileCardProps) {
         />
 
         {errors.form && (
-          <p className="text-xs text-danger" role="alert">
+          <p className="text-xs text-danger dark:text-red-300" role="alert">
             {errors.form}
           </p>
         )}

@@ -183,7 +183,7 @@ export function TipPresetsCard({
         </div>
 
         {errors.form && (
-          <p className="mt-3 text-xs text-danger" role="alert">
+          <p className="mt-3 text-xs text-danger dark:text-red-300" role="alert">
             {errors.form}
           </p>
         )}

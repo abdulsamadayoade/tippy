@@ -203,7 +203,7 @@ export function WithdrawModal({
             <p
               className={cn(
                 "mt-1.5 text-xs",
-                hintIsError ? "text-red-500" : "text-muted-text",
+                hintIsError ? "text-danger dark:text-red-300" : "text-muted-text",
               )}
               role={serverError ? "alert" : undefined}
               id="withdraw-amount-hint">

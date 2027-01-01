@@ -117,7 +117,7 @@ export function AmountCustom({
 
       {error && (
         <p
-          className="mt-1.75 animate-rise-in text-xs text-danger"
+          className="mt-1.75 animate-rise-in text-xs text-danger dark:text-red-300"
           id={errorId}
           aria-live="polite">
           {error}

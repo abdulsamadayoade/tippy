@@ -33,7 +33,7 @@ export function SweepButton() {
       </Button>
 
       {error && (
-        <p className="mt-3 text-sm text-danger" role="status">
+        <p className="mt-3 text-sm text-danger dark:text-red-300" role="status">
           {error}
         </p>
       )}

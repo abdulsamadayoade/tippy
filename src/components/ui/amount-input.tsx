@@ -176,7 +176,7 @@ export const AmountInput = forwardRef<HTMLInputElement, AmountInputProps>(
           <p
             className={cn(
               "mt-1.75 text-xs",
-              error ? "text-danger" : "text-muted-text-2",
+              error ? "text-danger dark:text-red-300" : "text-muted-text-2",
             )}
             id={messageId}
             aria-live={error ? "polite" : undefined}>

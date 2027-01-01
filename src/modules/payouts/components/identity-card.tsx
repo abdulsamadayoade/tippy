@@ -81,7 +81,7 @@ export function IdentityCard() {
           </span>
         </label>
         {error && (
-          <p role="alert" className="text-xs text-red-500">
+          <p role="alert" className="text-xs text-danger dark:text-red-300">
             {error}
           </p>
         )}
