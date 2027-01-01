@@ -30,7 +30,7 @@ export default async function OverviewPage() {
       tips={recentTips.tips}
       summary={stats.summary}
       periodTotals={stats.periods}
-      automaticPayoutActive={Boolean(payoutData.account) && creator.autoPayout}
+      automaticPayoutActive={payoutData.identityVerified && creator.autoPayout}
     />
   );
 }
