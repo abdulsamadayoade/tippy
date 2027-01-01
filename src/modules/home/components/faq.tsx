@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Accordion } from "@/components/ui/accordion";
+import { FluidHover } from "@/components/ui/fluid-hover";
 import { faqItems } from "../data";
 
 export function Faq() {
@@ -12,7 +13,8 @@ export function Faq() {
         className="text-center text-2xl font-semibold tracking-display text-main-heading">
         Frequently asked questions
       </h2>
-      <div className="mx-auto mt-6 max-w-2xl rounded-3xl bg-card-bg p-1 shadow-surface">
+      <div className="relative isolate mx-auto mt-6 max-w-2xl rounded-3xl bg-card-bg p-1 shadow-surface">
+        <FluidHover className="rounded-[1.25rem]" />
         {faqItems.map(({ question, answer, link }) => (
           <Accordion key={question} title={question}>
             <p>{answer}</p>

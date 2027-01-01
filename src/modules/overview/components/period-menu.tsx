@@ -5,6 +5,7 @@ import { useMenuState } from "@/hooks/use-menu-state";
 import { CheckIcon } from "@/components/icons/check";
 import { ChevronDownIcon } from "@/components/icons/chevron-down";
 import { Dropdown } from "@/components/ui/dropdown";
+import { FluidHover } from "@/components/ui/fluid-hover";
 import { PERIOD_LABELS, PERIOD_OPTIONS } from "../data";
 import type { PeriodMenuProps, TipPeriod } from "../types";
 
@@ -36,19 +37,21 @@ export function PeriodMenu({ period, onPeriodChange }: PeriodMenuProps) {
         aria-label="Tips period"
         state={state}
         className="absolute top-full left-0 z-30 mt-1.5 min-w-40 rounded-2xl bg-menu-bg p-1 text-left normal-case shadow-menu">
+        <FluidHover className="rounded-xl" />
         {PERIOD_OPTIONS.map(({ value, label }) => {
           const selected = value === period;
 
           return (
             <button
               className={cn(
-                "flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-xl px-3 py-2 text-left text-ui-sm font-medium tracking-normal transition-colors duration-100 hover:bg-soft",
+                "flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-xl px-3 py-2 text-left text-ui-sm leading-4.5 font-medium tracking-normal",
                 selected ? "text-main-heading" : "text-body-text",
               )}
               key={value}
               role="menuitemradio"
               type="button"
               aria-checked={selected}
+              data-fluid-hover=""
               data-cuelume-toggle="tick"
               onClick={() => select(value)}>
               {label}

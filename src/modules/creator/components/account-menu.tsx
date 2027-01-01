@@ -10,6 +10,7 @@ import { authClient } from "@/lib/auth-client";
 import { cn } from "@/lib/cn";
 import { CreatorAvatar } from "@/components/ui/creator-avatar";
 import { Dropdown } from "@/components/ui/dropdown";
+import { FluidHover } from "@/components/ui/fluid-hover";
 import Link from "next/link";
 import { LinkIcon } from "@/components/icons/link";
 import { LogoutIcon } from "@/components/icons/logout";
@@ -21,7 +22,7 @@ import { VolumeOffIcon } from "@/components/icons/volume-off";
 import type { CreatorAccountMenuProps } from "../types";
 
 const MENU_ITEM =
-  "flex w-full text-menu-item-text hover:bg-menu-item-hover cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-ui-sm font-medium transition-colors duration-100 disabled:cursor-default disabled:opacity-60";
+  "flex w-full text-menu-item-text cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-ui-sm leading-4.5 font-medium disabled:cursor-default disabled:opacity-60";
 
 export function CreatorAccountMenu({
   displayName,
@@ -114,6 +115,7 @@ export function CreatorAccountMenu({
         origin="bottom-right"
         state={state}
         className="absolute -right-1.5 bottom-full shadow-menu z-30 mb-3.5 min-w-56 rounded-2xl bg-menu-bg p-1">
+        <FluidHover className="rounded-xl bg-menu-item-hover" />
         <div className="min-w-0 px-2.5 py-2">
           <p className="truncate text-sm font-medium text-main-heading">
             {displayName}
@@ -124,6 +126,7 @@ export function CreatorAccountMenu({
         {links.map(({ href, label, Icon }) => (
           <Link
             className={MENU_ITEM}
+            data-fluid-hover=""
             role="menuitem"
             href={href}
             key={href}
@@ -137,6 +140,7 @@ export function CreatorAccountMenu({
         {toggles.map(({ label, checked, disabled, status, icon, onClick }) => (
           <button
             className={MENU_ITEM}
+            data-fluid-hover=""
             role="menuitemcheckbox"
             type="button"
             key={label}
@@ -153,6 +157,7 @@ export function CreatorAccountMenu({
         ))}
         <button
           className={MENU_ITEM}
+          data-fluid-hover=""
           role="menuitem"
           type="button"
           disabled={signingOut}

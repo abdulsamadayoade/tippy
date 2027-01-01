@@ -5,6 +5,7 @@ import { Blobatar } from "@blobatar/react";
 import { cn } from "@/lib/cn";
 import { formatNaira } from "@/lib/utils";
 import { ChevronDownIcon } from "@/components/icons/chevron-down";
+import { FluidHover } from "@/components/ui/fluid-hover";
 import { TipsIcon } from "@/components/icons/tips";
 import type { Tip } from "@/types";
 
@@ -72,7 +73,7 @@ function TipListRow({ tip }: { tip: Tip }) {
   );
 
   return (
-    <article className="rounded-[10px] transition-colors duration-150 hover:bg-soft">
+    <article data-fluid-hover="">
       {tip.note ? (
         <button
           className="flex min-h-16 w-full cursor-pointer items-start gap-3 rounded-[10px] px-3.5 py-3 text-left max-phone:px-2.5"
@@ -113,13 +114,14 @@ export function TipList({
   return (
     <div
       className={cn(
-        "flex flex-col rounded-surface bg-card-bg p-1 shadow-surface",
+        "relative isolate flex flex-col rounded-surface bg-card-bg p-1 shadow-surface",
         className,
       )}
       id={id}
       role={labelledBy ? "tabpanel" : undefined}
       aria-labelledby={labelledBy}
       aria-live={labelledBy ? "polite" : undefined}>
+      <FluidHover className="rounded-[10px]" />
       {tips.length ? (
         tips.map((tip) => <TipListRow key={tip.id} tip={tip} />)
       ) : (

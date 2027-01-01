@@ -17,11 +17,7 @@ export function Accordion({ title, children, className }: AccordionProps) {
   const panelId = `${id}-panel`;
 
   return (
-    <div
-      className={cn(
-        "hover:bg-soft transition-colors duration-150 rounded-[1.25rem] motion-reduce:transition-none",
-        className,
-      )}>
+    <div data-fluid-hover="" className={className}>
       <h3>
         <button
           id={triggerId}
