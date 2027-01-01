@@ -8,13 +8,10 @@ export function Settings({ creator, categories }: SettingsProps) {
   return (
     <section aria-labelledby="settings-heading">
       <h1
-        className="mt-0.5 text-lg leading-page-heading font-medium tracking-display text-main-heading"
+        className="text-xl leading-page-heading font-medium tracking-display text-main-heading"
         id="settings-heading">
         Settings
       </h1>
-      <p className="mt-0.5 text-ui-sm text-muted-text">
-        Edit your profile and customise your tip page.
-      </p>
 
       <ProfileCard creator={creator} categories={categories} />
 

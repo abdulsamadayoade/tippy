@@ -14,10 +14,12 @@ function BannerBlock({ className }: { className?: string }) {
 export function OverviewSkeleton() {
   return (
     <section role="status" aria-label="Loading overview">
-      <Skeleton className="h-3.5 w-44 max-w-full" />
-      <Skeleton className="mt-2.5 h-5 w-72 max-w-full" />
+      <div className="flex items-center justify-between gap-3">
+        <Skeleton className="h-lh w-64 text-xl leading-page-heading" />
+        <Skeleton className="h-9 w-33.75 shrink-0 rounded-full max-phone:w-9" />
+      </div>
 
-      <div className="mt-5.5 grid grid-cols-3 gap-3 max-dashboard:grid-cols-2 max-phone-sm:grid-cols-1">
+      <div className="mt-6 grid grid-cols-3 gap-3 max-dashboard:grid-cols-2 max-phone-sm:grid-cols-1">
         <article className="creator-banner-grid col-span-full flex flex-wrap items-end justify-between gap-4 rounded-[18px] bg-primary p-6 max-phone:p-5">
           <div>
             <BannerBlock className="h-4 w-24" />
@@ -45,14 +47,6 @@ export function OverviewSkeleton() {
           </article>
         ))}
       </div>
-
-      <article className="mt-3 flex flex-wrap items-center justify-between gap-3.5 rounded-surface bg-card-bg px-4.5 py-4 shadow-surface">
-        <div>
-          <Skeleton className="h-4.5 w-32 max-w-full" />
-          <Skeleton className="mt-0.75 h-6 w-44 max-w-full" />
-        </div>
-        <Skeleton className="h-7 w-26 rounded-full" />
-      </article>
 
       <div className="mt-7">
         <div className="flex items-baseline justify-between gap-3">

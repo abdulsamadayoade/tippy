@@ -23,12 +23,9 @@ export function Tips({
 
   return (
     <section id="creator-tips-panel" aria-labelledby="creator-tips-link">
-      <h1 className="mt-0.5 text-lg leading-page-heading font-medium tracking-display text-main-heading">
+      <h1 className="text-xl leading-page-heading font-medium tracking-display text-main-heading">
         Tips
       </h1>
-      <p className="mt-0.5 text-ui-sm text-muted-text">
-        See who tipped, what they sent, and the notes they left.
-      </p>
 
       <div className="mt-5 grid grid-cols-3 gap-3 max-dashboard:grid-cols-2 max-phone-sm:grid-cols-1">
         <MetricCard
