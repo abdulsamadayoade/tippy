@@ -15,6 +15,7 @@ import { ProductPreview } from "./components/product-preview";
 import { Features } from "./components/features";
 import { Faq } from "./components/faq";
 import { Secured } from "@/components/elements/secured";
+import { USERNAME_MIN_LENGTH } from "@/modules/onboarding/data";
 
 function withViewTransition(update: () => void) {
   if (
@@ -32,7 +33,7 @@ export function Home() {
   const [username, setUsername] = useState("");
   const [error, setError] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
-  const canContinue = username.trim().length > 3;
+  const canContinue = username.trim().length >= USERNAME_MIN_LENGTH;
 
   function openClaimFlow() {
     withViewTransition(() => setClaiming(true));
@@ -51,7 +52,9 @@ export function Home() {
 
     event.preventDefault();
     play("error");
-    setError("Choose a username with at least 4 characters.");
+    setError(
+      `Choose a username with at least ${USERNAME_MIN_LENGTH} characters.`,
+    );
     inputRef.current?.focus();
   }
 
@@ -106,7 +109,7 @@ export function Home() {
                   spellCheck={false}
                   autoFocus
                   required
-                  minLength={4}
+                  minLength={USERNAME_MIN_LENGTH}
                   maxLength={30}
                   placeholder="yourname"
                   value={username}

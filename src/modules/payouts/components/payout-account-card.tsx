@@ -20,7 +20,11 @@ import { Select } from "@/components/ui/select";
 import { TextInput } from "@/components/ui/text-input";
 import { AccountMenu } from "./account-menu";
 import { maskAccountNumber } from "@/lib/utils";
-import { ACCOUNT_NUMBER_LENGTH, BANKS } from "@/data/constants";
+import {
+  ACCOUNT_NUMBER_LENGTH,
+  BANKS,
+  CONNECTION_ERROR,
+} from "@/data/constants";
 import {
   removePayoutAccount,
   savePayoutAccount,
@@ -57,6 +61,7 @@ export function PayoutAccountCard({
   const [saving, setSaving] = useState(false);
   const [removing, setRemoving] = useState(false);
   const [removeError, setRemoveError] = useState("");
+  const [autoPayoutError, setAutoPayoutError] = useState("");
 
   // Holds the optimistic switch value until the action's revalidated props
   // land, so the switch never flashes back to the stale value; reverts
@@ -102,7 +107,7 @@ export function PayoutAccountCard({
     const result = await savePayoutAccount({
       bank: values.bank,
       accountNumber: values.accountNumber,
-    });
+    }).catch(() => ({ errors: { form: CONNECTION_ERROR } }));
     setSaving(false);
 
     if (result.errors) {
@@ -118,7 +123,10 @@ export function PayoutAccountCard({
   async function confirmDelete() {
     if (removing) return;
     setRemoving(true);
-    const result = await removePayoutAccount();
+    setRemoveError("");
+    const result = await removePayoutAccount().catch(() => ({
+      error: CONNECTION_ERROR,
+    }));
     setRemoving(false);
     if (result.error) {
       play("error");
@@ -129,10 +137,16 @@ export function PayoutAccountCard({
   }
 
   function toggleAutoPayout(enabled: boolean) {
+    setAutoPayoutError("");
     startAutoPayoutTransition(async () => {
       setOptimisticAutoPayout(enabled);
-      const result = await setAutoPayout(enabled);
-      if (result.error) console.error(result.error);
+      const result = await setAutoPayout(enabled).catch(() => ({
+        error: CONNECTION_ERROR,
+      }));
+      if (result.error) {
+        play("error");
+        setAutoPayoutError(result.error);
+      }
     });
   }
 
@@ -146,9 +160,15 @@ export function PayoutAccountCard({
                 <BankBuildingIcon className="size-4.5 shrink-0" />
                 Payout account
               </span>
-              <strong className="mt-0.5 block truncate text-[15px] font-medium text-main-heading">
-                {account.bank} · {account.accountName} ·{" "}
-                {maskAccountNumber(account.accountNumber)}
+              <strong className="mt-0.5 block text-[15px] font-medium text-main-heading sm:truncate">
+                {account.bank} ·{" "}
+                <span className="whitespace-nowrap">
+                  {maskAccountNumber(account.accountNumber)}
+                </span>
+                <span className="max-sm:hidden"> · </span>
+                <span className="max-sm:mt-0.5 max-sm:block max-sm:truncate max-sm:text-ui-sm max-sm:font-normal max-sm:text-muted-text">
+                  {account.accountName}
+                </span>
               </strong>
             </div>
             <div className="flex shrink-0 items-center gap-1.5">
@@ -196,6 +216,13 @@ export function PayoutAccountCard({
                     : "Every Friday · automatic"
                   : "Off · withdraw manually"}
             </strong>
+            {autoPayoutError && (
+              <p
+                role="alert"
+                className="mt-1 text-xs text-danger dark:text-red-300">
+                {autoPayoutError}
+              </p>
+            )}
           </div>
           <Switch
             checked={autoPayoutShown}
@@ -275,6 +302,12 @@ export function PayoutAccountCard({
             We&apos;ll look up the account holder&apos;s name with your bank.
             Changing this account requires a new identity check.
           </p>
+
+          {errors.form && (
+            <p role="alert" className="text-xs text-danger dark:text-red-300">
+              {errors.form}
+            </p>
+          )}
 
           <div className="mt-1.5 grid grid-cols-2 gap-2.5">
             <Button

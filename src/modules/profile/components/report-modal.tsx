@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState, type SubmitEvent } from "react";
+import { getErrorMessage } from "@/lib/utils";
 import { isValidEmail } from "@/modules/auth/utils";
 import { Modal } from "@/components/ui/modal";
 import { Button } from "@/components/ui/button";
@@ -67,9 +68,10 @@ export function ReportPage({ username }: { username: string }) {
     } catch (error) {
       setStatus("idle");
       setServerError(
-        error instanceof Error && error.message
-          ? error.message
-          : "We couldn’t send your report. Check your connection and try again.",
+        getErrorMessage(
+          error,
+          "We couldn’t send your report. Check your connection and try again.",
+        ),
       );
     }
   }
@@ -77,7 +79,7 @@ export function ReportPage({ username }: { username: string }) {
   return (
     <>
       <button
-        className="cursor-pointer text-xs text-muted-text-2 transition-colors duration-100 hover:text-muted-text hover:underline"
+        className="relative cursor-pointer text-xs text-muted-text-2 transition-colors duration-100 hover:text-muted-text hover:underline max-sm:after:absolute max-sm:after:inset-x-0 max-sm:after:-inset-y-3.5"
         type="button"
         onClick={openModal}>
         Report this page

@@ -35,6 +35,7 @@ export function CreatorAccountMenu({
   const router = useRouter();
   const onSettings = usePathname() === "/settings";
   const [signingOut, setSigningOut] = useState(false);
+  const [signOutFailed, setSignOutFailed] = useState(false);
   const [sharing, setSharing] = useState(false);
   const { state, toggle, beginClose, containerRef, triggerRef } =
     useMenuState();
@@ -48,10 +49,12 @@ export function CreatorAccountMenu({
     if (signingOut) return;
     setSigningOut(true);
 
-    const { error } = await authClient.signOut();
+    const { error } = await authClient
+      .signOut()
+      .catch(() => ({ error: true }));
     if (error) {
       setSigningOut(false);
-      beginClose();
+      setSignOutFailed(true);
       return;
     }
 
@@ -182,7 +185,11 @@ export function CreatorAccountMenu({
           data-cuelume-toggle="tick"
           onClick={signOut}>
           <LogoutIcon className="size-4.5" />
-          {signingOut ? "Signing out…" : "Sign out"}
+          {signingOut
+            ? "Signing out…"
+            : signOutFailed
+              ? "Couldn’t sign out. Try again"
+              : "Sign out"}
         </button>
       </Dropdown>
 

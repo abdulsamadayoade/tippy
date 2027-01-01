@@ -20,13 +20,13 @@ export function StepHeader({
           )}
         />
       </div>
-      <p className="mt-7 text-xs font-medium tracking-widest text-muted-text uppercase">
+      <p className="mt-7 text-xs font-medium tracking-widest text-body-text uppercase">
         Step {step} of 2
       </p>
       <h1 className="mt-2 mb-1 text-xl font-semibold tracking-tight text-main-heading">
         {title}
       </h1>
-      <p className="max-w-sm text-muted-text text-pretty">{sub}</p>
+      <p className="max-w-sm text-body-text text-pretty">{sub}</p>
     </header>
   );
 }
