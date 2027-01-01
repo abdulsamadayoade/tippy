@@ -2,12 +2,41 @@ import { eq, sql } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { bankAccount, creator, payout, tip } from "@/lib/db/schema";
 import { user } from "@/lib/db/auth-schema";
+import { getTipStats } from "@/lib/dashboard";
 import {
   sendPayoutPaidEmail,
   sendTipReceiptEmail,
   sendTipReceivedEmail,
 } from "@/lib/email";
+import type { TipReceivedStats } from "@/lib/emails/tip-received";
+import { computeAvailableBalance } from "@/lib/ledger";
 import { reportError } from "@/lib/monitoring";
+
+async function loadTipReceivedStats(
+  creatorId: string,
+  paymentReference: string,
+): Promise<TipReceivedStats | null> {
+  try {
+    const [stats, balance] = await Promise.all([
+      getTipStats(creatorId),
+      computeAvailableBalance(db, creatorId),
+    ]);
+
+    return {
+      monthTotal: stats.periods.month.total,
+      monthCount: stats.periods.month.count,
+      balance,
+      firstTip: stats.summary.count === 1,
+    };
+  } catch (error) {
+    reportError(error, {
+      category: "tip.notification",
+      tags: { kind: "tip-received-stats" },
+      extra: { paymentReference },
+    });
+    return null;
+  }
+}
 
 async function notifyTipSettled(paymentReference: string): Promise<void> {
   try {
@@ -18,6 +47,8 @@ async function notifyTipSettled(paymentReference: string): Promise<void> {
         anonymous: tip.anonymous,
         tipperName: tip.tipperName,
         tipperEmail: tip.tipperEmail,
+        createdAt: tip.createdAt,
+        creatorId: creator.id,
         creatorDisplayName: creator.displayName,
         creatorUsername: creator.username,
         creatorEmail: user.email,
@@ -30,16 +61,18 @@ async function notifyTipSettled(paymentReference: string): Promise<void> {
 
     if (!row) return;
 
-    const tipperDisplayName =
-      (!row.anonymous && row.tipperName?.trim()) || "Anonymous";
+    const tipperName = (!row.anonymous && row.tipperName?.trim()) || null;
 
     try {
       await sendTipReceivedEmail({
         to: row.creatorEmail,
-        tipperDisplayName,
+        tipperName,
         amount: row.amount,
         note: row.note,
+        tippedAt: row.createdAt,
+        creatorUsername: row.creatorUsername,
         paymentReference,
+        stats: await loadTipReceivedStats(row.creatorId, paymentReference),
       });
     } catch (error) {
       reportError(error, {
@@ -55,8 +88,10 @@ async function notifyTipSettled(paymentReference: string): Promise<void> {
           to: row.tipperEmail,
           creatorDisplayName: row.creatorDisplayName,
           creatorUsername: row.creatorUsername,
+          tipperName,
           amount: row.amount,
           note: row.note,
+          tippedAt: row.createdAt,
           paymentReference,
         });
       } catch (error) {
@@ -82,9 +117,10 @@ async function notifyPayoutPaid(paymentReference: string): Promise<void> {
       .select({
         amount: payout.amount,
         creatorFeeAmount: payout.creatorFeeAmount,
+        paidAt: payout.paidAt,
         creatorEmail: user.email,
         bankName: sql<string>`coalesce(${payout.destinationBankName}, ${bankAccount.bankName})`,
-        accountNumber: sql<string>`coalesce(${payout.destinationLast4}, right(${bankAccount.accountNumber}, 4))`,
+        accountLast4: sql<string>`coalesce(${payout.destinationLast4}, right(${bankAccount.accountNumber}, 4))`,
       })
       .from(payout)
       .innerJoin(creator, eq(payout.creatorId, creator.id))
@@ -101,7 +137,8 @@ async function notifyPayoutPaid(paymentReference: string): Promise<void> {
         amount: row.amount,
         creatorFeeAmount: row.creatorFeeAmount,
         bankName: row.bankName,
-        accountNumber: row.accountNumber,
+        accountLast4: row.accountLast4,
+        paidAt: row.paidAt ?? new Date(),
         paymentReference,
       });
     } catch (error) {
