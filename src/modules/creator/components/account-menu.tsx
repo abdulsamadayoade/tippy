@@ -159,7 +159,7 @@ export function CreatorAccountMenu({
           data-cuelume-toggle="tick"
           onClick={signOut}>
           <LogoutIcon className="size-4.5" />
-          {signingOut ? "Signing out…" : "Log out"}
+          {signingOut ? "Signing out…" : "Sign out"}
         </button>
       </Dropdown>
     </div>

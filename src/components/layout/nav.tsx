@@ -37,7 +37,7 @@ function NavLinks() {
     <>
       {pathname !== "/login" && (
         <ButtonLink variant="secondary" size="xs" href="/login">
-          Login
+          Sign in
         </ButtonLink>
       )}
       {pathname !== "/register" && (
@@ -74,7 +74,7 @@ function SignOutButton() {
       loading={signingOut}
       loadingText="Signing out…"
       onClick={signOut}>
-      Log out
+      Sign out
     </Button>
   );
 }
