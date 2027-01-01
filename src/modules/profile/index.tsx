@@ -19,6 +19,7 @@ import { AmountCustom } from "@/components/ui/amount-custom";
 import { AmountPreset } from "@/components/ui/amount-preset";
 import { Header } from "./components/header";
 import { ReportPage } from "./components/report-modal";
+import { PlusIcon } from "@/components/icons/plus";
 import { Secured } from "@/components/elements/secured";
 import { CheckoutPanel } from "./components/checkout-panel";
 import { Success } from "./components/success";
@@ -38,6 +39,7 @@ export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
   const [message, setMessage] = useState("");
   const [tipperName, setTipperName] = useState("");
   const [tipperEmail, setTipperEmail] = useState("");
+  const [emailShown, setEmailShown] = useState(false);
   const [step, setStep] = useState<Step>("form");
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [paying, setPaying] = useState(false);
@@ -229,6 +231,7 @@ export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
     setMessage("");
     setTipperName("");
     setTipperEmail("");
+    setEmailShown(false);
     setPaymentError("");
     setCheckState("out");
     setStep("form");
@@ -251,12 +254,10 @@ export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
               "bg-card-bg shadow-surface mx-auto w-full max-w-130",
               "mt-8 rounded-t-[18px] p-5 shadow-surface-raised",
             )}>
-            <h2 className="text-base font-medium text-main-heading">
-              Support {creator.displayName}
-            </h2>
+            <h2 className="sr-only">Support {creator.displayName}</h2>
 
             <div
-              className="mt-4 grid grid-cols-2 gap-2"
+              className="grid grid-cols-2 gap-2"
               role="group"
               aria-label="Tip amount">
               {presets.map((preset, index) => (
@@ -297,7 +298,7 @@ export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
               maxLength={140}
               autoComplete="off"
               value={message}
-              placeholder={`Write ${creator.displayName} a note (optional)…`}
+              placeholder="Leave me a little note…"
               onChange={(event) => setMessage(event.target.value)}
             />
 
@@ -315,26 +316,37 @@ export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
               onChange={(event) => setTipperName(event.target.value)}
             />
 
-            <TextInput
-              containerClassName="mt-2.5"
-              label="Email for your receipt"
-              visuallyHideLabel
-              id="tipper-email"
-              name="tipperEmail"
-              type="email"
-              inputMode="email"
-              autoComplete="email"
-              spellCheck={false}
-              maxLength={254}
-              placeholder="Email for your receipt (optional)"
-              value={tipperEmail}
-              error={
-                emailIsValid
-                  ? undefined
-                  : "Enter a valid email, or leave this blank."
-              }
-              onChange={(event) => setTipperEmail(event.target.value)}
-            />
+            {emailShown ? (
+              <TextInput
+                containerClassName="mt-2.5"
+                label="Email for your receipt"
+                visuallyHideLabel
+                id="tipper-email"
+                name="tipperEmail"
+                type="email"
+                inputMode="email"
+                autoComplete="email"
+                spellCheck={false}
+                autoFocus
+                maxLength={254}
+                placeholder="Email for your receipt"
+                value={tipperEmail}
+                error={
+                  emailIsValid
+                    ? undefined
+                    : "Enter a valid email, or leave this blank."
+                }
+                onChange={(event) => setTipperEmail(event.target.value)}
+              />
+            ) : (
+              <button
+                className="mt-1 -mb-2 flex min-h-11 cursor-pointer items-center gap-1.5 text-sm font-medium text-muted-text transition-colors duration-100 hover:text-body-text"
+                type="button"
+                onClick={() => setEmailShown(true)}>
+                <PlusIcon className="size-3.5" />
+                Get an email receipt
+              </button>
+            )}
 
             <Button
               className="w-full mt-4"
@@ -343,9 +355,8 @@ export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
               onClick={openCheckout}>
               {amountIsValid ? (
                 <span className="inline-flex items-baseline gap-1">
-                  <span>Send</span>
+                  <span>Tip</span>
                   <AnimatedNaira value={amount} />
-                  <span>to {creator.displayName}</span>
                 </span>
               ) : (
                 "Enter an amount"
