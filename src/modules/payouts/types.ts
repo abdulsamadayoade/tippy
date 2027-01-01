@@ -55,6 +55,7 @@ type FormErrors = {
   bank?: string;
   accountNumber?: string;
   accountName?: string;
+  form?: string;
 };
 
 export type {

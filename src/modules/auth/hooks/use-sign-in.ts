@@ -9,6 +9,7 @@ import {
   requestMagicLink,
   signInWithGoogle,
 } from "../utils";
+import { CONNECTION_ERROR } from "@/data/constants";
 import { RESEND_SECONDS } from "../data";
 
 export function useSignIn(mode: "sign-in" | "sign-up") {
@@ -88,7 +89,7 @@ export function useSignIn(mode: "sign-in" | "sign-up") {
       }
     } catch {
       play("error");
-      setGoogleError("We couldn’t continue with Google. Try again.");
+      setGoogleError(CONNECTION_ERROR);
     } finally {
       setConnectingToGoogle(false);
     }

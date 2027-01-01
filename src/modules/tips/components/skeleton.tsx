@@ -40,8 +40,7 @@ export function TipListSkeleton({
 export function TipsSkeleton() {
   return (
     <section role="status" aria-label="Loading tips">
-      <Skeleton className="mt-1 h-5 w-14" />
-      <Skeleton className="mt-2.5 h-3.5 w-72 max-w-full" />
+      <Skeleton className="h-lh w-14 text-xl leading-page-heading" />
 
       <div className="mt-5 grid grid-cols-3 gap-3 max-dashboard:grid-cols-2 max-phone-sm:grid-cols-1">
         {[0, 1, 2].map((index) => (

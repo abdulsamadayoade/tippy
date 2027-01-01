@@ -40,7 +40,7 @@ export function Switch({
         onCheckedChange(!checked);
       }}
       className={cn(
-        "flex cursor-pointer items-center gap-3 bg-transparent p-0 text-left disabled:cursor-not-allowed disabled:opacity-60",
+        "relative flex cursor-pointer items-center gap-3 bg-transparent p-0 text-left disabled:cursor-not-allowed disabled:opacity-60 max-sm:after:absolute max-sm:after:inset-x-0 max-sm:after:-inset-y-2.5",
         hasText && "w-full justify-between",
         className,
       )}
@@ -63,7 +63,7 @@ export function Switch({
       <span
         className={cn(
           "relative h-6 w-12 shrink-0 rounded-full",
-          checked ? "bg-primary" : "bg-line",
+          checked ? "bg-primary" : "bg-[#8c8c8c] dark:bg-line",
         )}
         aria-hidden="true">
         <span

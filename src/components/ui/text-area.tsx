@@ -130,7 +130,7 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(
           <p
             className={cn(
               "mt-1.5 animate-rise-in text-xs",
-              error ? "text-danger" : "text-muted-text",
+              error ? "text-danger dark:text-red-300" : "text-muted-text",
             )}
             id={messageId}
             aria-live={error ? "polite" : undefined}>

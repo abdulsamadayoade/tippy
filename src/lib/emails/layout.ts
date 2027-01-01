@@ -143,7 +143,7 @@ function emailHtml({
           </table>
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;">
             <tr>
-              <td align="center" style="padding:24px 12px 0;font-size:12px;line-height:1.6;color:${brand.muted};">
+              <td align="center" style="padding:24px 12px 0;font-size:12px;line-height:1.6;color:${brand.body};">
                 ${footer}<br />
                 Need help? <a href="mailto:hello@tippy.cash" style="color:${brand.primary};">hello@tippy.cash</a><br />
                 Tippy is operated by Very Serious Company.

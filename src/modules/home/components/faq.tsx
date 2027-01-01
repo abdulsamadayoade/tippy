@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Accordion } from "@/components/ui/accordion";
+import { FluidHover } from "@/components/ui/fluid-hover";
 import { faqItems } from "../data";
 
 export function Faq() {
@@ -12,25 +13,26 @@ export function Faq() {
         className="text-center text-2xl font-semibold tracking-display text-main-heading">
         Frequently asked questions
       </h2>
-      <div className="mx-auto mt-6 max-w-2xl rounded-3xl bg-card-bg p-1 shadow-surface">
+      <div className="relative isolate mx-auto mt-6 max-w-2xl rounded-3xl bg-card-bg p-1 shadow-surface">
+        <FluidHover className="rounded-[1.25rem]" />
         {faqItems.map(({ question, answer, link }) => (
           <Accordion key={question} title={question}>
             <p>{answer}</p>
             {link && (
               <Link
                 href={link.href}
-                className="mt-3 inline-block font-medium text-main-heading underline underline-offset-4 hover:text-body-text">
+                className="relative mt-3 inline-block font-medium text-main-heading underline underline-offset-4 hover:text-body-text max-sm:after:absolute max-sm:after:-inset-x-1 max-sm:after:-inset-y-3">
                 {link.label}
               </Link>
             )}
           </Accordion>
         ))}
       </div>
-      <p className="mt-5 text-center text-sm text-muted-text">
+      <p className="mt-5 text-center text-sm text-body-text">
         Still need help?{" "}
         <Link
           href="/support"
-          className="font-medium text-main-heading underline underline-offset-4 hover:text-body-text">
+          className="relative font-medium text-main-heading underline underline-offset-4 hover:text-body-text max-sm:after:absolute max-sm:after:-inset-x-1 max-sm:after:-inset-y-3.5">
           Contact support
         </Link>
         .

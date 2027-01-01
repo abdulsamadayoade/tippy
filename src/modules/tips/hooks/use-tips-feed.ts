@@ -7,6 +7,10 @@ import { isTipFilter } from "../utils";
 import type { Tip, TipCursor, TipFilter } from "@/types";
 import type { Feed, FeedStatus } from "../types";
 
+function loadTips(request: Parameters<typeof fetchTipsPage>[0]) {
+  return fetchTipsPage(request).catch(() => ({ error: "Couldn’t load tips." }));
+}
+
 export function useTipsFeed({
   initialFilter,
   initialTips,
@@ -48,7 +52,7 @@ export function useTipsFeed({
   const loadFirstPage = useCallback(async (targetFilter: TipFilter) => {
     const seq = ++requestSeq.current;
     setStatus("switching");
-    const result = await fetchTipsPage({
+    const result = await loadTips({
       filter: targetFilter,
       cursor: null,
     });
@@ -106,7 +110,7 @@ export function useTipsFeed({
 
     const seq = requestSeq.current;
     setStatus("loadingMore");
-    const result = await fetchTipsPage({
+    const result = await loadTips({
       filter: activeFilter,
       cursor: feed.cursor,
     });

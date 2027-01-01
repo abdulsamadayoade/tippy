@@ -182,7 +182,7 @@ export function ModerationControls({
         )}
       </div>
       {error && (
-        <p className="mt-2 text-sm text-danger" role="status">
+        <p className="mt-2 text-sm text-danger dark:text-red-300" role="status">
           {error}
         </p>
       )}

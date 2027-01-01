@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 const LINK_PATTERN = /\[([^\]]+)\]\(([^)\s]+)\)/g;
 
 const linkClassName =
-  "font-medium text-main-heading border-transparent border-2 border-dashed hover:border-body-text";
+  "font-medium text-main-heading underline decoration-main-heading/30 underline-offset-4 border-transparent border-2 border-dashed hover:border-body-text hover:no-underline";
 
 // Renders legal copy with markdown-style [label](href) links. Internal paths
 // use next/link; mailto and external URLs fall back to a plain anchor.

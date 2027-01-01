@@ -13,8 +13,7 @@ function BannerBlock({ className }: { className?: string }) {
 export function PayoutsSkeleton() {
   return (
     <section role="status" aria-label="Loading payouts">
-      <Skeleton className="mt-1 h-5 w-24" />
-      <Skeleton className="mt-2.5 h-3.5 w-64 max-w-full" />
+      <Skeleton className="h-lh w-24 text-xl leading-page-heading" />
 
       <article className="creator-banner-grid mt-5 flex flex-wrap items-end justify-between gap-4 rounded-[18px] bg-primary p-6 max-phone:p-5">
         <div>

@@ -91,7 +91,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
             ref={ref}
             id={selectId}
             className={cn(
-              "min-w-0 flex-1 cursor-pointer appearance-none rounded-[inherit] border-0 bg-transparent text-sm font-medium outline-none disabled:cursor-not-allowed",
+              "min-w-0 flex-1 cursor-pointer appearance-none rounded-[inherit] border-0 bg-transparent text-base font-medium outline-none disabled:cursor-not-allowed sm:text-sm",
               selectSizes[size],
               showingPlaceholder ? "text-muted-text" : "text-body-text",
               className,
@@ -125,7 +125,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           <p
             className={cn(
               "mt-1.5 animate-rise-in text-xs",
-              error ? "text-danger" : "text-muted-text",
+              error ? "text-danger dark:text-red-300" : "text-muted-text",
             )}
             id={messageId}
             aria-live={error ? "polite" : undefined}>

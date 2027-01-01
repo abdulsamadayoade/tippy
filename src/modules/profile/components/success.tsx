@@ -17,13 +17,13 @@ export function Success({
 }: SuccessProps) {
   return (
     <section
-      className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-bg p-6"
+      className="fixed inset-0 z-50 flex overflow-y-auto bg-bg p-6"
       aria-labelledby="success-title">
       <canvas
-        className="pointer-events-none absolute inset-0 size-full"
+        className="pointer-events-none fixed inset-0 size-full"
         ref={confettiRef}
       />
-      <div className="relative max-w-95 text-center">
+      <div className="relative m-auto max-w-95 text-center">
         <span
           ref={checkRef}
           className="group/success inline-block origin-center opacity-0 will-change-[transform,translate,opacity,filter] motion-safe:data-[state=in]:animate-success-reveal motion-reduce:opacity-100"
@@ -63,7 +63,7 @@ export function Success({
 
         <div className="mt-6">
           <Button className="w-full" sound="none" onClick={reset}>
-            Tip {creatorName} again
+            Send another tip
           </Button>
         </div>
 

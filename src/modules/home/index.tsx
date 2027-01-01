@@ -15,6 +15,7 @@ import { ProductPreview } from "./components/product-preview";
 import { Features } from "./components/features";
 import { Faq } from "./components/faq";
 import { Secured } from "@/components/elements/secured";
+import { USERNAME_MIN_LENGTH } from "@/modules/onboarding/data";
 
 function withViewTransition(update: () => void) {
   if (
@@ -32,7 +33,7 @@ export function Home() {
   const [username, setUsername] = useState("");
   const [error, setError] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
-  const canContinue = username.trim().length > 3;
+  const canContinue = username.trim().length >= USERNAME_MIN_LENGTH;
 
   function openClaimFlow() {
     withViewTransition(() => setClaiming(true));
@@ -51,7 +52,9 @@ export function Home() {
 
     event.preventDefault();
     play("error");
-    setError("Choose a username with at least 4 characters.");
+    setError(
+      `Choose a username with at least ${USERNAME_MIN_LENGTH} characters.`,
+    );
     inputRef.current?.focus();
   }
 
@@ -73,7 +76,7 @@ export function Home() {
             </span>{" "}
             than likes.
           </h1>
-          <p className="max-w-lg text-base font-medium leading-normal text-body-text/75 text-pretty">
+          <p className="max-w-lg text-base font-medium leading-normal text-body-text text-pretty">
             Give your audience one simple link to support what you create. Get
             tipped in naira, receive messages from supporters, and withdraw
             straight to your bank.
@@ -89,13 +92,13 @@ export function Home() {
                 onSubmit={submitUsername}>
                 <TextInput
                   ref={inputRef}
-                  label="Choose your username for https://tippy.cash/"
+                  label="Choose your username for tippy.cash/"
                   visuallyHideLabel
                   containerClassName="text-left"
                   controlClassName="min-h-12 rounded-full"
                   className="h-12"
                   leadingContent={
-                    <span aria-hidden="true">https://tippy.cash/</span>
+                    <span aria-hidden="true">tippy.cash/</span>
                   }
                   name="username"
                   type="text"
@@ -106,7 +109,7 @@ export function Home() {
                   spellCheck={false}
                   autoFocus
                   required
-                  minLength={4}
+                  minLength={USERNAME_MIN_LENGTH}
                   maxLength={30}
                   placeholder="yourname"
                   value={username}
@@ -164,7 +167,7 @@ export function Home() {
             </div>
           </div>
           <div className="flex w-full flex-col items-center [view-transition-name:hero-rest]">
-            <Secured text="Payments secured by" />
+            <Secured className="text-body-text" />
             <ProductPreview />
             <Features />
           </div>

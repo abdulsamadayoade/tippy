@@ -1,5 +1,6 @@
 import { cn } from "@/lib/cn";
 import { formatDate, formatNaira } from "@/lib/utils";
+import { FluidHover } from "@/components/ui/fluid-hover";
 import { STATUS_CHIPS } from "../data";
 import type { PastPayoutsProps } from "../types";
 
@@ -11,7 +12,8 @@ export function PastPayouts({ payouts }: PastPayoutsProps) {
         id="payout-history-heading">
         Past payouts
       </h2>
-      <div className="mt-3 flex flex-col rounded-surface bg-card-bg p-1 shadow-surface">
+      <div className="relative isolate mt-3 flex flex-col rounded-surface bg-card-bg p-1 shadow-surface">
+        <FluidHover className="rounded-[10px]" />
         {payouts.length === 0 ? (
           <p className="px-4 py-8 text-center text-muted-text">
             No payouts yet — your withdrawals will show up here.
@@ -22,7 +24,8 @@ export function PastPayouts({ payouts }: PastPayoutsProps) {
 
             return (
               <article
-                className="grid grid-cols-[minmax(0,1fr)_auto_minmax(82px,auto)] items-center gap-3 rounded-[10px] p-3.5 transition-colors duration-150 hover:bg-soft max-phone:grid-cols-[minmax(0,1fr)_auto]"
+                className="grid grid-cols-[minmax(0,1fr)_auto_minmax(82px,auto)] items-center gap-3 p-3.5 max-phone:grid-cols-[minmax(0,1fr)_auto]"
+                data-fluid-hover=""
                 key={payout.id}>
                 <div>
                   <h3 className="text-sm font-medium text-main-heading">

@@ -55,7 +55,7 @@ export function LegalPage({
             </a>
             . Questions? Write to us at{" "}
             <a
-              className="font-medium text-main-heading border-transparent border-2 border-dashed hover:border-body-text"
+              className="font-medium text-main-heading underline decoration-main-heading/30 underline-offset-4 border-transparent border-2 border-dashed hover:border-body-text hover:no-underline"
               href="mailto:hello@tippy.cash">
               hello@tippy.cash
             </a>
@@ -68,7 +68,7 @@ export function LegalPage({
                     : ", "
                   : ""}
                 <Link
-                  className="font-medium text-main-heading border-transparent border-2 border-dashed hover:border-body-text"
+                  className="font-medium text-main-heading underline decoration-main-heading/30 underline-offset-4 border-transparent border-2 border-dashed hover:border-body-text hover:no-underline"
                   href={href}>
                   {label}
                 </Link>

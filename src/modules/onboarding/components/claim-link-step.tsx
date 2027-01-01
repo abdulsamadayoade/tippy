@@ -35,7 +35,7 @@ export function ClaimLinkStep({
       <StepHeader
         step={1}
         title="Claim your link"
-        sub="This is where your supporters will send tips. You can change it later."
+        sub="This is where your supporters will send tips. Choose carefully, you can’t change it later."
       />
 
       <form className="mt-8" noValidate onSubmit={submit}>
@@ -53,7 +53,11 @@ export function ClaimLinkStep({
           maxLength={USERNAME_MAX_LENGTH}
           placeholder="yourname"
           value={username}
-          hint="Letters, numbers, and underscores only."
+          hint={
+            <span className="text-body-text">
+              Letters, numbers, and underscores only.
+            </span>
+          }
           error={error}
           onChange={(event) => onUsernameChange(event.target.value)}
         />

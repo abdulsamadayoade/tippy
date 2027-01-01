@@ -7,6 +7,9 @@ const MINIMUM_WITHDRAWAL = 5_000;
 const ACCOUNT_NUMBER_LENGTH = 10;
 const OVERVIEW_RECENT_TIPS = 5;
 
+const CONNECTION_ERROR =
+  "That didn’t go through. Check your connection and try again.";
+
 const BANKS = [
   { name: "Access Bank", code: "044" },
   { name: "Ecobank", code: "050" },
@@ -35,5 +38,6 @@ export {
   MINIMUM_WITHDRAWAL,
   ACCOUNT_NUMBER_LENGTH,
   OVERVIEW_RECENT_TIPS,
+  CONNECTION_ERROR,
   BANKS,
 };

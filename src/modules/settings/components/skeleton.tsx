@@ -3,8 +3,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 export function SettingsSkeleton() {
   return (
     <section role="status" aria-label="Loading settings">
-      <Skeleton className="mt-1 h-5 w-24" />
-      <Skeleton className="mt-2.5 h-3.5 w-64 max-w-full" />
+      <Skeleton className="h-lh w-24 text-xl leading-page-heading" />
 
       <article className="mt-5 rounded-surface bg-card-bg p-4.5 shadow-surface">
         <div className="flex items-center gap-4">

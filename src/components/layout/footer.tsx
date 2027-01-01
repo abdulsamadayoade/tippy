@@ -18,7 +18,9 @@ export function Footer() {
         {links.map(({ href, label }, index) => (
           <span key={href} className="flex items-center gap-1.5">
             {index > 0 && <span aria-hidden="true">·</span>}
-            <Link className="hover:underline" href={href}>
+            <Link
+              className="relative hover:underline max-sm:after:absolute max-sm:after:-inset-x-1 max-sm:after:-inset-y-3.5"
+              href={href}>
               {label}
             </Link>
           </span>

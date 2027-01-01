@@ -5,7 +5,7 @@ import Link from "next/link";
 import Script from "next/script";
 import { play } from "cuelume";
 import { cn } from "@/lib/cn";
-import { formatNaira } from "@/lib/utils";
+import { formatNaira, getErrorMessage } from "@/lib/utils";
 import { reportError } from "@/lib/monitoring";
 import { isValidEmail } from "@/modules/auth/utils";
 import { MAXIMUM_TIP, MINIMUM_TIP } from "@/data/constants";
@@ -196,9 +196,10 @@ export function Profile({
         tags: { creator: creator.username },
       });
       setPaymentError(
-        error instanceof Error && error.message
-          ? error.message
-          : "We couldn’t start your payment. Check your connection and try again.",
+        getErrorMessage(
+          error,
+          "We couldn’t start your payment. Check your connection and try again.",
+        ),
       );
       setPhase("idle");
       return;
@@ -386,7 +387,7 @@ export function Profile({
             <Secured />
             <div className="mt-5 flex items-center justify-between gap-3 border-t border-divider pt-4">
               <Link
-                className="group flex items-center gap-1.5 text-xs text-muted-text transition-colors duration-150 hover:text-main-heading [&_span]:text-sm [&_svg]:size-4"
+                className="group relative flex items-center gap-1.5 text-xs text-muted-text max-sm:after:absolute max-sm:after:inset-x-0 max-sm:after:-inset-y-3.5 transition-colors duration-150 hover:text-main-heading [&_span]:text-sm [&_svg]:size-4"
                 href="/">
                 {!viewerSignedIn && "Get your own page on"}
                 <Logo />

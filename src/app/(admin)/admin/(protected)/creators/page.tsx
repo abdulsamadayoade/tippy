@@ -4,6 +4,7 @@ import { cn } from "@/lib/cn";
 import { formatAdminDateTime } from "@/modules/admin/format";
 import { PageHeader } from "@/components/elements/page-header";
 import { Button } from "@/components/ui/button";
+import { FluidHover } from "@/components/ui/fluid-hover";
 import { TextInput } from "@/components/ui/text-input";
 
 const FILTERS: Array<{ value: CreatorListFilter; label: string }> = [
@@ -76,42 +77,46 @@ export default async function AdminCreatorsPage({
       {creators.length === 0 ? (
         <p className="mt-8 text-muted-text">No creators match.</p>
       ) : (
-        <ul className="mt-6 divide-y divide-line">
-          {creators.map((row) => (
-            <li key={row.id}>
-              <Link
-                className="flex items-center gap-3 py-3 hover:bg-soft px-2"
-                href={`/admin/creators/${row.id}`}>
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-medium text-main-heading">
-                    {row.displayName}{" "}
-                    <span className="font-normal text-muted-text">
-                      @{row.username}
-                    </span>
-                  </p>
-                  <p className="text-xs text-muted-text">
-                    Joined{" "}
-                    <time dateTime={row.createdAt.toISOString()}>
-                      {formatAdminDateTime(row.createdAt)}
-                    </time>
-                  </p>
-                </div>
-                <div className="ml-auto flex shrink-0 gap-1.5">
-                  {row.suspended && (
-                    <span className="rounded-full bg-danger-soft px-2 py-0.5 text-xs font-semibold text-danger">
-                      suspended
-                    </span>
-                  )}
-                  {row.payoutsFrozen && (
-                    <span className="rounded-full bg-danger-soft px-2 py-0.5 text-xs font-semibold text-danger">
-                      frozen
-                    </span>
-                  )}
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="relative isolate mt-6">
+          <FluidHover />
+          <ul className="divide-y divide-line">
+            {creators.map((row) => (
+              <li key={row.id}>
+                <Link
+                  className="flex items-center gap-3 px-2 py-3"
+                  data-fluid-hover=""
+                  href={`/admin/creators/${row.id}`}>
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-medium text-main-heading">
+                      {row.displayName}{" "}
+                      <span className="font-normal text-muted-text">
+                        @{row.username}
+                      </span>
+                    </p>
+                    <p className="text-xs text-muted-text">
+                      Joined{" "}
+                      <time dateTime={row.createdAt.toISOString()}>
+                        {formatAdminDateTime(row.createdAt)}
+                      </time>
+                    </p>
+                  </div>
+                  <div className="ml-auto flex shrink-0 gap-1.5">
+                    {row.suspended && (
+                      <span className="rounded-full bg-danger-soft px-2 py-0.5 text-xs font-semibold text-danger">
+                        suspended
+                      </span>
+                    )}
+                    {row.payoutsFrozen && (
+                      <span className="rounded-full bg-danger-soft px-2 py-0.5 text-xs font-semibold text-danger">
+                        frozen
+                      </span>
+                    )}
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
     </section>
   );

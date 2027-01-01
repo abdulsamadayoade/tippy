@@ -41,7 +41,7 @@ export function SignIn({ mode }: { mode: "sign-in" | "sign-up" }) {
           Check your inbox
         </h1>
 
-        <p className="mt-3 max-w-80 text-muted-text text-pretty">
+        <p className="mt-3 max-w-80 text-body-text text-pretty">
           We sent a one-tap {linkNoun} to{" "}
           <strong className="font-semibold text-main-heading">
             {email.trim()}
@@ -58,7 +58,7 @@ export function SignIn({ mode }: { mode: "sign-in" | "sign-up" }) {
           Open email app
         </a>
 
-        <p className="mt-5 text-sm text-muted-text">
+        <p className="mt-5 text-sm text-body-text">
           Didn&apos;t get it?{" "}
           {secondsLeft > 0 ? (
             <span className="font-semibold text-main-heading">
@@ -66,7 +66,7 @@ export function SignIn({ mode }: { mode: "sign-in" | "sign-up" }) {
             </span>
           ) : (
             <button
-              className="cursor-pointer font-semibold text-main-heading"
+              className="relative cursor-pointer font-semibold text-main-heading max-sm:after:absolute max-sm:after:-inset-x-1 max-sm:after:-top-4.5 max-sm:after:-bottom-1.5"
               type="button"
               onClick={resend}>
               Resend
@@ -75,7 +75,7 @@ export function SignIn({ mode }: { mode: "sign-in" | "sign-up" }) {
         </p>
 
         <button
-          className="mt-3 cursor-pointer text-sm font-medium text-brand-ink"
+          className="relative mt-3 cursor-pointer text-sm font-medium text-brand-ink max-sm:after:absolute max-sm:after:-inset-x-1 max-sm:after:-top-1.5 max-sm:after:-bottom-4.5"
           type="button"
           onClick={useDifferentEmail}>
           Use a different email
@@ -89,7 +89,7 @@ export function SignIn({ mode }: { mode: "sign-in" | "sign-up" }) {
       <h1 className="text-xl font-semibold tracking-tight text-main-heading">
         {mode === "sign-in" ? "Sign in to Tippy" : "Create your Tippy account"}
       </h1>
-      <p className="mx-auto max-w-70 mt-1.5 text-muted-text text-pretty">
+      <p className="mx-auto max-w-70 mt-1.5 text-body-text text-pretty">
         Continue with Google or use a one-tap email link. No password to
         remember.
       </p>
@@ -115,7 +115,7 @@ export function SignIn({ mode }: { mode: "sign-in" | "sign-up" }) {
 
       <div className="my-6 flex items-center gap-3" aria-hidden="true">
         <span className="h-px flex-1 bg-line" />
-        <span className="text-ui-sm text-muted-text-2 dark:text-muted-text">
+        <span className="text-ui-sm text-body-text">
           or continue with email
         </span>
         <span className="h-px flex-1 bg-line" />
@@ -158,16 +158,16 @@ export function SignIn({ mode }: { mode: "sign-in" | "sign-up" }) {
         </Button>
       </form>
 
-      <p className="mt-5 text-ui-sm text-muted-text">
+      <p className="mt-5 text-ui-sm text-body-text">
         By continuing you agree to Tippy&apos;s{" "}
         <Link
-          className="font-medium text-main-heading hover:underline"
+          className="relative inline-block font-medium text-main-heading underline decoration-main-heading/30 underline-offset-4 hover:decoration-main-heading max-sm:after:absolute max-sm:after:-inset-x-1 max-sm:after:-inset-y-3.5"
           href="/terms">
           Terms
         </Link>{" "}
         and{" "}
         <Link
-          className="font-medium text-main-heading hover:underline"
+          className="relative inline-block font-medium text-main-heading underline decoration-main-heading/30 underline-offset-4 hover:decoration-main-heading max-sm:after:absolute max-sm:after:-inset-x-1 max-sm:after:-inset-y-3.5"
           href="/privacy">
           Privacy Policy
         </Link>

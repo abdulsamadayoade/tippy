@@ -22,7 +22,7 @@ function StatCard({
       <p
         className={cn(
           "mt-1 text-xl font-semibold tracking-tight",
-          alert ? "text-danger" : "text-main-heading",
+          alert ? "text-danger dark:text-red-300" : "text-main-heading",
         )}>
         {value}
       </p>
@@ -70,7 +70,7 @@ export default async function AdminDashboardPage() {
           alert={shortfall}
         />
         <StatCard
-          label="Wallet balance after creator obligations"
+          label="Left after creators"
           value={platformFunds !== null ? formatNaira(platformFunds) : "—"}
           alert={platformFunds !== null && platformFunds < 0}
         />

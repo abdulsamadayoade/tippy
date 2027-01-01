@@ -12,7 +12,7 @@ import { Logo } from "../elements/logo";
 export function Nav() {
   return (
     <nav
-      className="mx-auto flex w-full max-w-180 items-center justify-between gap-3 px-5.5 py-5"
+      className="mx-auto flex w-full max-w-180 items-center justify-between gap-3 px-5.5 py-5 max-sm:[&_:is(a,button)]:relative max-sm:[&_:is(a,button)]:after:absolute max-sm:[&_:is(a,button)]:after:-inset-x-1 max-sm:[&_:is(a,button)]:after:-inset-y-2.5 max-[23rem]:[&_:is(a,button)]:after:-inset-y-1"
       aria-label="Main">
       <Link href="/">
         <Logo />
@@ -52,14 +52,18 @@ function NavLinks() {
 function SignOutButton() {
   const router = useRouter();
   const [signingOut, setSigningOut] = useState(false);
+  const [signOutFailed, setSignOutFailed] = useState(false);
 
   async function signOut() {
     if (signingOut) return;
     setSigningOut(true);
 
-    const { error } = await authClient.signOut();
+    const { error } = await authClient
+      .signOut()
+      .catch(() => ({ error: true }));
     if (error) {
       setSigningOut(false);
+      setSignOutFailed(true);
       return;
     }
 
@@ -74,7 +78,7 @@ function SignOutButton() {
       loading={signingOut}
       loadingText="Signing out…"
       onClick={signOut}>
-      Sign out
+      {signOutFailed ? "Couldn’t sign out. Try again" : "Sign out"}
     </Button>
   );
 }

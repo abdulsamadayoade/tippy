@@ -1,4 +1,5 @@
 import { authClient } from "@/lib/auth-client";
+import { CONNECTION_ERROR } from "@/data/constants";
 import { INBOX_PROVIDERS } from "./data";
 
 function inboxUrl(email: string) {
@@ -15,14 +16,18 @@ async function requestMagicLink(email: string, claimUsername?: string | null) {
     ? `/onboarding?username=${encodeURIComponent(claimUsername)}`
     : "/onboarding";
 
-  const { error } = await authClient.signIn.magicLink({
-    email,
-    callbackURL: claimUsername ? onboardingUrl : "/overview",
-    newUserCallbackURL: onboardingUrl,
-    errorCallbackURL: "/login?error=link",
-  });
+  try {
+    const { error } = await authClient.signIn.magicLink({
+      email,
+      callbackURL: claimUsername ? onboardingUrl : "/overview",
+      newUserCallbackURL: onboardingUrl,
+      errorCallbackURL: "/login?error=link",
+    });
 
-  return error ? "We couldn’t send the link. Try again." : null;
+    return error ? "We couldn’t send the link. Try again." : null;
+  } catch {
+    return CONNECTION_ERROR;
+  }
 }
 
 async function signInWithGoogle({

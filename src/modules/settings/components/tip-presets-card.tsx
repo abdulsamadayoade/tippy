@@ -17,7 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { AmountInput } from "@/components/ui/amount-input";
 import { TextInput } from "@/components/ui/text-input";
-import { MAXIMUM_TIP } from "@/data/constants";
+import { CONNECTION_ERROR, MAXIMUM_TIP } from "@/data/constants";
 import { PRESET_LABEL_MAX_LENGTH } from "@/modules/profile/data";
 import { cn } from "@/lib/cn";
 import type { TipPreset } from "@/types";
@@ -40,6 +40,8 @@ export function TipPresetsCard({
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [resetting, setResetting] = useState(false);
+  const [resetError, setResetError] = useState("");
+  const [toggleError, setToggleError] = useState("");
   // Holds the optimistic switch value until the action's revalidated props
   // land, so the switch never flashes back to the stale value; reverts
   // automatically if the action fails.
@@ -88,13 +90,14 @@ export function TipPresetsCard({
     event.preventDefault();
     setSubmitAttempted(true);
     setServerErrors({});
+    setResetError("");
     if (!isDirty) return;
     if (hasClientErrors || saving) return;
 
     setSaving(true);
     const result = await updateTipPresets(
       values.map((slot) => ({ ...slot, label: slot.label.trim() })),
-    );
+    ).catch(() => ({ errors: { form: CONNECTION_ERROR } }));
     setSaving(false);
 
     if (result.errors) {
@@ -110,15 +113,28 @@ export function TipPresetsCard({
   async function handleReset() {
     if (resetting) return;
     setResetting(true);
-    await resetTipPresets();
+    setResetError("");
+    const result = await resetTipPresets().catch(() => ({
+      error: CONNECTION_ERROR,
+    }));
     setResetting(false);
+    if (result.error) {
+      play("error");
+      setResetError(result.error);
+    }
   }
 
   function toggleCustomAmount(enabled: boolean) {
+    setToggleError("");
     startToggleTransition(async () => {
       setOptimisticCustomAmount(enabled);
-      const result = await setAllowCustomAmount(enabled);
-      if (result.error) console.error(result.error);
+      const result = await setAllowCustomAmount(enabled).catch(() => ({
+        error: CONNECTION_ERROR,
+      }));
+      if (result.error) {
+        play("error");
+        setToggleError(result.error);
+      }
     });
   }
 
@@ -140,7 +156,7 @@ export function TipPresetsCard({
                 </span>
                 <button
                   className={cn(
-                    "relative rounded-full px-2 py-0.5 text-xs leading-none font-medium transition-colors duration-100 after:absolute after:-inset-2",
+                    "relative rounded-full px-2 py-0.5 text-xs leading-none font-medium transition-colors duration-100 after:absolute after:-inset-2 max-sm:after:-top-3.5",
                     slot.suggested
                       ? "cursor-default bg-soft text-body-text"
                       : "cursor-pointer text-muted-text hover:text-body-text",
@@ -157,7 +173,7 @@ export function TipPresetsCard({
                   label={`Preset ${index + 1} amount`}
                   visuallyHideLabel
                   controlClassName="mt-0 min-h-12"
-                  className="text-sm"
+                  className="text-base sm:text-sm"
                   value={slot.amount}
                   onValueChange={(amount) => setSlot(index, { amount })}
                   max={MAXIMUM_TIP}
@@ -182,9 +198,9 @@ export function TipPresetsCard({
           ))}
         </div>
 
-        {errors.form && (
-          <p className="mt-3 text-xs text-danger" role="alert">
-            {errors.form}
+        {(errors.form || resetError) && (
+          <p className="mt-3 text-xs text-danger dark:text-red-300" role="alert">
+            {errors.form || resetError}
           </p>
         )}
 
@@ -199,7 +215,7 @@ export function TipPresetsCard({
           </Button>
           {!usingDefaults && (
             <button
-              className="cursor-pointer text-ui-sm font-medium text-muted-text transition-colors duration-100 hover:text-body-text disabled:cursor-default disabled:opacity-60"
+              className="relative cursor-pointer text-ui-sm font-medium text-muted-text transition-colors duration-100 hover:text-body-text disabled:cursor-default disabled:opacity-60 max-sm:after:absolute max-sm:after:-inset-x-1.5 max-sm:after:-inset-y-3.25"
               type="button"
               disabled={resetting}
               onClick={handleReset}>
@@ -224,6 +240,13 @@ export function TipPresetsCard({
               ? "Supporters can type any amount"
               : "Preset amounts only"}
           </strong>
+          {toggleError && (
+            <p
+              className="mt-1 text-xs text-danger dark:text-red-300"
+              role="alert">
+              {toggleError}
+            </p>
+          )}
         </div>
         <Switch
           checked={customAmountShown}

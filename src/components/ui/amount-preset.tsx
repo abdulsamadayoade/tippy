@@ -46,7 +46,7 @@ export function AmountPreset({
       <span
         className={cn(
           "text-xs",
-          selected ? "text-white/56" : "text-muted-text",
+          selected ? "text-white/70" : "text-muted-text",
         )}>
         {label}
       </span>

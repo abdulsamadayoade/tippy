@@ -27,6 +27,7 @@ export default async function OverviewPage() {
       hasPayableBalance={payoutData.balance >= MINIMUM_WITHDRAWAL}
       displayName={creator.displayName}
       username={creator.username}
+      avatarUrl={creator.avatarUrl}
       tips={recentTips.tips}
       summary={stats.summary}
       periodTotals={stats.periods}

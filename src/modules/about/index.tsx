@@ -116,7 +116,7 @@ export function About() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Visit Monnify (opens in a new tab)"
-              className="mt-5 inline-flex items-center gap-2 text-xs text-muted-text hover:text-main-heading">
+              className="relative mt-5 inline-flex items-center gap-2 text-xs text-muted-text hover:text-main-heading max-sm:after:absolute max-sm:after:-inset-x-1 max-sm:after:-inset-y-3.5">
               Payments powered by
               <MonnifyLogo className="h-3.5 w-auto text-main-heading" />
             </a>
@@ -147,12 +147,12 @@ export function About() {
             <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
               <a
                 href="mailto:hello@tippy.cash"
-                className="font-medium text-main-heading underline decoration-main-heading/30 underline-offset-4 hover:decoration-main-heading">
+                className="relative font-medium text-main-heading underline decoration-main-heading/30 underline-offset-4 hover:decoration-main-heading max-sm:after:absolute max-sm:after:-inset-x-1 max-sm:after:-inset-y-3">
                 hello@tippy.cash
               </a>
               <Link
                 href="/support"
-                className="inline-flex items-center gap-1.5 font-medium text-main-heading hover:underline">
+                className="relative inline-flex items-center gap-1.5 font-medium text-main-heading hover:underline max-sm:after:absolute max-sm:after:-inset-x-1 max-sm:after:-inset-y-3">
                 Get support
                 <ArrowRightIcon className="size-4" aria-hidden="true" />
               </Link>

@@ -60,11 +60,11 @@ export function ProfileStep({
             <Button
               variant="secondary"
               size="xs"
-              className="h-8"
+              className="relative h-8 max-sm:after:absolute max-sm:after:-inset-x-1 max-sm:after:-inset-y-1.5"
               onClick={() => photoInputRef.current?.click()}>
               {photoUrl ? "Change photo" : "Add photo"}
             </Button>
-            <span className="text-ui-sm text-muted-text">
+            <span className="text-ui-sm text-body-text">
               Optional · a square image works best
             </span>
           </div>
@@ -110,7 +110,7 @@ export function ProfileStep({
             label="Short bio"
             labelClassName="text-main-heading"
             labelTrailing={
-              <span className="text-xs font-medium text-muted-text-2 tabular-nums">
+              <span className="text-xs font-medium text-body-text tabular-nums">
                 {bio.length}/{BIO_MAX_LENGTH}
               </span>
             }

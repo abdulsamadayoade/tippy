@@ -262,7 +262,7 @@ export default async function AdminLookupPage({
                         : ""}
                     </summary>
                     {event.processingError && (
-                      <p className="mt-2 text-sm text-danger">
+                      <p className="mt-2 text-sm text-danger dark:text-red-300">
                         {event.processingError}
                       </p>
                     )}
