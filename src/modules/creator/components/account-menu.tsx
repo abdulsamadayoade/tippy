@@ -1,12 +1,13 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { useTheme } from "next-themes";
 import { useMenuState } from "@/hooks/use-menu-state";
 import { useMounted } from "@/hooks/use-mounted";
 import { useSoundPreference } from "@/hooks/use-sound-preference";
 import { authClient } from "@/lib/auth-client";
+import { cn } from "@/lib/cn";
 import { CreatorAvatar } from "@/components/ui/creator-avatar";
 import { Dropdown } from "@/components/ui/dropdown";
 import Link from "next/link";
@@ -29,6 +30,7 @@ export function CreatorAccountMenu({
   avatarUrl,
 }: CreatorAccountMenuProps) {
   const router = useRouter();
+  const onSettings = usePathname() === "/settings";
   const [signingOut, setSigningOut] = useState(false);
   const { state, toggle, beginClose, containerRef, triggerRef } =
     useMenuState();
@@ -85,27 +87,33 @@ export function CreatorAccountMenu({
     <div ref={containerRef} className="relative">
       <button
         ref={triggerRef}
-        className="flex cursor-pointer items-center rounded-full transition-opacity duration-150 hover:opacity-90"
+        className="flex h-11 w-12 cursor-pointer items-center justify-center rounded-full transition-opacity duration-150 hover:opacity-90"
         type="button"
         aria-label="Account menu"
         aria-haspopup="menu"
         aria-expanded={state === "open"}
         data-cuelume-toggle="tick"
         onClick={toggle}>
-        <CreatorAvatar
-          size="small"
-          name={displayName}
-          seed={username}
-          photoUrl={avatarUrl}
-          loading="eager"
-        />
+        <span
+          className={cn(
+            "flex rounded-full",
+            onSettings && "ring-2 ring-brand-ink ring-offset-2 ring-offset-menu-bg",
+          )}>
+          <CreatorAvatar
+            size="small"
+            name={displayName}
+            seed={username}
+            photoUrl={avatarUrl}
+            loading="eager"
+          />
+        </span>
       </button>
 
       <Dropdown
         aria-label="Account"
-        origin="top-right"
+        origin="bottom-right"
         state={state}
-        className="absolute top-full shadow-menu right-0 z-30 mt-2 min-w-56 rounded-2xl bg-menu-bg p-1">
+        className="absolute -right-1.5 bottom-full shadow-menu z-30 mb-3.5 min-w-56 rounded-2xl bg-menu-bg p-1">
         <div className="min-w-0 px-2.5 py-2">
           <p className="truncate text-sm font-medium text-main-heading">
             {displayName}
@@ -119,6 +127,7 @@ export function CreatorAccountMenu({
             role="menuitem"
             href={href}
             key={href}
+            aria-current={href === "/settings" && onSettings ? "page" : undefined}
             data-cuelume-toggle="tick"
             onClick={beginClose}>
             <Icon className="size-4.5" />

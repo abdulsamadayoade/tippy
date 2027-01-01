@@ -272,6 +272,10 @@
     scroll-behavior: smooth;
   }
 
+  html:has([data-floating-navigation]) {
+    scroll-padding-bottom: 6rem;
+  }
+
   body {
     isolation: isolate;
     min-width: 320px;
