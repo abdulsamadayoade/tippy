@@ -1,5 +1,6 @@
 function formatNaira(amount: number) {
-  return `₦${amount.toLocaleString("en-NG")}`;
+  const sign = amount < 0 ? "-" : "";
+  return `${sign}₦${Math.abs(amount).toLocaleString("en-NG")}`;
 }
 
 function maskAccountNumber(accountNumber: string) {
