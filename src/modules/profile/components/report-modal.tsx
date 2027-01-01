@@ -77,7 +77,7 @@ export function ReportPage({ username }: { username: string }) {
   return (
     <>
       <button
-        className="mx-auto mt-3 block cursor-pointer text-xs text-muted-text-2 transition-colors duration-100 hover:text-muted-text hover:underline"
+        className="cursor-pointer text-xs text-muted-text-2 transition-colors duration-100 hover:text-muted-text hover:underline"
         type="button"
         onClick={openModal}>
         Report this page

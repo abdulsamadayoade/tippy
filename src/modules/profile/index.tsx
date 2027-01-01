@@ -384,20 +384,18 @@ export function Profile({
               )}
             </Button>
             <Secured />
-            <div
-              className="mx-auto mt-5 h-px w-16 bg-divider"
-              aria-hidden="true"
-            />
-            <Link
-              className="group mx-auto mt-2 flex min-h-11 w-fit items-center gap-1.5 px-3 text-xs text-muted-text transition-colors duration-150 hover:text-main-heading [&_span]:text-sm [&_svg]:size-4"
-              href="/">
-              {!viewerSignedIn && "Get your own page on"}
-              <Logo />
-              {!viewerSignedIn && (
-                <ArrowRightIcon className="-ml-1 size-3! -rotate-45 transition-[translate] duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" />
-              )}
-            </Link>
-            <ReportPage username={creator.username} />
+            <div className="mt-5 flex items-center justify-between gap-3 border-t border-divider pt-4">
+              <Link
+                className="group flex items-center gap-1.5 text-xs text-muted-text transition-colors duration-150 hover:text-main-heading [&_span]:text-sm [&_svg]:size-4"
+                href="/">
+                {!viewerSignedIn && "Get your own page on"}
+                <Logo />
+                {!viewerSignedIn && (
+                  <ArrowRightIcon className="-ml-0.5 size-3! -rotate-45 max-phone-sm:hidden transition-[translate] duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" />
+                )}
+              </Link>
+              <ReportPage username={creator.username} />
+            </div>
           </section>
 
           {step === "success" && (
