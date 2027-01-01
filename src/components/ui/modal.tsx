@@ -12,12 +12,9 @@ type ModalProps = {
   onClose: () => void;
   labelledBy?: string;
   describedBy?: string;
-  variant?: "center" | "panel";
   dismissible?: boolean;
-  restoreFocus?: boolean;
   initialFocusRef?: React.RefObject<HTMLElement | null>;
   className?: string;
-  overlayClassName?: string;
   children: ReactNode;
 };
 
@@ -26,15 +23,11 @@ export function Modal({
   onClose,
   labelledBy,
   describedBy,
-  variant = "center",
   dismissible = true,
-  restoreFocus = true,
   initialFocusRef,
   className,
-  overlayClassName,
   children,
 }: ModalProps) {
-  const panelReveal = variant === "panel";
   const {
     isMounted,
     isOpen,
@@ -42,21 +35,16 @@ export function Modal({
     phase,
     open: startOpen,
     close: startClose,
-  } = useModalTransition(
-    panelReveal ? "--panel-close-dur" : "--modal-close-dur",
-    panelReveal ? 350 : 150,
-  );
+  } = useModalTransition();
   const dialogRef = useRef<HTMLDivElement>(null);
 
   const dismissibleRef = useRef(dismissible);
-  const restoreFocusRef = useRef(restoreFocus);
   const onCloseRef = useRef(onClose);
 
   useEffect(() => {
     dismissibleRef.current = dismissible;
-    restoreFocusRef.current = restoreFocus;
     onCloseRef.current = onClose;
-  }, [dismissible, onClose, restoreFocus]);
+  }, [dismissible, onClose]);
 
   useEffect(() => {
     if (open) startOpen();
@@ -117,7 +105,7 @@ export function Modal({
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeydown);
 
-      if (restoreFocusRef.current && previouslyFocused?.isConnected) {
+      if (previouslyFocused?.isConnected) {
         window.requestAnimationFrame(() => previouslyFocused.focus());
       }
     };
@@ -129,10 +117,7 @@ export function Modal({
     <div
       className={cn(
         "fixed inset-0 z-50 flex bg-ink/40 opacity-0 transition-opacity ease-(--ease-smooth) data-[state=open]:opacity-100 data-[state=closing]:pointer-events-none data-[state=open]:starting:opacity-0 motion-reduce:transition-none",
-        panelReveal
-          ? "items-end justify-center overflow-hidden duration-(--panel-close-dur) data-[state=open]:duration-400"
-          : "items-center justify-center p-4 duration-(--modal-close-dur) data-[state=open]:duration-250",
-        overlayClassName,
+        "items-center justify-center p-4 duration-(--modal-close-dur) data-[state=open]:duration-250",
       )}
       data-state={phase}
       role="presentation"
@@ -144,9 +129,7 @@ export function Modal({
         ref={dialogRef}
         className={cn(
           "pointer-events-none opacity-0 ease-(--ease-smooth) data-[state=open]:pointer-events-auto data-[state=open]:opacity-100 data-[state=open]:starting:opacity-0 motion-reduce:transition-none",
-          panelReveal
-            ? "translate-y-[93.5px] blur-[2px] transition-[translate,opacity,filter] duration-(--panel-close-dur) will-change-[translate,opacity,filter] data-[state=open]:translate-y-0 data-[state=open]:blur-none data-[state=open]:duration-400 data-[state=open]:starting:translate-y-[93.5px] data-[state=open]:starting:blur-[2px]"
-            : "origin-center scale-[0.96] transition-[scale,opacity] duration-250 will-change-[scale,opacity] data-[state=open]:scale-100 data-[state=closing]:duration-(--modal-close-dur) data-[state=open]:starting:scale-[0.96]",
+          "origin-center scale-[0.96] transition-[scale,opacity] duration-250 will-change-[scale,opacity] data-[state=open]:scale-100 data-[state=closing]:duration-(--modal-close-dur) data-[state=open]:starting:scale-[0.96]",
           className,
         )}
         data-state={phase}

@@ -24,6 +24,8 @@ type ProfileProps = {
 
 type Step = "form" | "success";
 
+type PaymentPhase = "idle" | "opening" | "confirming";
+
 type CheckoutResponse = {
   paymentReference: string;
   amount: number;
@@ -43,20 +45,6 @@ type SuccessProps = {
   reset: () => void;
 };
 
-type CheckoutPanelProps = {
-  creatorName: string;
-  creatorUsername: string;
-  creatorPhotoUrl?: string | null;
-  amount: number;
-  message: string;
-  tipperName: string;
-  paying: boolean;
-  error?: string;
-  onSubmit: () => void;
-  onClose: () => void;
-  closeRef?: RefObject<HTMLButtonElement | null>;
-};
-
 type PresetLabels = [string, string, string, string];
 
 type ResolvedPreset = {
@@ -70,9 +58,9 @@ export type {
   ProfileProps,
   MonnifyClientConfig,
   Step,
+  PaymentPhase,
   CheckoutResponse,
   SuccessProps,
-  CheckoutPanelProps,
   PresetLabels,
   ResolvedPreset,
 };
