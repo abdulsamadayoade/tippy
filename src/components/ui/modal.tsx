@@ -1,11 +1,35 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { useModalTransition } from "@/hooks/use-modal-transition";
 import { cn } from "@/lib/cn";
+import { SheetHandle } from "./sheet-handle";
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+const ANCHOR_GAP = 10;
+
+function placeByAnchor(dialog: HTMLElement, anchor: HTMLElement) {
+  const rect = anchor.getBoundingClientRect();
+  const { clientWidth, clientHeight } = document.documentElement;
+  const above = rect.top + rect.height / 2 > clientHeight / 2;
+
+  const place = {
+    "--anchor-right": `${Math.max(16, clientWidth - rect.right)}px`,
+    "--anchor-top": above ? "auto" : `${rect.bottom + ANCHOR_GAP}px`,
+    "--anchor-bottom": above
+      ? `${clientHeight - rect.top + ANCHOR_GAP}px`
+      : "auto",
+    "--anchor-room": `${(above ? rect.top : clientHeight - rect.bottom) - ANCHOR_GAP - 16}px`,
+    "--anchor-origin": above ? "bottom right" : "top right",
+  };
+
+  for (const [name, value] of Object.entries(place)) {
+    dialog.style.setProperty(name, value);
+  }
+}
 
 type ModalProps = {
   open: boolean;
@@ -14,6 +38,7 @@ type ModalProps = {
   describedBy?: string;
   dismissible?: boolean;
   initialFocusRef?: React.RefObject<HTMLElement | null>;
+  anchorRef?: React.RefObject<HTMLElement | null>;
   className?: string;
   children: ReactNode;
 };
@@ -25,6 +50,7 @@ export function Modal({
   describedBy,
   dismissible = true,
   initialFocusRef,
+  anchorRef,
   className,
   children,
 }: ModalProps) {
@@ -55,7 +81,8 @@ export function Modal({
     if (!isOpen) return;
 
     const previousOverflow = document.body.style.overflow;
-    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const previouslyFocused =
+      anchorRef?.current ?? (document.activeElement as HTMLElement | null);
     document.body.style.overflow = "hidden";
 
     const focusFrame = window.requestAnimationFrame(() => {
@@ -74,10 +101,11 @@ export function Modal({
       if (event.key !== "Tab") return;
 
       const dialog = dialogRef.current;
-      const focusable =
-        dialog?.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR);
+      const focusable = Array.from(
+        dialog?.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR) ?? [],
+      ).filter((element) => !element.closest("[inert]"));
 
-      if (!dialog || !focusable?.length) {
+      if (!dialog || !focusable.length) {
         event.preventDefault();
         dialog?.focus();
         return;
@@ -109,15 +137,32 @@ export function Modal({
         window.requestAnimationFrame(() => previouslyFocused.focus());
       }
     };
-  }, [isOpen, initialFocusRef]);
+  }, [isOpen, initialFocusRef, anchorRef]);
+
+  useLayoutEffect(() => {
+    if (!isMounted || !anchorRef) return;
+
+    const place = () => {
+      if (dialogRef.current && anchorRef.current) {
+        placeByAnchor(dialogRef.current, anchorRef.current);
+      }
+    };
+
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [isMounted, isOpen, anchorRef]);
 
   if (!isMounted) return null;
 
-  return (
+  const modal = (
     <div
       className={cn(
-        "fixed inset-0 z-50 flex bg-ink/40 opacity-0 transition-opacity ease-(--ease-smooth) data-[state=open]:opacity-100 data-[state=closing]:pointer-events-none data-[state=open]:starting:opacity-0 motion-reduce:transition-none",
-        "items-center justify-center p-4 duration-(--modal-close-dur) data-[state=open]:duration-250",
+        "fixed inset-0 z-50 flex opacity-0 transition-opacity ease-(--ease-smooth) data-[state=open]:opacity-100 data-[state=closing]:pointer-events-none data-[state=open]:starting:opacity-0 motion-reduce:transition-none",
+        "duration-(--modal-close-dur) data-[state=open]:duration-250",
+        anchorRef
+          ? "items-end bg-black/40 sm:bg-transparent"
+          : "items-center justify-center bg-ink/40 p-4",
       )}
       data-state={phase}
       role="presentation"
@@ -128,8 +173,14 @@ export function Modal({
       <div
         ref={dialogRef}
         className={cn(
-          "pointer-events-none opacity-0 ease-(--ease-smooth) data-[state=open]:pointer-events-auto data-[state=open]:opacity-100 data-[state=open]:starting:opacity-0 motion-reduce:transition-none",
-          "origin-center scale-[0.96] transition-[scale,opacity] duration-250 will-change-[scale,opacity] data-[state=open]:scale-100 data-[state=closing]:duration-(--modal-close-dur) data-[state=open]:starting:scale-[0.96]",
+          "pointer-events-none ease-(--ease-smooth) data-[state=open]:pointer-events-auto motion-reduce:transition-none",
+          "duration-250 data-[state=closing]:duration-(--modal-close-dur)",
+          anchorRef
+            ? cn(
+              "w-full translate-y-full transition-[translate,scale,opacity] data-[state=open]:translate-y-0",
+              "sm:absolute sm:top-(--anchor-top) sm:right-(--anchor-right) sm:bottom-(--anchor-bottom) sm:max-h-(--anchor-room) sm:origin-(--anchor-origin) sm:translate-y-0 sm:scale-[0.97] sm:opacity-0 sm:data-[state=open]:scale-100 sm:data-[state=open]:opacity-100",
+            )
+            : "origin-center scale-[0.96] opacity-0 transition-[scale,opacity] will-change-[scale,opacity] data-[state=open]:scale-100 data-[state=open]:opacity-100 data-[state=open]:starting:scale-[0.96] data-[state=open]:starting:opacity-0",
           className,
         )}
         data-state={phase}
@@ -138,8 +189,11 @@ export function Modal({
         aria-labelledby={labelledBy}
         aria-describedby={describedBy}
         tabIndex={-1}>
+        {anchorRef && <SheetHandle sheetRef={dialogRef} onDismiss={onClose} />}
         {children}
       </div>
     </div>
   );
+
+  return anchorRef ? createPortal(modal, document.body) : modal;
 }
