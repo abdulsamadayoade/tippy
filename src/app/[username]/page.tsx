@@ -16,7 +16,7 @@ export async function generateMetadata({
   const { username } = await params;
   const tipCreator = await getCreatorByUsername(username);
 
-  if (!tipCreator) return { title: "Tip" };
+  if (!tipCreator) return { title: "Page not found" };
 
   const title = `Tip ${tipCreator.displayName}`;
   const description = `Send ${tipCreator.displayName} a secure tip in naira and add a personal note.`;

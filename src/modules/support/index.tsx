@@ -39,7 +39,7 @@ export function Support() {
               <span key={href}>
                 {index > 0 ? (index === LINKS.length - 1 ? " and " : ", ") : ""}
                 <Link
-                  className="font-medium text-main-heading border-transparent border-2 border-dashed hover:border-body-text"
+                  className="font-medium text-main-heading underline decoration-main-heading/30 underline-offset-4 border-transparent border-2 border-dashed hover:border-body-text hover:no-underline"
                   href={href}>
                   {label}
                 </Link>

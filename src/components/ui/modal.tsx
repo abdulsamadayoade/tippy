@@ -162,7 +162,7 @@ export function Modal({
         "duration-(--modal-close-dur) data-[state=open]:duration-250",
         anchorRef
           ? "items-end bg-black/40 sm:bg-transparent"
-          : "items-center justify-center bg-ink/40 p-4",
+          : "items-center justify-center bg-ink/40 p-4 dark:bg-black/40",
       )}
       data-state={phase}
       role="presentation"

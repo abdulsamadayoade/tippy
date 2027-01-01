@@ -161,13 +161,13 @@ export function SignIn({ mode }: { mode: "sign-in" | "sign-up" }) {
       <p className="mt-5 text-ui-sm text-body-text">
         By continuing you agree to Tippy&apos;s{" "}
         <Link
-          className="relative inline-block font-medium text-main-heading hover:underline max-sm:after:absolute max-sm:after:-inset-x-1 max-sm:after:-inset-y-3.5"
+          className="relative inline-block font-medium text-main-heading underline decoration-main-heading/30 underline-offset-4 hover:decoration-main-heading max-sm:after:absolute max-sm:after:-inset-x-1 max-sm:after:-inset-y-3.5"
           href="/terms">
           Terms
         </Link>{" "}
         and{" "}
         <Link
-          className="relative inline-block font-medium text-main-heading hover:underline max-sm:after:absolute max-sm:after:-inset-x-1 max-sm:after:-inset-y-3.5"
+          className="relative inline-block font-medium text-main-heading underline decoration-main-heading/30 underline-offset-4 hover:decoration-main-heading max-sm:after:absolute max-sm:after:-inset-x-1 max-sm:after:-inset-y-3.5"
           href="/privacy">
           Privacy Policy
         </Link>

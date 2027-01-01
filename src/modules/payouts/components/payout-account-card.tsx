@@ -337,7 +337,7 @@ export function PayoutAccountCard({
         initialFocusRef={cancelDeleteRef}
         className="w-full max-w-95 rounded-[20px] bg-card-bg p-5.5 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.4)]">
         <span
-          className="mx-auto flex size-12 items-center justify-center rounded-full bg-danger-soft dark:bg-danger dark:text-danger-soft text-danger"
+          className="mx-auto flex size-12 items-center justify-center rounded-full bg-danger-soft dark:bg-danger-solid dark:text-[#fff1f1] text-danger"
           aria-hidden="true">
           <TrashIcon className="size-6" />
         </span>
@@ -368,7 +368,7 @@ export function PayoutAccountCard({
             Cancel
           </Button>
           <button
-            className="major-button major-button-danger inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full bg-danger px-4 py-3 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-70"
+            className="major-button major-button-danger inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full bg-danger-solid px-4 py-3 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-70"
             type="button"
             data-cuelume-press=""
             data-cuelume-release=""

@@ -25,11 +25,12 @@ function getNextPayoutDate(now = new Date()) {
   const LAGOS_OFFSET_MS = 60 * 60 * 1000;
   const lagos = new Date(now.getTime() + LAGOS_OFFSET_MS);
   const daysUntilFriday = (5 - lagos.getUTCDay() + 7) % 7;
+  const alreadyRan = daysUntilFriday === 0 && lagos.getUTCHours() >= 10;
   const friday = new Date(
     Date.UTC(
       lagos.getUTCFullYear(),
       lagos.getUTCMonth(),
-      lagos.getUTCDate() + daysUntilFriday,
+      lagos.getUTCDate() + (alreadyRan ? 7 : daysUntilFriday),
     ),
   );
   return friday.toISOString().slice(0, 10);
@@ -51,7 +52,14 @@ function formatRelativeTime(iso: string, now = new Date()) {
   return formatDate(iso.slice(0, 10), { day: "numeric", month: "short" });
 }
 
+function getErrorMessage(error: unknown, fallback: string) {
+  return error instanceof Error && error.name === "Error" && error.message
+    ? error.message
+    : fallback;
+}
+
 export {
+  getErrorMessage,
   formatNaira,
   maskAccountNumber,
   formatDate,

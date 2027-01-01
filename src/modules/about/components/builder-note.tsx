@@ -33,7 +33,7 @@ export function BuilderNote() {
       <div className="mt-4 flex flex-wrap items-center justify-between gap-x-5 gap-y-3">
         <Link
           href="/abdul"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-main-heading underline decoration-main-heading/30 underline-offset-4 hover:decoration-main-heading">
+          className="relative inline-flex items-center gap-1.5 text-sm font-medium text-main-heading underline decoration-main-heading/30 underline-offset-4 hover:decoration-main-heading max-sm:after:absolute max-sm:after:-inset-x-1 max-sm:after:-inset-y-3">
           My Tippy page
           <ArrowRightIcon className="size-4" aria-hidden="true" />
         </Link>
