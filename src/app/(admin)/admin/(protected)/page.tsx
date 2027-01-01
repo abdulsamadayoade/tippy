@@ -70,7 +70,7 @@ export default async function AdminDashboardPage() {
           alert={shortfall}
         />
         <StatCard
-          label="Wallet balance after creator obligations"
+          label="Left after creators"
           value={platformFunds !== null ? formatNaira(platformFunds) : "—"}
           alert={platformFunds !== null && platformFunds < 0}
         />

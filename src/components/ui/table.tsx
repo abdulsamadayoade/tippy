@@ -7,7 +7,7 @@ type TableProps = ComponentPropsWithoutRef<"table"> & {
 
 export function Table({ containerClassName, className, ...props }: TableProps) {
   return (
-    <div className={cn("w-full overflow-x-auto", containerClassName)}>
+    <div className={cn("relative w-full overflow-x-auto", containerClassName)}>
       <table className={cn("w-full text-left text-sm", className)} {...props} />
     </div>
   );
