@@ -17,7 +17,6 @@ import { TextArea } from "@/components/ui/text-area";
 import { TextInput } from "@/components/ui/text-input";
 import { AmountCustom } from "@/components/ui/amount-custom";
 import { AmountPreset } from "@/components/ui/amount-preset";
-import { Switch } from "@/components/ui/switch";
 import { Header } from "./components/header";
 import { ReportPage } from "./components/report-modal";
 import { Secured } from "@/components/elements/secured";
@@ -36,7 +35,6 @@ export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
   const [message, setMessage] = useState("");
   const [tipperName, setTipperName] = useState("");
   const [tipperEmail, setTipperEmail] = useState("");
-  const [anonymous, setAnonymous] = useState(false);
   const [step, setStep] = useState<Step>("form");
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [paying, setPaying] = useState(false);
@@ -168,8 +166,8 @@ export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
           username: creator.username,
           amount,
           note: message,
-          anonymous,
-          tipperName: anonymous ? "" : tipperName,
+          anonymous: !tipperName.trim(),
+          tipperName,
           tipperEmail: tipperEmail.trim(),
         }),
       });
@@ -228,7 +226,6 @@ export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
     setMessage("");
     setTipperName("");
     setTipperEmail("");
-    setAnonymous(false);
     setPaymentError("");
     setCheckState("out");
     setStep("form");
@@ -306,33 +303,19 @@ export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
               onChange={(event) => setMessage(event.target.value)}
             />
 
-            <div className="-mx-1.25 -mb-1.25" inert={anonymous}>
-              <div
-                className={cn(
-                  "grid transition-[grid-template-rows] duration-250 ease-(--ease-smooth) motion-reduce:transition-none",
-                  anonymous ? "grid-rows-[0fr]" : "grid-rows-[1fr]",
-                )}>
-                <div
-                  className={cn(
-                    "min-h-0 overflow-hidden transition-[opacity,filter] duration-250 ease-(--ease-smooth) motion-reduce:transition-none",
-                    anonymous ? "opacity-0 blur-[2px]" : "opacity-100 blur-none",
-                  )}>
-                  <TextInput
-                    containerClassName="mt-2.5 px-1.25 pb-1.25"
-                    label="Your name"
-                    visuallyHideLabel
-                    id="tipper-name"
-                    name="tipperName"
-                    type="text"
-                    autoComplete="name"
-                    maxLength={50}
-                    placeholder="Your name (optional)"
-                    value={tipperName}
-                    onChange={(event) => setTipperName(event.target.value)}
-                  />
-                </div>
-              </div>
-            </div>
+            <TextInput
+              containerClassName="mt-2.5"
+              label="Name (leave blank to stay anonymous)"
+              visuallyHideLabel
+              id="tipper-name"
+              name="tipperName"
+              type="text"
+              autoComplete="name"
+              maxLength={50}
+              placeholder="Name (leave blank to stay anonymous)"
+              value={tipperName}
+              onChange={(event) => setTipperName(event.target.value)}
+            />
 
             <TextInput
               containerClassName="mt-2.5"
@@ -353,15 +336,6 @@ export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
                   : "Enter a valid email, or leave this blank."
               }
               onChange={(event) => setTipperEmail(event.target.value)}
-            />
-
-            <Switch
-              className="mt-3.5"
-              data-cuelume-toggle={undefined}
-              checked={anonymous}
-              onCheckedChange={setAnonymous}
-              label="Tip privately"
-              description={`${creator.displayName} will see “Anonymous” instead of your name`}
             />
 
             <Button
