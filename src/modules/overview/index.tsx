@@ -6,13 +6,14 @@ import { TipList } from "@/modules/creator/components/tip-list";
 import { MetricCard } from "@/modules/creator/components/metric-card";
 import { formatNaira } from "@/lib/utils";
 import { SummaryBanner } from "./components/summary-banner";
-import { ShareLinkCard } from "./components/share-link-card";
+import { ShareButton } from "./components/share-button";
 import type { TipPeriod, OverviewProps } from "./types";
 
 export function Overview({
   hasPayableBalance,
   displayName,
   username,
+  avatarUrl,
   tips,
   summary,
   periodTotals,
@@ -20,19 +21,24 @@ export function Overview({
 }: OverviewProps) {
   const [period, setPeriod] = useState<TipPeriod>(periodTotals.month.count > 0 ? "month" : "all");
   const periodSummary = periodTotals[period];
+  const firstName = displayName.trim().split(/\s+/, 1)[0];
 
   return (
     <section
       id="creator-overview-panel"
       aria-labelledby="creator-overview-link">
-      <p className="text-ui-sm text-muted-text">
-        Good to see you, {displayName}.
-      </p>
-      <h1 className="mt-0.5 text-lg leading-page-heading font-medium tracking-display text-main-heading">
-        Here’s what your community sent.
-      </h1>
+      <div className="flex items-center justify-between gap-3">
+        <h1 className="min-w-0 text-xl leading-page-heading font-medium tracking-display wrap-anywhere text-main-heading">
+          {firstName ? `Good to see you, ${firstName}.` : "Good to see you."}
+        </h1>
+        <ShareButton
+          displayName={displayName}
+          username={username}
+          avatarUrl={avatarUrl}
+        />
+      </div>
 
-      <div className="mt-5.5 grid grid-cols-3 gap-3 max-dashboard:grid-cols-2 max-phone-sm:grid-cols-1">
+      <div className="mt-6 grid grid-cols-3 gap-3 max-dashboard:grid-cols-2 max-phone-sm:grid-cols-1">
         <SummaryBanner
           total={periodSummary.total}
           count={periodSummary.count}
@@ -50,8 +56,6 @@ export function Overview({
           value={formatNaira(summary.average)}
         />
       </div>
-
-      <ShareLinkCard username={username} />
 
       <section className="mt-7" aria-labelledby="recent-tips-heading">
         <div className="flex items-baseline justify-between gap-3">

@@ -18,10 +18,16 @@ type OverviewProps = {
   hasPayableBalance: boolean;
   displayName: string;
   username: string;
+  avatarUrl: string | null;
   tips: Tip[];
   summary: TipSummary;
   periodTotals: TipPeriodTotals;
   automaticPayoutActive: boolean;
 };
 
-export type { TipPeriod, SummaryBannerProps, PeriodMenuProps, OverviewProps };
+export type {
+  TipPeriod,
+  SummaryBannerProps,
+  PeriodMenuProps,
+  OverviewProps,
+};
