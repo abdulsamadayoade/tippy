@@ -248,14 +248,9 @@ export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
               "bg-card-bg shadow-surface mx-auto w-full max-w-130",
               "mt-8 rounded-t-[18px] p-5 shadow-surface-raised",
             )}>
-            <div>
-              <h2 className="text-base font-medium text-main-heading">
-                Support {creator.displayName}
-              </h2>
-              <p className="text-ui-sm text-muted-text">
-                Choose an amount and add a note if you&apos;d like.
-              </p>
-            </div>
+            <h2 className="text-base font-medium text-main-heading">
+              Support {creator.displayName}
+            </h2>
 
             <div
               className="mt-4 grid grid-cols-2 gap-2"
@@ -389,6 +384,7 @@ export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
           creatorPhotoUrl={creator.avatarUrl}
           amount={amount}
           message={message}
+          tipperName={tipperName}
           paying={paying}
           error={paymentError}
           onSubmit={submitTip}

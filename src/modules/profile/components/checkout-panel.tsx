@@ -13,6 +13,7 @@ export function CheckoutPanel({
   creatorPhotoUrl,
   amount,
   message,
+  tipperName,
   paying,
   error,
   onSubmit,
@@ -56,6 +57,9 @@ export function CheckoutPanel({
         <strong className="mt-1.5 block text-2xl font-medium tracking-display text-main-heading">
           {formatNaira(amount)}
         </strong>
+        <span className="mt-1 block text-sm wrap-break-word text-muted-text">
+          From {tipperName.trim() || "Anonymous"}
+        </span>
       </div>
 
       {message.trim() && (

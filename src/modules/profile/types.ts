@@ -49,6 +49,7 @@ type CheckoutPanelProps = {
   creatorPhotoUrl?: string | null;
   amount: number;
   message: string;
+  tipperName: string;
   paying: boolean;
   error?: string;
   onSubmit: () => void;
