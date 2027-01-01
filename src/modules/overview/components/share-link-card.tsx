@@ -46,7 +46,7 @@ export function ShareLinkCard({ username }: { username: string }) {
         </strong>
       </div>
       <button
-        className="major-button inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-2.5 py-1 text-ui-sm font-medium text-white transition-[background-color,transform] duration-150 active:scale-[0.985]"
+        className="major-button inline-flex min-w-25.5 cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-2.5 py-1 text-ui-sm leading-4.5 font-medium text-white transition-[background-color,transform] duration-150 active:scale-[0.985]"
         type="button"
         data-cuelume-press=""
         onClick={copyTipLink}>
@@ -55,7 +55,7 @@ export function ShareLinkCard({ username }: { username: string }) {
         ) : (
           <CopyIcon className="size-4.5" />
         )}
-        {copied ? "Link copied" : "Copy link"}
+        {copied ? "Copied" : "Copy link"}
       </button>
     </article>
   );
