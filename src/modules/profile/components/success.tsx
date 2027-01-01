@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { formatNaira } from "@/lib/utils";
 import { PaySuccessIcon } from "@/components/icons/pay-success";
 import { Button } from "@/components/ui/button";
@@ -11,6 +12,7 @@ export function Success({
   message,
   receiptEmail,
   creatorName,
+  viewerSignedIn,
   reset,
 }: SuccessProps) {
   return (
@@ -60,10 +62,21 @@ export function Success({
         )}
 
         <div className="mt-6">
-          <Button className="w-full" onClick={reset}>
+          <Button className="w-full" sound="none" onClick={reset}>
             Tip {creatorName} again
           </Button>
         </div>
+
+        {!viewerSignedIn && (
+          <p className="mt-4 text-ui-sm text-muted-text">
+            Want your own page?{" "}
+            <Link
+              className="font-medium text-main-heading hover:underline"
+              href="/register">
+              Claim your link
+            </Link>
+          </p>
+        )}
       </div>
     </section>
   );

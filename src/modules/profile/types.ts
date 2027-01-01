@@ -39,6 +39,7 @@ type SuccessProps = {
   amount: number;
   message: string;
   receiptEmail?: string;
+  viewerSignedIn: boolean;
   reset: () => void;
 };
 

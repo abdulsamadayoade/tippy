@@ -43,8 +43,6 @@ export function CheckoutPanel({
           className="inline-flex size-10 text-main-heading cursor-pointer items-center justify-center rounded-full bg-soft disabled:cursor-not-allowed disabled:opacity-45"
           type="button"
           aria-label="Close checkout"
-          data-cuelume-press=""
-          data-cuelume-release=""
           disabled={paying}
           onClick={onClose}>
           <CloseIcon size={24} className="size-5" />
@@ -78,6 +76,7 @@ export function CheckoutPanel({
 
       <Button
         className="w-full"
+        sound="none"
         loading={paying}
         loadingText="Confirming your tip…"
         onClick={onSubmit}>
@@ -86,6 +85,7 @@ export function CheckoutPanel({
 
       <Button
         variant="ghost"
+        sound="none"
         size="sm"
         className="mx-auto mt-2 block"
         disabled={paying}

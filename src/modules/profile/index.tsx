@@ -21,9 +21,9 @@ import { Switch } from "@/components/ui/switch";
 import { Header } from "./components/header";
 import { ReportPage } from "./components/report-modal";
 import { Secured } from "@/components/elements/secured";
-import { Nav } from "@/components/layout/nav";
 import { CheckoutPanel } from "./components/checkout-panel";
 import { Success } from "./components/success";
+import { TopBar } from "./components/top-bar";
 import type { CheckoutResponse, Step, ProfileProps } from "./types";
 
 export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
@@ -99,7 +99,6 @@ export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
 
   function failTip() {
     releasePaying();
-    play("error");
     setPaymentError(
       "Your payment didn’t complete, so no tip was sent. You can try again.",
     );
@@ -140,18 +139,20 @@ export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
     if (paying) return;
 
     if (!monnify) {
-      play("error");
       setPaymentError("Payments aren’t available right now. Try again later.");
       return;
     }
 
     if (!window.MonnifySDK) {
-      play("error");
       setPaymentError(
         "We couldn’t load the secure payment window. Check your connection and try again.",
       );
       return;
     }
+
+    // Browsers only allow audio started by a tap. The success sound plays later,
+    // after the payment is confirmed, so unlock audio now with an inaudible one.
+    play("success", { volume: 0.0001 });
 
     payingRef.current = true;
     setPaying(true);
@@ -187,7 +188,6 @@ export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
         category: "checkout.start",
         tags: { creator: creator.username },
       });
-      play("error");
       setPaymentError(
         error instanceof Error && error.message
           ? error.message
@@ -241,7 +241,7 @@ export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
         strategy="afterInteractive"
       />
       <div className="min-h-screen flex flex-col justify-between">
-        <Nav signedIn={viewerSignedIn} />
+        <TopBar signedIn={viewerSignedIn} />
 
         <main className="md:min-h-screen overflow-x-hidden pt-10 flex-1 flex flex-col justify-between">
           <Header creator={creator} />
@@ -357,6 +357,7 @@ export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
 
             <Switch
               className="mt-3.5"
+              data-cuelume-toggle={undefined}
               checked={anonymous}
               onCheckedChange={setAnonymous}
               label="Tip privately"
@@ -365,6 +366,7 @@ export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
 
             <Button
               className="w-full mt-4"
+              sound="none"
               disabled={!amountIsValid || !emailIsValid}
               onClick={openCheckout}>
               {amountIsValid ? (
@@ -390,6 +392,7 @@ export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
               amount={amount}
               message={message}
               receiptEmail={tipperEmail.trim()}
+              viewerSignedIn={viewerSignedIn}
               reset={reset}
             />
           )}

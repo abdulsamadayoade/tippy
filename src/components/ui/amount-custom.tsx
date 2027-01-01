@@ -40,7 +40,6 @@ export function AmountCustom({
             ? "bg-primary text-white  shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_2px_6px_rgba(0,0,0,0.18)] focus-within:shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_2px_6px_rgba(0,0,0,0.18),0_0_0_4px_color-mix(in_srgb,var(--color-primary)_16%,transparent)]"
             : "cursor-pointer bg-card-bg text-main-heading shadow-surface hover:-translate-y-px focus-within:shadow-[inset_0_0_0_1px_var(--color-primary),0_0_0_4px_color-mix(in_srgb,var(--color-primary)_12%,transparent),0_4px_12px_color-mix(in_srgb,var(--color-primary)_8%,transparent)]",
         )}
-        data-cuelume-toggle={selected ? undefined : "tick"}
         onMouseDown={(event) => {
           if (event.target === inputRef.current) return;
           event.preventDefault();

@@ -9,11 +9,7 @@ import { SoundToggle } from "../ui/sound-toggle";
 import { ThemeToggle } from "../ui/theme-toggle";
 import { Logo } from "../elements/logo";
 
-type NavProps = {
-  signedIn?: boolean;
-};
-
-export function Nav({ signedIn = false }: NavProps) {
+export function Nav() {
   return (
     <nav
       className="mx-auto flex w-full max-w-180 items-center justify-between gap-3 px-5.5 py-5"
@@ -22,7 +18,7 @@ export function Nav({ signedIn = false }: NavProps) {
         <Logo />
       </Link>
       <div className="flex min-w-0 flex-wrap items-center justify-end gap-2">
-        <NavLinks signedIn={signedIn} />
+        <NavLinks />
         <div className="flex shrink-0 items-center gap-2">
           <SoundToggle />
           <ThemeToggle />
@@ -32,18 +28,10 @@ export function Nav({ signedIn = false }: NavProps) {
   );
 }
 
-function NavLinks({ signedIn }: { signedIn: boolean }) {
+function NavLinks() {
   const pathname = usePathname();
 
   if (pathname.startsWith("/onboarding")) return <SignOutButton />;
-
-  if (signedIn) {
-    return (
-      <ButtonLink variant="secondary" size="xs" href="/overview">
-        Dashboard
-      </ButtonLink>
-    );
-  }
 
   return (
     <>
