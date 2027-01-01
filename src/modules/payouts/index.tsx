@@ -62,7 +62,7 @@ export function Payouts({
         identityVerified={identityVerified}
       />
 
-      {account && !identityVerified && <IdentityCard key={destinationKey} />}
+      {account && !identityVerified && <IdentityCard key={`identity:${destinationKey}`} />}
 
       <PastPayouts payouts={payouts} />
 

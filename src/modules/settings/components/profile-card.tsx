@@ -10,6 +10,7 @@ import { CreatorAvatar } from "@/components/ui/creator-avatar";
 import { CameraIcon } from "@/components/icons/camera";
 import { compressAvatar } from "@/modules/onboarding/utils";
 import { BIO_MAX_LENGTH } from "@/modules/onboarding/data";
+import { CONNECTION_ERROR } from "@/data/constants";
 import { changeAvatar, updateProfile } from "../actions";
 import { validateProfile } from "../utils";
 import type {
@@ -56,7 +57,9 @@ export function ProfileCard({ creator, categories }: ProfileCardProps) {
     const formData = new FormData();
     formData.set("photo", compressed);
 
-    const result = await changeAvatar(formData);
+    const result = await changeAvatar(formData).catch(() => ({
+      error: CONNECTION_ERROR,
+    }));
     setPhotoSaving(false);
     if (result.error) setPhotoError(result.error);
   }
@@ -73,7 +76,7 @@ export function ProfileCard({ creator, categories }: ProfileCardProps) {
       displayName: values.displayName.trim(),
       categoryId: values.categoryId,
       bio: values.bio.trim(),
-    });
+    }).catch(() => ({ errors: { form: CONNECTION_ERROR } }));
     setSaving(false);
 
     if (result.errors) {

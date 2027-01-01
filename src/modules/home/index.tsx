@@ -73,7 +73,7 @@ export function Home() {
             </span>{" "}
             than likes.
           </h1>
-          <p className="max-w-lg text-base font-medium leading-normal text-body-text/75 text-pretty">
+          <p className="max-w-lg text-base font-medium leading-normal text-body-text text-pretty">
             Give your audience one simple link to support what you create. Get
             tipped in naira, receive messages from supporters, and withdraw
             straight to your bank.
@@ -89,13 +89,13 @@ export function Home() {
                 onSubmit={submitUsername}>
                 <TextInput
                   ref={inputRef}
-                  label="Choose your username for https://tippy.cash/"
+                  label="Choose your username for tippy.cash/"
                   visuallyHideLabel
                   containerClassName="text-left"
                   controlClassName="min-h-12 rounded-full"
                   className="h-12"
                   leadingContent={
-                    <span aria-hidden="true">https://tippy.cash/</span>
+                    <span aria-hidden="true">tippy.cash/</span>
                   }
                   name="username"
                   type="text"
@@ -164,7 +164,7 @@ export function Home() {
             </div>
           </div>
           <div className="flex w-full flex-col items-center [view-transition-name:hero-rest]">
-            <Secured text="Payments secured by" />
+            <Secured className="text-body-text" />
             <ProductPreview />
             <Features />
           </div>

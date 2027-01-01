@@ -7,6 +7,7 @@ import { TextInput } from "@/components/ui/text-input";
 import { TextArea } from "@/components/ui/text-area";
 import { Select } from "@/components/ui/select";
 import { ErrorMessage } from "@/components/elements/error-message";
+import { getErrorMessage } from "@/lib/utils";
 import { isValidEmail } from "@/modules/auth/utils";
 import { TOPICS } from "../data";
 
@@ -57,9 +58,10 @@ export function ContactForm() {
       play("error");
       setStatus("idle");
       setServerError(
-        error instanceof Error && error.message
-          ? error.message
-          : "We couldn’t send your message. Check your connection and try again.",
+        getErrorMessage(
+          error,
+          "We couldn’t send your message. Check your connection and try again.",
+        ),
       );
     }
   }

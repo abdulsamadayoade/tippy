@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { unstable_rethrow, useSearchParams } from "next/navigation";
 import { play } from "cuelume";
 import { ClaimLinkStep } from "./components/claim-link-step";
 import { ProfileStep } from "./components/profile-step";
 import { checkUsernameAvailability, completeOnboarding } from "./actions";
 import { compressAvatar } from "./utils";
+import { CONNECTION_ERROR } from "@/data/constants";
 import type { CategoryOption } from "./types";
 
 export function Onboarding({ categories }: { categories: CategoryOption[] }) {
@@ -47,7 +48,9 @@ export function Onboarding({ categories }: { categories: CategoryOption[] }) {
 
   async function continueToProfile() {
     setChecking(true);
-    const result = await checkUsernameAvailability(username.trim());
+    const result = await checkUsernameAvailability(username.trim()).catch(
+      () => ({ available: false as const, message: CONNECTION_ERROR }),
+    );
     setChecking(false);
 
     if (!result.available) {
@@ -70,8 +73,10 @@ export function Onboarding({ categories }: { categories: CategoryOption[] }) {
     formData.set("bio", bio.trim());
     if (photoFile) formData.set("photo", photoFile);
 
-    // On success the action redirects to /overview and never resolves here.
-    const result = await completeOnboarding(formData);
+    const result = await completeOnboarding(formData).catch((error) => {
+      unstable_rethrow(error);
+      return { error: { field: "form" as const, message: CONNECTION_ERROR } };
+    });
     setFinishing(false);
 
     if (result?.error) {

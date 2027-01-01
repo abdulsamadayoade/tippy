@@ -21,18 +21,18 @@ export function Faq() {
             {link && (
               <Link
                 href={link.href}
-                className="mt-3 inline-block font-medium text-main-heading underline underline-offset-4 hover:text-body-text">
+                className="relative mt-3 inline-block font-medium text-main-heading underline underline-offset-4 hover:text-body-text max-sm:after:absolute max-sm:after:-inset-x-1 max-sm:after:-inset-y-3">
                 {link.label}
               </Link>
             )}
           </Accordion>
         ))}
       </div>
-      <p className="mt-5 text-center text-sm text-muted-text">
+      <p className="mt-5 text-center text-sm text-body-text">
         Still need help?{" "}
         <Link
           href="/support"
-          className="font-medium text-main-heading underline underline-offset-4 hover:text-body-text">
+          className="relative font-medium text-main-heading underline underline-offset-4 hover:text-body-text max-sm:after:absolute max-sm:after:-inset-x-1 max-sm:after:-inset-y-3.5">
           Contact support
         </Link>
         .

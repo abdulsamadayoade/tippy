@@ -71,7 +71,7 @@ export function AmountCustom({
         <span className="flex w-full items-center">
           {selected && (
             <span
-              className="mr-1 text-lg font-medium text-white/56"
+              className="mr-1 text-lg font-medium text-white/70"
               aria-hidden="true">
               ₦
             </span>
@@ -82,7 +82,7 @@ export function AmountCustom({
             className={cn(
               "min-w-0 flex-1 border-0 bg-transparent p-0 text-lg font-medium tracking-display tabular-nums outline-none",
               selected
-                ? "caret-current placeholder:text-white/40"
+                ? "caret-current placeholder:text-white/70"
                 : "cursor-pointer placeholder:text-main-heading",
             )}
             name="amount"
@@ -98,7 +98,7 @@ export function AmountCustom({
           />
           {selected && (
             <span
-              className="ml-2 text-xs font-medium text-white/56"
+              className="ml-2 text-xs font-medium text-white/70"
               aria-hidden="true">
               NGN
             </span>
@@ -108,7 +108,7 @@ export function AmountCustom({
         <span
           className={cn(
             "text-xs",
-            selected ? "text-white/56" : "text-muted-text",
+            selected ? "text-white/70" : "text-muted-text",
           )}
           aria-hidden="true">
           {selected ? "Custom amount" : "Enter your own"}

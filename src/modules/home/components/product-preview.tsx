@@ -43,9 +43,8 @@ export function ProductPreview() {
                 <span className="block h-full w-[72%] bg-white rounded-full" />
               </div>
               <div className="flex items-end justify-between gap-3">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white text-black px-2.5 py-1 text-xs font-medium">
-                  <span className="size-1.5 rounded-full" aria-hidden="true" />+
-                  ₦5,000 just now
+                <span className="rounded-full bg-white text-black px-2.5 py-1 text-xs font-medium">
+                  + ₦5,000 just now
                 </span>
                 <span className="text-xs text-white/80">12 supporters</span>
               </div>
