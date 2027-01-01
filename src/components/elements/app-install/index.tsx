@@ -92,7 +92,7 @@ export function AppInstall({ className }: AppInstallProps) {
           </Button>
         )}
         {error && (
-          <p role="alert" className="mt-3 text-sm text-danger">
+          <p role="alert" className="mt-3 text-sm text-danger dark:text-red-300">
             {error}
           </p>
         )}

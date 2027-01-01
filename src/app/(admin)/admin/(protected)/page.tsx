@@ -22,7 +22,7 @@ function StatCard({
       <p
         className={cn(
           "mt-1 text-xl font-semibold tracking-tight",
-          alert ? "text-danger" : "text-main-heading",
+          alert ? "text-danger dark:text-red-300" : "text-main-heading",
         )}>
         {value}
       </p>

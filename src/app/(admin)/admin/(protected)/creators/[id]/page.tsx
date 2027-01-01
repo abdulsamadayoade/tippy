@@ -96,7 +96,7 @@ export default async function AdminCreatorDetailPage({
           </time>
         </p>
         {row.payoutsFrozen && row.frozenReason && (
-          <p className="mt-2 text-sm text-danger">
+          <p className="mt-2 text-sm text-danger dark:text-red-300">
             Frozen {row.frozenAt ? formatAdminDateTime(row.frozenAt) : "—"}:{" "}
             {row.frozenReason}
           </p>
@@ -230,7 +230,7 @@ export default async function AdminCreatorDetailPage({
                         <TableCell className="text-body-text">
                           {payout.status}
                           {payout.failureReason && (
-                            <span className="block text-xs text-danger">
+                            <span className="block text-xs text-danger dark:text-red-300">
                               {payout.failureReason}
                             </span>
                           )}

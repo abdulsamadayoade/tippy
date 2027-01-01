@@ -140,7 +140,7 @@ export function TipPresetsCard({
                 </span>
                 <button
                   className={cn(
-                    "relative rounded-full px-2 py-0.5 text-xs leading-none font-medium transition-colors duration-100 after:absolute after:-inset-2",
+                    "relative rounded-full px-2 py-0.5 text-xs leading-none font-medium transition-colors duration-100 after:absolute after:-inset-2 max-sm:after:-top-3.5",
                     slot.suggested
                       ? "cursor-default bg-soft text-body-text"
                       : "cursor-pointer text-muted-text hover:text-body-text",
@@ -157,7 +157,7 @@ export function TipPresetsCard({
                   label={`Preset ${index + 1} amount`}
                   visuallyHideLabel
                   controlClassName="mt-0 min-h-12"
-                  className="text-sm"
+                  className="text-base sm:text-sm"
                   value={slot.amount}
                   onValueChange={(amount) => setSlot(index, { amount })}
                   max={MAXIMUM_TIP}
@@ -199,7 +199,7 @@ export function TipPresetsCard({
           </Button>
           {!usingDefaults && (
             <button
-              className="cursor-pointer text-ui-sm font-medium text-muted-text transition-colors duration-100 hover:text-body-text disabled:cursor-default disabled:opacity-60"
+              className="relative cursor-pointer text-ui-sm font-medium text-muted-text transition-colors duration-100 hover:text-body-text disabled:cursor-default disabled:opacity-60 max-sm:after:absolute max-sm:after:-inset-x-1.5 max-sm:after:-inset-y-3.25"
               type="button"
               disabled={resetting}
               onClick={handleReset}>
