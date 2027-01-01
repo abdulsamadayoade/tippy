@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type SubmitEvent } from "react";
 import { useRouter } from "next/navigation";
+import { sanitizeAmountInput } from "@/lib/amount-input";
 import { formatNaira } from "@/lib/utils";
 import {
   createAdjustment,
@@ -241,7 +242,7 @@ export function AdjustmentModal({ creators }: { creators: CreatorOption[] }) {
                   required
                   disabled={busy}
                   onChange={(event) => {
-                    setAmount(event.target.value.replace(/\D/g, ""));
+                    setAmount(sanitizeAmountInput(event.target.value));
                     setServerError("");
                   }}
                 />
