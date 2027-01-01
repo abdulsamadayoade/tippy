@@ -51,9 +51,9 @@ export function ShareLinkCard({ username }: { username: string }) {
         data-cuelume-press=""
         onClick={copyTipLink}>
         {copied ? (
-          <CheckIcon className="size-4" />
+          <CheckIcon className="size-4.5" />
         ) : (
-          <CopyIcon className="size-4" />
+          <CopyIcon className="size-4.5" />
         )}
         {copied ? "Link copied" : "Copy link"}
       </button>

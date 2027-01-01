@@ -143,7 +143,7 @@ export function PayoutAccountCard({
           <div className="flex items-center justify-between gap-3 px-4.5 py-4">
             <div className="min-w-0">
               <span className="flex items-center gap-1.5 text-ui-sm text-muted-text">
-                <BankBuildingIcon className="size-4 shrink-0" />
+                <BankBuildingIcon className="size-4.5 shrink-0" />
                 Payout account
               </span>
               <strong className="mt-0.5 block truncate text-[15px] font-medium text-main-heading">
@@ -306,7 +306,7 @@ export function PayoutAccountCard({
         <span
           className="mx-auto flex size-12 items-center justify-center rounded-full bg-danger-soft dark:bg-danger dark:text-danger-soft text-danger"
           aria-hidden="true">
-          <TrashIcon size={24} />
+          <TrashIcon className="size-6" />
         </span>
         <h2
           className="mt-4 text-center text-xl font-medium tracking-display text-main-heading"

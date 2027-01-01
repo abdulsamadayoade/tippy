@@ -102,7 +102,7 @@ export function ProfileCard({ creator, categories }: ProfileCardProps) {
             className="h-8"
             disabled={photoSaving}
             onClick={() => photoInputRef.current?.click()}>
-            <CameraIcon className="size-4" />
+            <CameraIcon className="size-4.5" />
             {photoSaving ? "Uploading…" : "Change photo"}
           </Button>
           <span className="text-ui-sm text-muted-text">

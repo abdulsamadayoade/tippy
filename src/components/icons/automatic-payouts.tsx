@@ -10,22 +10,15 @@ export function AutomaticPayoutsIcon({
       xmlns="http://www.w3.org/2000/svg"
       width="40"
       height="40"
-      viewBox="0 0 24 24"
+      viewBox="0 0 18 18"
       fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
       aria-hidden="true"
       focusable="false"
       className={cn("text-brand-ink", className)}
       {...props}>
-      <g className="fill-brand-tint" stroke="none">
-        <path d="M3.5 10H20.5V17.5A3 3 0 0 1 17.5 20.5H6.5A3 3 0 0 1 3.5 17.5Z" />
-      </g>
-      <rect x="3.5" y="5.5" width="17" height="15" rx="3" />
-      <path d="M7.5 3.5V7.5M16.5 3.5V7.5M3.5 10H20.5" />
-      <path d="M8 15H16.2M13.4 12.2L16.2 15L13.4 17.8" />
+      <path d="m8.5,14c0-3.0327,2.4678-5.5,5.5-5.5.9006,0,1.7489.2217,2.5.6072v-3.6072H1.5v8.25c0,1.5186,1.2307,2.75,2.75,2.75h4.8572c-.3854-.751-.6072-1.5994-.6072-2.5Z" fill="currentColor" fillRule="evenodd" opacity="0.4" strokeWidth="0" />
+      <path d="m6.5,1.25c0-.4142-.3358-.75-.75-.75s-.75.3358-.75.75v1.25h-.75c-1.5192,0-2.75,1.2308-2.75,2.75v1.25h15v-1.25c0-1.5192-1.2308-2.75-2.75-2.75h-.75v-1.25c0-.4142-.3358-.75-.75-.75s-.75.3358-.75.75v1.25h-5v-1.25Z" fillRule="evenodd" strokeWidth="0" fill="currentColor" />
+      <path d="m14,10c-2.2061,0-4,1.7944-4,4s1.7939,4,4,4,4-1.7944,4-4-1.7939-4-4-4Zm2.3076,3.252l-2.25,2.5c-.1377.1528-.332.2422-.5381.2476-.0068.0005-.0127.0005-.0195.0005-.1982,0-.3896-.0786-.5303-.2197l-1.25-1.25c-.293-.293-.293-.7676,0-1.0605s.7676-.293,1.0605,0l.6914.6909,1.7207-1.9126c.2783-.3066.751-.332,1.0596-.0557.3076.2773.333.7514.0557,1.0595Z" strokeWidth="0" fill="currentColor" />
     </svg>
   );
 }

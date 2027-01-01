@@ -5,19 +5,16 @@ export function LogoutIcon({ className, ...props }: ComponentProps<"svg">) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
+      width="18"
+      height="18"
+      viewBox="0 0 18 18"
       fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
       aria-hidden="true"
       focusable="false"
       className={cn(className)}
       {...props}>
-      <path d="M7 2.5H4.5A2 2 0 0 0 2.5 4.5V11.5A2 2 0 0 0 4.5 13.5H7M6.5 8H14M11 5L14 8L11 11" />
+      <path d="M13.75,1.5H7.25c-.965,0-1.75,.785-1.75,1.75v2.5c0,.414,.336,.75,.75,.75s.75-.336,.75-.75V3.25c0-.138,.112-.25,.25-.25h5.302l-1.724,1.069c-.518,.321-.828,.877-.828,1.487v6.887c0,.61,.31,1.166,.828,1.487l1.724,1.069H7.25c-.138,0-.25-.112-.25-.25v-2.5c0-.414-.336-.75-.75-.75s-.75,.336-.75,.75v2.5c0,.965,.785,1.75,1.75,1.75h6.5c.965,0,1.75-.785,1.75-1.75V3.25c0-.965-.785-1.75-1.75-1.75Z" fill="currentColor" />
+      <path d="M2.561,9.75H6.75c.414,0,.75-.336,.75-.75s-.336-.75-.75-.75H2.561l1.47-1.47c.293-.293,.293-.768,0-1.061s-.768-.293-1.061,0L.22,8.47c-.293,.293-.293,.768,0,1.061l2.75,2.75c.146,.146,.338,.22,.53,.22s.384-.073,.53-.22c.293-.293,.293-.768,0-1.061l-1.47-1.47Z" fill="currentColor" />
     </svg>
   );
 }

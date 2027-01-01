@@ -26,7 +26,7 @@ export function AccountMenu({ onEdit, onRemove }: AccountMenuProps) {
         data-cuelume-toggle="tick"
         onClick={toggle}
         className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-muted-text transition-colors duration-150 hover:bg-soft hover:text-body-text">
-        <MoreIcon className="size-4" />
+        <MoreIcon className="size-4.5" />
       </button>
 
       <Dropdown
@@ -40,7 +40,7 @@ export function AccountMenu({ onEdit, onRemove }: AccountMenuProps) {
           data-cuelume-toggle="tick"
           onClick={() => select(onEdit)}
           className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-left text-ui-sm font-medium text-body-text transition-colors duration-100 hover:bg-soft">
-          <EditIcon className="size-4" />
+          <EditIcon className="size-4.5" />
           Edit account
         </button>
         <button
@@ -49,7 +49,7 @@ export function AccountMenu({ onEdit, onRemove }: AccountMenuProps) {
           data-cuelume-toggle="tick"
           onClick={() => select(onRemove)}
           className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-left text-ui-sm font-medium text-red-600 dark:text-red-800 transition-colors duration-100 hover:bg-danger-soft">
-          <TrashIcon className="size-4" />
+          <TrashIcon className="size-4.5" />
           Remove
         </button>
       </Dropdown>

@@ -5,20 +5,15 @@ export function CameraIcon({ className, ...props }: ComponentProps<"svg">) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
+      width="18"
+      height="18"
+      viewBox="0 0 18 18"
       fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
       aria-hidden="true"
       focusable="false"
       className={cn(className)}
       {...props}>
-      <path d="M5.5 4L6.5 2.5H9.5L10.5 4H12C13.1 4 14 4.9 14 6V11.5C14 12.6 13.1 13.5 12 13.5H4C2.9 13.5 2 12.6 2 11.5V6C2 4.9 2.9 4 4 4H5.5Z" />
-      <circle cx="8" cy="8.5" r="2.5" />
+      <path d="m14.25,3.5h-1.73l-.324-.864c-.254-.68-.913-1.136-1.639-1.136h-3.114c-.726,0-1.384.457-1.638,1.136l-.324.864h-1.73c-1.517,0-2.75,1.233-2.75,2.75v6.5c0,1.517,1.233,2.75,2.75,2.75h10.499c1.517,0,2.75-1.233,2.75-2.75v-6.5c0-1.517-1.233-2.75-2.75-2.75ZM4,7.5c-.552,0-1-.448-1-1s.448-1,1-1,1,.448,1,1-.448,1-1,1Zm5,5c-1.657,0-3-1.343-3-3s1.343-3,3-3,3,1.343,3,3-1.343,3-3,3Z" strokeWidth="0" fill="currentColor" />
     </svg>
   );
 }

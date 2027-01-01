@@ -73,9 +73,9 @@ export function CreatorAccountMenu({
       disabled: false,
       status: sound.enabled ? "On" : "Off",
       icon: sound.enabled ? (
-        <VolumeIcon className="size-4" />
+        <VolumeIcon className="size-4.5" />
       ) : (
-        <VolumeOffIcon className="size-4" />
+        <VolumeOffIcon className="size-4.5" />
       ),
       onClick: sound.toggle,
     },
@@ -121,7 +121,7 @@ export function CreatorAccountMenu({
             key={href}
             data-cuelume-toggle="tick"
             onClick={beginClose}>
-            <Icon className="size-4" />
+            <Icon className="size-4.5" />
             {label}
           </Link>
         ))}
@@ -149,7 +149,7 @@ export function CreatorAccountMenu({
           disabled={signingOut}
           data-cuelume-toggle="tick"
           onClick={signOut}>
-          <LogoutIcon className="size-4" />
+          <LogoutIcon className="size-4.5" />
           {signingOut ? "Signing out…" : "Log out"}
         </button>
       </Dropdown>

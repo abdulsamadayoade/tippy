@@ -1,33 +1,20 @@
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
 
-export function TrashIcon({
-  className,
-  size = 16,
-  ...props
-}: ComponentProps<"svg"> & { size?: 16 | 24 }) {
+export function TrashIcon({ className, ...props }: ComponentProps<"svg">) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      width={size}
-      height={size}
-      viewBox={`0 0 ${size} ${size}`}
+      width="18"
+      height="18"
+      viewBox="0 0 18 18"
       fill="none"
-      stroke="currentColor"
-      strokeWidth={size === 16 ? 1.5 : 1.8}
-      strokeLinecap="round"
-      strokeLinejoin="round"
       aria-hidden="true"
       focusable="false"
       className={cn(className)}
       {...props}>
-      <path
-        d={
-          size === 16
-            ? "M2.5 4.5H13.5M6 4.5V3C6 2.4 6.4 2 7 2H9C9.6 2 10 2.4 10 3V4.5M4 4.5L4.6 12.6C4.7 13.4 5.3 14 6.1 14H9.9C10.7 14 11.3 13.4 11.4 12.6L12 4.5M6.5 7V11M9.5 7V11"
-            : "M4 6.5H20M9 6.5V4.5C9 3.7 9.7 3 10.5 3H13.5C14.3 3 15 3.7 15 4.5V6.5M6 6.5L6.8 18.6C6.9 20 7.8 21 9.2 21H14.8C16.2 21 17.1 20 17.2 18.6L18 6.5M10 10V17M14 10V17"
-        }
-      />
+      <path d="M3.40771 5L3.90253 14.3892C3.97873 15.8531 5.18472 17 6.64862 17H11.3527C12.8166 17 14.0226 15.853 14.0988 14.3896L14.5936 5H3.40771Z" fill="currentColor" />
+      <path d="M15.25 4H12V2.75C12 1.7852 11.2148 1 10.25 1H7.75C6.7852 1 6 1.7852 6 2.75V4H2.75C2.3359 4 2 4.3359 2 4.75C2 5.1641 2.3359 5.5 2.75 5.5H15.25C15.6641 5.5 16 5.1641 16 4.75C16 4.3359 15.6641 4 15.25 4ZM7.5 2.75C7.5 2.6143 7.6143 2.5 7.75 2.5H10.25C10.3857 2.5 10.5 2.6143 10.5 2.75V4H7.5V2.75Z" fill="currentColor" />
     </svg>
   );
 }
