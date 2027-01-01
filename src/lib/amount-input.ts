@@ -7,6 +7,10 @@ export function sanitizeAmountInput(value: string) {
   return `${limitedWhole}.${fractionParts.join("").slice(0, 2)}`;
 }
 
+export function wholeNaira(value: string) {
+  return Number(value.split(".")[0]);
+}
+
 export function formatAmountInput(value: string) {
   if (!value) return "";
 

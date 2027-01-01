@@ -1,4 +1,4 @@
-import type { TipPeriod } from "@/types";
+import type { Tip, TipPeriodTotals, TipSummary, TipPeriod } from "@/types";
 
 type SummaryBannerProps = {
   total: number;
@@ -6,6 +6,7 @@ type SummaryBannerProps = {
   automaticPayoutActive: boolean;
   period: TipPeriod;
   onPeriodChange: (period: TipPeriod) => void;
+  hasPayableBalance: boolean;
 };
 
 type PeriodMenuProps = {
@@ -13,4 +14,14 @@ type PeriodMenuProps = {
   onPeriodChange: (period: TipPeriod) => void;
 };
 
-export type { TipPeriod, SummaryBannerProps, PeriodMenuProps };
+type OverviewProps = {
+  hasPayableBalance: boolean;
+  displayName: string;
+  username: string;
+  tips: Tip[];
+  summary: TipSummary;
+  periodTotals: TipPeriodTotals;
+  automaticPayoutActive: boolean;
+};
+
+export type { TipPeriod, SummaryBannerProps, PeriodMenuProps, OverviewProps };

@@ -1,6 +1,11 @@
 "use client";
 
-import { useId, useRef, type ReactNode } from "react";
+import { useId, useRef, useState, type ReactNode } from "react";
+import {
+  formatAmountInput,
+  sanitizeAmountInput,
+  wholeNaira,
+} from "@/lib/amount-input";
 import { cn } from "@/lib/cn";
 
 export type AmountCustomProps = {
@@ -26,9 +31,20 @@ export function AmountCustom({
   const errorId = `${id}-error`;
   const inputRef = useRef<HTMLInputElement>(null);
 
+  // Keeps the decimal point on screen while typing, so "500.00" can't turn
+  // into 50,000. Ignored once it no longer matches the actual value.
+  const [typed, setTyped] = useState("");
+  const shown =
+    typed && wholeNaira(typed) === value
+      ? formatAmountInput(typed)
+      : value > 0
+        ? value.toLocaleString("en-NG")
+        : "";
+
   function handleChange(raw: string) {
-    const digits = raw.replace(/\D/g, "");
-    onValueChange(digits ? Math.min(Number(digits), max) : 0);
+    const next = sanitizeAmountInput(raw);
+    setTyped(next);
+    onValueChange(Math.min(wholeNaira(next), max));
   }
 
   return (
@@ -40,7 +56,6 @@ export function AmountCustom({
             ? "bg-primary text-white  shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_2px_6px_rgba(0,0,0,0.18)] focus-within:shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_2px_6px_rgba(0,0,0,0.18),0_0_0_4px_color-mix(in_srgb,var(--color-primary)_16%,transparent)]"
             : "cursor-pointer bg-card-bg text-main-heading shadow-surface hover:-translate-y-px focus-within:shadow-[inset_0_0_0_1px_var(--color-primary),0_0_0_4px_color-mix(in_srgb,var(--color-primary)_12%,transparent),0_4px_12px_color-mix(in_srgb,var(--color-primary)_8%,transparent)]",
         )}
-        data-cuelume-toggle={selected ? undefined : "tick"}
         onMouseDown={(event) => {
           if (event.target === inputRef.current) return;
           event.preventDefault();
@@ -77,7 +92,8 @@ export function AmountCustom({
             placeholder={selected ? "0" : "Custom amount"}
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? errorId : undefined}
-            value={selected && value > 0 ? value.toLocaleString("en-NG") : ""}
+            value={selected ? shown : ""}
+            onBlur={() => setTyped("")}
             onChange={(event) => handleChange(event.target.value)}
           />
           {selected && (

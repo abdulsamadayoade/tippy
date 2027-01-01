@@ -5,21 +5,17 @@ export function MoreIcon({ className, ...props }: ComponentProps<"svg">) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
+      width="18"
+      height="18"
+      viewBox="0 0 18 18"
       fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
       aria-hidden="true"
       focusable="false"
       className={cn(className)}
       {...props}>
-      <circle cx="3.5" cy="8" r="0.9" fill="currentColor" stroke="none" />
-      <circle cx="8" cy="8" r="0.9" fill="currentColor" stroke="none" />
-      <circle cx="12.5" cy="8" r="0.9" fill="currentColor" stroke="none" />
+      <circle cx="9" cy="9" r="1.25" fill="currentColor" />
+      <circle cx="3.25" cy="9" r="1.25" fill="currentColor" />
+      <circle cx="14.75" cy="9" r="1.25" fill="currentColor" />
     </svg>
   );
 }

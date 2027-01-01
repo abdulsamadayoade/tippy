@@ -7,23 +7,15 @@ export function CalendarIcon({ className, ...props }: ComponentProps<"svg">) {
       xmlns="http://www.w3.org/2000/svg"
       width="20"
       height="20"
-      viewBox="0 0 24 24"
+      viewBox="0 0 18 18"
       fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
       aria-hidden="true"
       focusable="false"
       className={cn(className)}
       {...props}>
-      <rect x="3.5" y="5.5" width="17" height="15" rx="3" />
-      <path d="M7.5 3.5V7.5M16.5 3.5V7.5M3.5 10H20.5" />
-      <circle cx="8" cy="14" r="0.8" fill="currentColor" stroke="none" />
-      <circle cx="12" cy="14" r="0.8" fill="currentColor" stroke="none" />
-      <circle cx="16" cy="14" r="0.8" fill="currentColor" stroke="none" />
-      <circle cx="8" cy="17.5" r="0.8" fill="currentColor" stroke="none" />
-      <circle cx="12" cy="17.5" r="0.8" fill="currentColor" stroke="none" />
+      <path d="m5.75,4c-.4141,0-.75-.3359-.75-.75V1.25c0-.4141.3359-.75.75-.75s.75.3359.75.75v2c0,.4141-.3359.75-.75.75Z" fill="currentColor" strokeWidth="0" />
+      <path d="m12.25,4c-.4141,0-.75-.3359-.75-.75V1.25c0-.4141.3359-.75.75-.75s.75.3359.75.75v2c0,.4141-.3359.75-.75.75Z" fill="currentColor" strokeWidth="0" />
+      <path d="m13.75,2.5H4.25c-1.5166,0-2.75,1.2334-2.75,2.75v8.5c0,1.5166,1.2334,2.75,2.75,2.75h9.5c1.5166,0,2.75-1.2334,2.75-2.75V5.25c0-1.5166-1.2334-2.75-2.75-2.75Zm0,12.5H4.25c-.6895,0-1.25-.5605-1.25-1.25v-6.25h12v6.25c0,.6895-.5605,1.25-1.25,1.25Z" strokeWidth="0" fill="currentColor" />
     </svg>
   );
 }

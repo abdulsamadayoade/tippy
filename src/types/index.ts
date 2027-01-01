@@ -30,7 +30,7 @@ type TipSummary = {
   supporters: number;
 };
 
-type TipPeriod = "day" | "week" | "month" | "year";
+type TipPeriod = "day" | "week" | "month" | "year" | "all";
 
 type TipPeriodTotals = Record<TipPeriod, { total: number; count: number }>;
 
@@ -61,6 +61,7 @@ type BankAccount = {
 type TipPreset = {
   amount: number;
   label: string;
+  suggested?: boolean;
 };
 
 type TipPresets = [TipPreset, TipPreset, TipPreset, TipPreset];

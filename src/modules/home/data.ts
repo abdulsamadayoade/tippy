@@ -46,7 +46,7 @@ const faqItems = [
   {
     question: "Can I send a tip anonymously?",
     answer:
-      "Yes. Turn on “Tip privately” before you pay, and the creator will see “Anonymous” instead of your name. You can still add your email if you’d like a receipt.",
+      "Yes. Leave the name field blank, and the creator will see “Anonymous” instead of a name. You can still add your email if you’d like a receipt.",
   },
   {
     question: "Does Tippy charge any fees?",

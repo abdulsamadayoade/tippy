@@ -90,7 +90,7 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(
           labelElement
         )}
 
-        <div className={cn("group/textarea relative", controlClassName)}>
+        <div className={cn("relative", controlClassName)}>
           <textarea
             ref={ref}
             id={textareaId}
@@ -119,7 +119,7 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(
           />
 
           {showCount ? (
-            <span className="pointer-events-none absolute right-2.75 bottom-1.75 text-[10px] text-[#a4a4a4] transition-colors duration-150 ease-out group-focus-within/textarea:text-muted-text-2">
+            <span className="pointer-events-none absolute right-2.75 bottom-1.75 text-[10px] text-muted-text">
               {count}
               {maxLength ? `/${maxLength}` : null}
             </span>

@@ -18,10 +18,8 @@ import { Switch } from "@/components/ui/switch";
 import { AmountInput } from "@/components/ui/amount-input";
 import { TextInput } from "@/components/ui/text-input";
 import { MAXIMUM_TIP } from "@/data/constants";
-import {
-  POPULAR_PRESET_INDEX,
-  PRESET_LABEL_MAX_LENGTH,
-} from "@/modules/profile/data";
+import { PRESET_LABEL_MAX_LENGTH } from "@/modules/profile/data";
+import { cn } from "@/lib/cn";
 import type { TipPreset } from "@/types";
 import type { PresetFormErrors, TipPresetsCardProps } from "../types";
 
@@ -31,7 +29,11 @@ export function TipPresetsCard({
   allowCustomAmount,
 }: TipPresetsCardProps) {
   const [values, setValues] = useState<TipPreset[]>(
-    presets.map(({ amount, label }) => ({ amount, label })),
+    presets.map(({ amount, label, suggested }) => ({
+      amount,
+      label,
+      suggested,
+    })),
   );
   const [submitAttempted, setSubmitAttempted] = useState(false);
   const [serverErrors, setServerErrors] = useState<PresetFormErrors>({});
@@ -57,9 +59,10 @@ export function TipPresetsCard({
     Object.keys(clientErrors.slots ?? {}).length > 0;
 
   const isDirty = values.some(
-    ({ amount, label }, index) =>
+    ({ amount, label, suggested }, index) =>
       amount !== presets[index].amount ||
-      label.trim() !== presets[index].label.trim(),
+      label.trim() !== presets[index].label.trim() ||
+      suggested !== presets[index].suggested,
   );
 
   function setSlot(index: number, patch: Partial<TipPreset>) {
@@ -68,6 +71,16 @@ export function TipPresetsCard({
       current.map((slot, slotIndex) =>
         slotIndex === index ? { ...slot, ...patch } : slot,
       ),
+    );
+  }
+
+  function suggestSlot(index: number) {
+    setSaved(false);
+    setValues((current) =>
+      current.map((slot, slotIndex) => ({
+        ...slot,
+        suggested: slotIndex === index,
+      })),
     );
   }
 
@@ -80,7 +93,7 @@ export function TipPresetsCard({
 
     setSaving(true);
     const result = await updateTipPresets(
-      values.map(({ amount, label }) => ({ amount, label: label.trim() })),
+      values.map((slot) => ({ ...slot, label: slot.label.trim() })),
     );
     setSaving(false);
 
@@ -113,7 +126,8 @@ export function TipPresetsCard({
     <article className="mt-3 rounded-surface bg-card-bg shadow-surface">
       <form className="p-4.5" onSubmit={handleSubmit} noValidate>
         <p className="text-ui-sm text-muted-text">
-          The four amounts supporters see on your page.
+          The four amounts supporters see on your page. The suggested one is
+          already selected when they open it.
           {usingDefaults ? " You’re using your category’s defaults." : ""}
         </p>
 
@@ -124,11 +138,19 @@ export function TipPresetsCard({
                 <span className="text-xs font-medium text-muted-text">
                   Preset {index + 1}
                 </span>
-                {index === POPULAR_PRESET_INDEX && (
-                  <span className="rounded-full bg-soft px-2 py-0.5 text-xs leading-none font-medium text-body-text">
-                    Popular
-                  </span>
-                )}
+                <button
+                  className={cn(
+                    "relative rounded-full px-2 py-0.5 text-xs leading-none font-medium transition-colors duration-100 after:absolute after:-inset-2",
+                    slot.suggested
+                      ? "cursor-default bg-soft text-body-text"
+                      : "cursor-pointer text-muted-text hover:text-body-text",
+                  )}
+                  type="button"
+                  data-cuelume-toggle={slot.suggested ? undefined : "tick"}
+                  onClick={() => suggestSlot(index)}>
+                  {slot.suggested ? "Suggested" : "Suggest this"}
+                  <span className="sr-only">: preset {index + 1}</span>
+                </button>
               </div>
               <div className="mt-1.5 grid grid-cols-2 gap-2.5 max-phone:grid-cols-1">
                 <AmountInput

@@ -7,6 +7,7 @@ import { creator } from "@/lib/db/schema";
 import { getSessionCreator } from "@/lib/session";
 import { deleteAvatarBlob, processAndUploadAvatar } from "@/lib/avatar";
 import { profileSchema, presetsSchema } from "./schema";
+import type { TipPreset } from "@/types";
 import type { PresetFormErrors, ProfileFormErrors } from "./types";
 
 function pgErrorCode(error: unknown): string | undefined {
@@ -71,7 +72,7 @@ export async function updateProfile(values: {
 }
 
 export async function updateTipPresets(
-  presets: { amount: number; label: string }[],
+  presets: TipPreset[],
 ): Promise<{ errors?: PresetFormErrors }> {
   const { creator: sessionCreator } = await getSessionCreator();
   if (!sessionCreator) return { errors: { form: "Sign in and try again." } };

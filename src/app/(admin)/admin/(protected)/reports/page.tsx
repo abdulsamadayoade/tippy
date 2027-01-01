@@ -36,7 +36,7 @@ export default async function AdminReportsPage() {
                     </span>
                   )}
                   <span className="ml-auto text-xs text-muted-text flex items-center gap-1">
-                    <ClockIcon />
+                    <ClockIcon className="size-4" />
                     {formatAdminDateTime(report.createdAt)}
                   </span>
                 </div>

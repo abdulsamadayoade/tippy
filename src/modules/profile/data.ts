@@ -13,7 +13,7 @@ const NUMBER_FLOW_OPACITY_TIMING = {
 
 const PRESET_AMOUNTS = [500, 1000, 2000, 5000] as const;
 
-const POPULAR_PRESET_INDEX = 1;
+const DEFAULT_SUGGESTED_INDEX = 1;
 const PRESET_LABEL_MAX_LENGTH = 20;
 
 const DEFAULT_PRESET_LABELS: PresetLabels = [
@@ -48,9 +48,13 @@ function resolvePresets(
   categoryName: string,
 ): ResolvedPreset[] {
   if (tipPresets) {
+    const chosenIndex = tipPresets.findIndex(({ suggested }) => suggested);
+    const suggestedIndex =
+      chosenIndex === -1 ? DEFAULT_SUGGESTED_INDEX : chosenIndex;
+
     return tipPresets.map((preset, index) => ({
       ...preset,
-      popular: index === POPULAR_PRESET_INDEX,
+      suggested: index === suggestedIndex,
     }));
   }
 
@@ -59,14 +63,14 @@ function resolvePresets(
   return PRESET_AMOUNTS.map((amount, index) => ({
     amount,
     label: labels[index],
-    popular: index === POPULAR_PRESET_INDEX,
+    suggested: index === DEFAULT_SUGGESTED_INDEX,
   }));
 }
 
 export {
   NUMBER_FLOW_OPACITY_TIMING,
   NUMBER_FLOW_TIMING,
-  POPULAR_PRESET_INDEX,
+  DEFAULT_SUGGESTED_INDEX,
   PRESET_LABEL_MAX_LENGTH,
   resolvePresets,
 };

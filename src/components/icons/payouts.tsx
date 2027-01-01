@@ -1,42 +1,20 @@
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
 
-export function PayoutsIcon({
-  className,
-  variant = "micro",
-  ...props
-}: ComponentProps<"svg"> & { variant?: "micro" | "duotone" }) {
-  const isDuotone = variant === "duotone";
-
+export function PayoutsIcon({ className, ...props }: ComponentProps<"svg">) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      width={isDuotone ? 48 : 16}
-      height={isDuotone ? 48 : 16}
-      viewBox={isDuotone ? "0 0 24 24" : "0 0 16 16"}
+      width="18"
+      height="18"
+      viewBox="0 0 18 18"
       fill="none"
-      stroke="currentColor"
-      strokeWidth={isDuotone ? 1.8 : 1.5}
-      strokeLinecap="round"
-      strokeLinejoin="round"
       aria-hidden="true"
       focusable="false"
-      className={cn(
-        isDuotone && "text-brand-ink",
-        className,
-      )}
+      className={cn(className)}
       {...props}>
-      {isDuotone ? (
-        <>
-          <g className="fill-brand-tint" stroke="none">
-            <path d="M3.5 14H20.5V17.3Q20.5 20.5 17.3 20.5H6.7Q3.5 20.5 3.5 17.3Z" />
-          </g>
-          <path d="M3.5 14H20.5V17.3Q20.5 20.5 17.3 20.5H6.7Q3.5 20.5 3.5 17.3Z" />
-          <path d="M3.5 14L5.8 10.3H8M16 10.3H18.2L20.5 14M12 12V3.5M8 7.5L12 3.5L16 7.5" />
-        </>
-      ) : (
-        <path d="M2.5 9.5V11.5A2 2 0 0 0 4.5 13.5H11.5A2 2 0 0 0 13.5 11.5V9.5M8 9V2.5M5 5.5L8 2.5L11 5.5" />
-      )}
+      <path d="M2.25 5.5C1.836 5.5 1.5 5.164 1.5 4.75C1.5 3.233 2.733 2 4.25 2H12.75C13.715 2 14.5 2.785 14.5 3.75V4.25C14.5 4.664 14.164 5 13.75 5C13.336 5 13 4.664 13 4.25V3.75C13 3.612 12.888 3.5 12.75 3.5H4.25C3.561 3.5 3 4.061 3 4.75C3 5.164 2.664 5.5 2.25 5.5Z" fill="currentColor" />
+      <path fillRule="evenodd" clipRule="evenodd" d="M4.25 6H14.75C15.715 6 16.5 6.785 16.5 7.75V14.25C16.5 15.215 15.715 16 14.75 16H4.25C2.733 16 1.5 14.767 1.5 13.25V4.75C1.5 4.336 1.836 4 2.25 4C2.664 4 3 4.336 3 4.75C3 5.439 3.561 6 4.25 6ZM13 12C13.5523 12 14 11.5523 14 11C14 10.4477 13.5523 10 13 10C12.4477 10 12 10.4477 12 11C12 11.5523 12.4477 12 13 12Z" fill="currentColor" />
     </svg>
   );
 }

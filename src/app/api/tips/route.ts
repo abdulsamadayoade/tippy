@@ -122,7 +122,7 @@ export async function POST(request: Request) {
     `tip:create:creator:${tipCreator.id}`,
     {
       window: 60,
-      max: 30,
+      max: 120,
     },
   );
   if (!creatorLimit.allowed) {

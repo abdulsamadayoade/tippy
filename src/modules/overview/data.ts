@@ -5,6 +5,7 @@ const PERIOD_OPTIONS: { value: TipPeriod; label: string }[] = [
   { value: "week", label: "This week" },
   { value: "month", label: "This month" },
   { value: "year", label: "This year" },
+  { value: "all", label: "All time" },
 ];
 
 const PERIOD_LABELS: Record<TipPeriod, string> = {
@@ -12,6 +13,7 @@ const PERIOD_LABELS: Record<TipPeriod, string> = {
   week: "Tips this week",
   month: "Tips this month",
   year: "Tips this year",
+  all: "Tips all time",
 };
 
 export { PERIOD_OPTIONS, PERIOD_LABELS };

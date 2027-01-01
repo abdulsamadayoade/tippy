@@ -2,30 +2,23 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { MetricCard } from "@/modules/creator/components/metric-card";
 import { TipList } from "@/modules/creator/components/tip-list";
+import { MetricCard } from "@/modules/creator/components/metric-card";
 import { formatNaira } from "@/lib/utils";
 import { SummaryBanner } from "./components/summary-banner";
 import { ShareLinkCard } from "./components/share-link-card";
-import type { Tip, TipPeriodTotals, TipSummary } from "@/types";
-import type { TipPeriod } from "./types";
+import type { TipPeriod, OverviewProps } from "./types";
 
 export function Overview({
+  hasPayableBalance,
   displayName,
   username,
   tips,
   summary,
   periodTotals,
   automaticPayoutActive,
-}: {
-  displayName: string;
-  username: string;
-  tips: Tip[];
-  summary: TipSummary;
-  periodTotals: TipPeriodTotals;
-  automaticPayoutActive: boolean;
-}) {
-  const [period, setPeriod] = useState<TipPeriod>("month");
+}: OverviewProps) {
+  const [period, setPeriod] = useState<TipPeriod>(periodTotals.month.count > 0 ? "month" : "all");
   const periodSummary = periodTotals[period];
 
   return (
@@ -46,6 +39,7 @@ export function Overview({
           automaticPayoutActive={automaticPayoutActive}
           period={period}
           onPeriodChange={setPeriod}
+          hasPayableBalance={hasPayableBalance}
         />
 
         <MetricCard label="Supporters" value={String(summary.supporters)} />

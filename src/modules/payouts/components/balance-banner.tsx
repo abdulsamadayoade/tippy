@@ -46,9 +46,9 @@ export function BalanceBanner({
           disabled={!canWithdraw}
           onClick={onWithdraw}>
           {withdrawalRequested ? (
-            <CheckIcon className="size-4" />
+            <CheckIcon className="size-4.5" />
           ) : (
-            <PayoutsIcon className="size-4" />
+            <PayoutsIcon className="size-4.5" />
           )}
           {withdrawalRequested
             ? "Withdrawal pending"

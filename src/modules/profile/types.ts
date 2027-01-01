@@ -19,10 +19,13 @@ type MonnifyClientConfig = {
 type ProfileProps = {
   creator: PublicCreator;
   viewerSignedIn: boolean;
+  viewerIsOwner: boolean;
   monnify: MonnifyClientConfig | null;
 };
 
 type Step = "form" | "success";
+
+type PaymentPhase = "idle" | "opening" | "confirming";
 
 type CheckoutResponse = {
   paymentReference: string;
@@ -39,20 +42,8 @@ type SuccessProps = {
   amount: number;
   message: string;
   receiptEmail?: string;
+  viewerSignedIn: boolean;
   reset: () => void;
-};
-
-type CheckoutPanelProps = {
-  creatorName: string;
-  creatorUsername: string;
-  creatorPhotoUrl?: string | null;
-  amount: number;
-  message: string;
-  paying: boolean;
-  error?: string;
-  onSubmit: () => void;
-  onClose: () => void;
-  closeRef?: RefObject<HTMLButtonElement | null>;
 };
 
 type PresetLabels = [string, string, string, string];
@@ -60,7 +51,7 @@ type PresetLabels = [string, string, string, string];
 type ResolvedPreset = {
   amount: number;
   label: string;
-  popular: boolean;
+  suggested: boolean;
 };
 
 export type {
@@ -68,9 +59,9 @@ export type {
   ProfileProps,
   MonnifyClientConfig,
   Step,
+  PaymentPhase,
   CheckoutResponse,
   SuccessProps,
-  CheckoutPanelProps,
   PresetLabels,
   ResolvedPreset,
 };

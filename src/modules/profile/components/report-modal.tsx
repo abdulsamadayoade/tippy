@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useState, type SubmitEvent } from "react";
-import { play } from "cuelume";
 import { isValidEmail } from "@/modules/auth/utils";
 import { Modal } from "@/components/ui/modal";
 import { Button } from "@/components/ui/button";
@@ -64,10 +63,8 @@ export function ReportPage({ username }: { username: string }) {
         throw new Error(result.message);
       }
 
-      play("success");
       setStatus("sent");
     } catch (error) {
-      play("error");
       setStatus("idle");
       setServerError(
         error instanceof Error && error.message
@@ -80,7 +77,7 @@ export function ReportPage({ username }: { username: string }) {
   return (
     <>
       <button
-        className="mx-auto mt-3 block cursor-pointer text-xs text-muted-text-2 transition-colors duration-100 hover:text-muted-text hover:underline"
+        className="cursor-pointer text-xs text-muted-text-2 transition-colors duration-100 hover:text-muted-text hover:underline"
         type="button"
         onClick={openModal}>
         Report this page
@@ -104,6 +101,7 @@ export function ReportPage({ username }: { username: string }) {
             </p>
             <Button
               className="mt-5 w-full"
+              sound="none"
               variant="secondary"
               onClick={() => setOpen(false)}>
               Close
@@ -180,12 +178,14 @@ export function ReportPage({ username }: { username: string }) {
                 <Button
                   variant="secondary"
                   className="min-h-11"
+                  sound="none"
                   disabled={status === "sending"}
                   onClick={() => setOpen(false)}>
                   Cancel
                 </Button>
                 <Button
                   className="min-h-11"
+                  sound="none"
                   type="submit"
                   loading={status === "sending"}
                   loadingText="Sending…">

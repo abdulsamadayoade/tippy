@@ -11,6 +11,11 @@ import {
   type ReactNode,
 } from "react";
 import { cn } from "@/lib/cn";
+import {
+  formatAmountInput,
+  sanitizeAmountInput,
+  wholeNaira,
+} from "@/lib/amount-input";
 
 export type AmountInputProps = Omit<
   ComponentPropsWithoutRef<"input">,
@@ -54,6 +59,7 @@ export const AmountInput = forwardRef<HTMLInputElement, AmountInputProps>(
       autoComplete = "off",
       disabled,
       required,
+      onBlur,
       "aria-describedby": ariaDescribedBy,
       ...props
     },
@@ -89,9 +95,13 @@ export const AmountInput = forwardRef<HTMLInputElement, AmountInputProps>(
     );
 
     function handleChange(raw: string) {
-      const digits = raw.replace(/\D/g, "");
-      const nextAmount = digits ? Math.min(Number(digits), max) : 0;
-      setDisplay(digits ? nextAmount.toLocaleString("en-NG") : "");
+      const typed = sanitizeAmountInput(raw);
+      const nextAmount = Math.min(wholeNaira(typed), max);
+      setDisplay(
+        nextAmount === wholeNaira(typed)
+          ? formatAmountInput(typed)
+          : formatAmount(nextAmount),
+      );
       lastEmitted.current = nextAmount;
       onValueChange(nextAmount);
     }
@@ -148,6 +158,10 @@ export const AmountInput = forwardRef<HTMLInputElement, AmountInputProps>(
             aria-errormessage={error ? errorId : undefined}
             value={display}
             onChange={(event) => handleChange(event.target.value)}
+            onBlur={(event) => {
+              setDisplay(formatAmount(value));
+              onBlur?.(event);
+            }}
             {...props}
           />
 

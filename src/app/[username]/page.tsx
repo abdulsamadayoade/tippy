@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getSession } from "@/lib/session";
+import { getSessionCreator } from "@/lib/session";
 import { Profile } from "@/modules/profile";
 import { getCreatorByUsername } from "@/modules/profile/queries";
 import type { Metadata } from "next";
@@ -48,7 +48,7 @@ export default async function Page({ params }: PageProps) {
 
   if (!tipCreator) notFound();
 
-  const session = await getSession();
+  const { session, creator: viewer } = await getSessionCreator();
 
   const monnifyApiKey = process.env.MONNIFY_API_KEY;
   const monnifyContractCode = process.env.MONNIFY_CONTRACT_CODE;
@@ -61,6 +61,7 @@ export default async function Page({ params }: PageProps) {
     <Profile
       creator={tipCreator}
       viewerSignedIn={Boolean(session)}
+      viewerIsOwner={viewer?.username === tipCreator.username}
       monnify={monnify}
     />
   );

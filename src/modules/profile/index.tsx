@@ -1,15 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import Script from "next/script";
 import { play } from "cuelume";
 import { cn } from "@/lib/cn";
 import { formatNaira } from "@/lib/utils";
 import { reportError } from "@/lib/monitoring";
 import { isValidEmail } from "@/modules/auth/utils";
-import { Modal } from "@/components/ui/modal";
 import { MAXIMUM_TIP, MINIMUM_TIP } from "@/data/constants";
-import { POPULAR_PRESET_INDEX, resolvePresets } from "./data";
+import { DEFAULT_SUGGESTED_INDEX, resolvePresets } from "./data";
 import { AnimatedNaira } from "./components/animated-naira";
 import { fireConfetti } from "./components/confetti";
 import { Button } from "@/components/ui/button";
@@ -17,18 +17,40 @@ import { TextArea } from "@/components/ui/text-area";
 import { TextInput } from "@/components/ui/text-input";
 import { AmountCustom } from "@/components/ui/amount-custom";
 import { AmountPreset } from "@/components/ui/amount-preset";
-import { Switch } from "@/components/ui/switch";
 import { Header } from "./components/header";
 import { ReportPage } from "./components/report-modal";
+import { ArrowRightIcon } from "@/components/icons/arrow-right";
+import { PlusIcon } from "@/components/icons/plus";
+import { ErrorMessage } from "@/components/elements/error-message";
+import { Logo } from "@/components/elements/logo";
 import { Secured } from "@/components/elements/secured";
-import { Nav } from "@/components/layout/nav";
-import { CheckoutPanel } from "./components/checkout-panel";
 import { Success } from "./components/success";
-import type { CheckoutResponse, Step, ProfileProps } from "./types";
+import { TopBar } from "./components/top-bar";
+import type {
+  CheckoutResponse,
+  PaymentPhase,
+  ProfileProps,
+  Step,
+} from "./types";
 
-export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
+async function waitForMonnify() {
+  for (let attempt = 0; attempt < 40 && !window.MonnifySDK; attempt++) {
+    await new Promise((resolve) => window.setTimeout(resolve, 200));
+  }
+  return window.MonnifySDK;
+}
+
+export function Profile({
+  creator,
+  viewerSignedIn,
+  viewerIsOwner,
+  monnify,
+}: ProfileProps) {
   const presets = resolvePresets(creator.tipPresets, creator.categoryName);
-  const defaultAmount = presets[POPULAR_PRESET_INDEX].amount;
+  const defaultAmount = (
+    presets.find(({ suggested }) => suggested) ??
+    presets[DEFAULT_SUGGESTED_INDEX]
+  ).amount;
   const [amount, setAmount] = useState(defaultAmount);
   // Tracked separately from the amount so typing ₦1,000 keeps the custom tile
   // selected instead of lighting up the ₦1,000 preset.
@@ -36,19 +58,17 @@ export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
   const [message, setMessage] = useState("");
   const [tipperName, setTipperName] = useState("");
   const [tipperEmail, setTipperEmail] = useState("");
-  const [anonymous, setAnonymous] = useState(false);
+  const [emailShown, setEmailShown] = useState(false);
   const [step, setStep] = useState<Step>("form");
-  const [checkoutOpen, setCheckoutOpen] = useState(false);
-  const [paying, setPaying] = useState(false);
+  const [phase, setPhase] = useState<PaymentPhase>("idle");
   const [paymentError, setPaymentError] = useState("");
-  const checkoutCloseRef = useRef<HTMLButtonElement>(null);
-  const payingRef = useRef(false);
   const confettiRef = useRef<HTMLCanvasElement>(null);
   const checkRef = useRef<HTMLSpanElement>(null);
   const [checkState, setCheckState] = useState<"out" | "in">("out");
   const amountIsValid = creator.allowCustomAmount
     ? amount >= MINIMUM_TIP && amount <= MAXIMUM_TIP
     : presets.some((preset) => preset.amount === amount);
+  const paying = phase !== "idle";
   const emailIsValid = tipperEmail.trim() === "" || isValidEmail(tipperEmail);
 
   function selectPreset(presetAmount: number) {
@@ -59,15 +79,6 @@ export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
   function changeCustomAmount(customAmount: number) {
     setCustomSelected(true);
     setAmount(customAmount);
-  }
-
-  function openCheckout() {
-    if (!amountIsValid || !emailIsValid) return;
-    setCheckoutOpen(true);
-  }
-
-  function closeCheckout() {
-    if (!payingRef.current) setCheckoutOpen(false);
   }
 
   useEffect(() => {
@@ -85,21 +96,14 @@ export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
     return () => window.cancelAnimationFrame(frame);
   }, [step]);
 
-  function releasePaying() {
-    payingRef.current = false;
-    setPaying(false);
-  }
-
   function celebrateTip() {
-    releasePaying();
-    setCheckoutOpen(false);
+    setPhase("idle");
     setStep("success");
     play("success");
   }
 
   function failTip() {
-    releasePaying();
-    play("error");
+    setPhase("idle");
     setPaymentError(
       "Your payment didn’t complete, so no tip was sent. You can try again.",
     );
@@ -130,32 +134,36 @@ export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
       await new Promise((resolve) => window.setTimeout(resolve, 2000));
     }
 
-    releasePaying();
+    setPhase("idle");
     setPaymentError(
       "We couldn’t confirm your payment yet. If you were debited, your tip will come through shortly.",
     );
   }
 
   async function submitTip() {
-    if (paying) return;
+    if (paying || !amountIsValid || !emailIsValid) return;
 
     if (!monnify) {
-      play("error");
       setPaymentError("Payments aren’t available right now. Try again later.");
       return;
     }
 
-    if (!window.MonnifySDK) {
-      play("error");
+    // Browsers only allow audio started by a tap. The success sound plays later,
+    // after the payment is confirmed, so unlock audio now with an inaudible one.
+    play("success", { volume: 0.0001 });
+
+    setPhase("opening");
+    setPaymentError("");
+
+    const monnifySdk = await waitForMonnify();
+
+    if (!monnifySdk) {
       setPaymentError(
         "We couldn’t load the secure payment window. Check your connection and try again.",
       );
+      setPhase("idle");
       return;
     }
-
-    payingRef.current = true;
-    setPaying(true);
-    setPaymentError("");
 
     let checkout: CheckoutResponse;
 
@@ -167,8 +175,8 @@ export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
           username: creator.username,
           amount,
           note: message,
-          anonymous,
-          tipperName: anonymous ? "" : tipperName,
+          anonymous: !tipperName.trim(),
+          tipperName,
           tipperEmail: tipperEmail.trim(),
         }),
       });
@@ -187,20 +195,19 @@ export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
         category: "checkout.start",
         tags: { creator: creator.username },
       });
-      play("error");
       setPaymentError(
         error instanceof Error && error.message
           ? error.message
           : "We couldn’t start your payment. Check your connection and try again.",
       );
-      releasePaying();
+      setPhase("idle");
       return;
     }
 
     // Guards the race between onComplete and the onClose that follows it.
     const settled = { current: false };
 
-    window.MonnifySDK.initialize({
+    monnifySdk.initialize({
       amount: checkout.amount,
       currency: "NGN",
       reference: checkout.paymentReference,
@@ -212,12 +219,13 @@ export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
       onComplete: () => {
         if (settled.current) return;
         settled.current = true;
+        setPhase("confirming");
         void confirmTip(checkout.paymentReference);
       },
       onClose: () => {
         if (settled.current) return;
         settled.current = true;
-        releasePaying();
+        setPhase("idle");
       },
     });
   }
@@ -228,7 +236,7 @@ export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
     setMessage("");
     setTipperName("");
     setTipperEmail("");
-    setAnonymous(false);
+    setEmailShown(false);
     setPaymentError("");
     setCheckState("out");
     setStep("form");
@@ -241,7 +249,7 @@ export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
         strategy="afterInteractive"
       />
       <div className="min-h-screen flex flex-col justify-between">
-        <Nav signedIn={viewerSignedIn} />
+        {viewerIsOwner && <TopBar />}
 
         <main className="md:min-h-screen overflow-x-hidden pt-10 flex-1 flex flex-col justify-between">
           <Header creator={creator} />
@@ -251,134 +259,143 @@ export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
               "bg-card-bg shadow-surface mx-auto w-full max-w-130",
               "mt-8 rounded-t-[18px] p-5 shadow-surface-raised",
             )}>
-            <div>
-              <h2 className="text-base font-medium text-main-heading">
-                Support {creator.displayName}
-              </h2>
-              <p className="text-ui-sm text-muted-text">
-                Choose an amount and add a note if you&apos;d like.
-              </p>
-            </div>
+            <h2 className="sr-only">Support {creator.displayName}</h2>
 
-            <div
-              className="mt-4 grid grid-cols-2 gap-2"
-              role="group"
-              aria-label="Tip amount">
-              {presets.map((preset, index) => (
-                <AmountPreset
-                  key={index}
-                  amount={preset.amount}
-                  label={preset.label}
-                  popular={preset.popular}
-                  selected={!customSelected && amount === preset.amount}
-                  onSelect={() => selectPreset(preset.amount)}
-                />
-              ))}
-              {creator.allowCustomAmount && (
-                <AmountCustom
-                  className="col-span-2"
-                  value={amount}
-                  selected={customSelected}
-                  onSelect={() => changeCustomAmount(0)}
-                  onValueChange={changeCustomAmount}
-                  max={MAXIMUM_TIP}
-                  error={
-                    customSelected && amount > 0 && amount < MINIMUM_TIP
-                      ? `Enter at least ${formatNaira(MINIMUM_TIP)}.`
-                      : undefined
-                  }
-                />
-              )}
-            </div>
-
-            <TextArea
-              containerClassName="mt-4"
-              label={`Add a note for ${creator.displayName}`}
-              visuallyHideLabel
-              showCount
-              id="tip-message"
-              name="message"
-              rows={2}
-              maxLength={140}
-              autoComplete="off"
-              value={message}
-              placeholder={`Write ${creator.displayName} a note (optional)…`}
-              onChange={(event) => setMessage(event.target.value)}
-            />
-
-            <div className="-mx-1.25 -mb-1.25" inert={anonymous}>
+            <fieldset
+              className="min-w-0 transition-opacity duration-150 disabled:opacity-60"
+              disabled={paying}>
               <div
-                className={cn(
-                  "grid transition-[grid-template-rows] duration-250 ease-(--ease-smooth) motion-reduce:transition-none",
-                  anonymous ? "grid-rows-[0fr]" : "grid-rows-[1fr]",
-                )}>
-                <div
-                  className={cn(
-                    "min-h-0 overflow-hidden transition-[opacity,filter] duration-250 ease-(--ease-smooth) motion-reduce:transition-none",
-                    anonymous ? "opacity-0 blur-[2px]" : "opacity-100 blur-none",
-                  )}>
-                  <TextInput
-                    containerClassName="mt-2.5 px-1.25 pb-1.25"
-                    label="Your name"
-                    visuallyHideLabel
-                    id="tipper-name"
-                    name="tipperName"
-                    type="text"
-                    autoComplete="name"
-                    maxLength={50}
-                    placeholder="Your name (optional)"
-                    value={tipperName}
-                    onChange={(event) => setTipperName(event.target.value)}
+                className="grid grid-cols-2 gap-2"
+                role="group"
+                aria-label="Tip amount">
+                {presets.map((preset, index) => (
+                  <AmountPreset
+                    key={index}
+                    amount={preset.amount}
+                    label={preset.label}
+                    suggested={preset.suggested}
+                    selected={!customSelected && amount === preset.amount}
+                    onSelect={() => selectPreset(preset.amount)}
                   />
-                </div>
+                ))}
+                {creator.allowCustomAmount && (
+                  <AmountCustom
+                    className="col-span-2"
+                    value={amount}
+                    selected={customSelected}
+                    onSelect={() => changeCustomAmount(0)}
+                    onValueChange={changeCustomAmount}
+                    max={MAXIMUM_TIP}
+                    error={
+                      customSelected && amount > 0 && amount < MINIMUM_TIP
+                        ? `Enter at least ${formatNaira(MINIMUM_TIP)}.`
+                        : undefined
+                    }
+                  />
+                )}
               </div>
-            </div>
 
-            <TextInput
-              containerClassName="mt-2.5"
-              label="Email for your receipt"
-              visuallyHideLabel
-              id="tipper-email"
-              name="tipperEmail"
-              type="email"
-              inputMode="email"
-              autoComplete="email"
-              spellCheck={false}
-              maxLength={254}
-              placeholder="Email for your receipt (optional)"
-              value={tipperEmail}
-              error={
-                emailIsValid
-                  ? undefined
-                  : "Enter a valid email, or leave this blank."
-              }
-              onChange={(event) => setTipperEmail(event.target.value)}
-            />
+              <TextArea
+                containerClassName="mt-4"
+                label={`Add a note for ${creator.displayName}`}
+                visuallyHideLabel
+                showCount
+                id="tip-message"
+                name="message"
+                rows={2}
+                maxLength={140}
+                autoComplete="off"
+                value={message}
+                placeholder="Leave me a little note…"
+                onChange={(event) => setMessage(event.target.value)}
+              />
 
-            <Switch
-              className="mt-3.5"
-              checked={anonymous}
-              onCheckedChange={setAnonymous}
-              label="Tip privately"
-              description={`${creator.displayName} will see “Anonymous” instead of your name`}
-            />
+              <TextInput
+                containerClassName="mt-2.5"
+                label="Name (leave blank to stay anonymous)"
+                visuallyHideLabel
+                id="tipper-name"
+                name="tipperName"
+                type="text"
+                autoComplete="name"
+                maxLength={50}
+                placeholder="Name (leave blank to stay anonymous)"
+                value={tipperName}
+                onChange={(event) => setTipperName(event.target.value)}
+              />
+
+              {emailShown ? (
+                <TextInput
+                  containerClassName="mt-2.5"
+                  label="Email for your receipt"
+                  visuallyHideLabel
+                  id="tipper-email"
+                  name="tipperEmail"
+                  type="email"
+                  inputMode="email"
+                  autoComplete="email"
+                  spellCheck={false}
+                  autoFocus
+                  maxLength={254}
+                  placeholder="Email for your receipt"
+                  value={tipperEmail}
+                  error={
+                    emailIsValid
+                      ? undefined
+                      : "Enter a valid email, or leave this blank."
+                  }
+                  onChange={(event) => setTipperEmail(event.target.value)}
+                />
+              ) : (
+                <button
+                  className="mt-1 -mb-2 flex min-h-11 cursor-pointer items-center gap-1.5 text-sm font-medium text-muted-text transition-colors duration-100 hover:text-body-text"
+                  type="button"
+                  onClick={() => setEmailShown(true)}>
+                  <PlusIcon className="size-3.5" />
+                  Get an email receipt
+                </button>
+              )}
+            </fieldset>
+
+            {paymentError && (
+              <div className="mt-4">
+                <ErrorMessage>{paymentError}</ErrorMessage>
+              </div>
+            )}
 
             <Button
-              className="w-full mt-4"
+              className={cn("w-full", !paymentError && "mt-4")}
+              sound="none"
               disabled={!amountIsValid || !emailIsValid}
-              onClick={openCheckout}>
+              loading={paying}
+              loadingText={
+                phase === "confirming"
+                  ? "Confirming your tip…"
+                  : "Opening payment…"
+              }
+              onClick={submitTip}>
               {amountIsValid ? (
                 <span className="inline-flex items-baseline gap-1">
-                  <span>Send</span>
+                  <span>Tip</span>
                   <AnimatedNaira value={amount} />
-                  <span>to {creator.displayName}</span>
                 </span>
               ) : (
                 "Enter an amount"
               )}
             </Button>
             <Secured />
-            <ReportPage username={creator.username} />
+            <div className="mt-5 flex items-center justify-between gap-3 border-t border-divider pt-4">
+              <Link
+                className="group flex items-center gap-1.5 text-xs text-muted-text transition-colors duration-150 hover:text-main-heading [&_span]:text-sm [&_svg]:size-4"
+                href="/">
+                {!viewerSignedIn && "Get your own page on"}
+                <Logo />
+                {!viewerSignedIn && (
+                  <ArrowRightIcon className="-ml-0.5 size-3! -rotate-45 max-phone-sm:hidden transition-[translate] duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" />
+                )}
+              </Link>
+              <ReportPage username={creator.username} />
+            </div>
           </section>
 
           {step === "success" && (
@@ -390,35 +407,12 @@ export function Profile({ creator, viewerSignedIn, monnify }: ProfileProps) {
               amount={amount}
               message={message}
               receiptEmail={tipperEmail.trim()}
+              viewerSignedIn={viewerSignedIn}
               reset={reset}
             />
           )}
         </main>
       </div>
-
-      <Modal
-        open={checkoutOpen}
-        onClose={closeCheckout}
-        variant="panel"
-        dismissible={!paying}
-        restoreFocus={step === "form"}
-        labelledBy="checkout-title"
-        initialFocusRef={checkoutCloseRef}
-        overlayClassName="z-40"
-        className="max-h-[calc(100dvh-24px)] w-full max-w-130 overflow-y-auto overscroll-contain rounded-t-3xl bg-card-bg px-5 pt-6 pb-[calc(24px+env(safe-area-inset-bottom))] shadow-[0_-16px_50px_-20px_rgba(0,0,0,0.3)]">
-        <CheckoutPanel
-          creatorName={creator.displayName}
-          creatorUsername={creator.username}
-          creatorPhotoUrl={creator.avatarUrl}
-          amount={amount}
-          message={message}
-          paying={paying}
-          error={paymentError}
-          onSubmit={submitTip}
-          onClose={closeCheckout}
-          closeRef={checkoutCloseRef}
-        />
-      </Modal>
     </>
   );
 }

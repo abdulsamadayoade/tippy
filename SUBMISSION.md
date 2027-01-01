@@ -10,7 +10,7 @@ Nigerian creators don't have a good way to collect support from their audience. 
 
 A claimable tip page. Supporters open the link, pick an amount (the presets adapt to the creator's category), optionally write a note and leave their name, or tip anonymously, and pay through Monnify's checkout without leaving the page.
 
-Creators get a dashboard: totals and averages by day, week, month and year, a scrollable feed of every tip with filters for notes and anonymous tips, and a payouts screen. They link a bank account, which is verified against the bank's own records before it can receive money, then withdraw any amount whenever they want. Or they flip a switch and get their whole balance automatically every Friday.
+Creators get a dashboard: totals and averages by day, week, month and year, a scrollable feed of every tip with filters for notes and anonymous tips, and a payouts screen. They link a bank account, which is verified against the bank's own records before it can receive money, then withdraw whenever they want, from ₦5,000 up. Or they flip a switch and get their whole balance automatically every Friday, with the same ₦5,000 minimum.
 
 Sign-in is a magic link by email, no passwords. There are proper terms and privacy pages. The goal was a complete product, not a checkout demo.
 

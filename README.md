@@ -9,7 +9,7 @@ Built for the Monnify hackathon.
 - Public tip page per creator: presets by category, custom amounts, notes, anonymous tipping, Monnify inline checkout
 - Dashboard with totals by day/week/month/year, an infinite tip feed with filters, and payout management
 - Bank accounts use Monnify name enquiry; creators must also pass BVN-to-bank matching before payouts
-- Withdraw any amount, or enable automatic full-balance payouts every Friday (Vercel cron)
+- Withdraw from ₦5,000, or enable automatic full-balance payouts every Friday (Vercel cron, same ₦5,000 minimum)
 - Magic-link sign in (better-auth + Resend), terms and privacy pages
 
 ## Stack

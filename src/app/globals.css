@@ -7,7 +7,6 @@
 
   --dropdown-close-dur: 150ms;
   --modal-close-dur: 150ms;
-  --panel-close-dur: 350ms;
 
   --color-primary: #49265c;
   --color-brand-ink: var(--color-primary);
@@ -270,6 +269,10 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+  }
+
+  html:has([data-floating-navigation]) {
+    scroll-padding-bottom: 6rem;
   }
 
   body {

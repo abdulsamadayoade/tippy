@@ -9,6 +9,7 @@ export function SummaryBanner({
   automaticPayoutActive,
   period,
   onPeriodChange,
+  hasPayableBalance,
 }: SummaryBannerProps) {
   return (
     <article className="creator-banner-grid col-span-full flex flex-wrap items-end justify-between gap-4 rounded-[18px] bg-primary p-6 text-white max-phone:p-5">
@@ -21,32 +22,34 @@ export function SummaryBanner({
           {count} {count === 1 ? "tip" : "tips"} received
         </span>
       </div>
-      <div className="text-right max-phone:flex max-phone:w-full max-phone:items-center max-phone:justify-between max-phone:border-t max-phone:border-white/12 max-phone:pt-3.5 max-phone:text-left">
-        <div>
-          <span className="block text-xs text-white/50">
-            {automaticPayoutActive ? "Next payout" : "Automatic payout"}
-          </span>
-          <strong className="mt-0.75 block text-sm font-medium max-phone:mt-0">
-            {automaticPayoutActive
-              ? formatDate(getNextPayoutDate(), {
+      {hasPayableBalance && (
+        <div className="text-right max-phone:flex max-phone:w-full max-phone:items-center max-phone:justify-between max-phone:border-t max-phone:border-white/12 max-phone:pt-3.5 max-phone:text-left">
+          <div>
+            <span className="block text-xs text-white/50">
+              {automaticPayoutActive ? "Next payout" : "Automatic payout"}
+            </span>
+            <strong className="mt-0.75 block text-sm font-medium max-phone:mt-0">
+              {automaticPayoutActive
+                ? formatDate(getNextPayoutDate(), {
                   weekday: "short",
                   day: "numeric",
                   month: "short",
                 })
-              : "Paused"}
-          </strong>
+                : "Paused"}
+            </strong>
+          </div>
+          <small className="mt-2 block text-xs text-white/50 max-phone:mt-0">
+            {automaticPayoutActive ? (
+              <span className="inline-flex items-center justify-end gap-1 max-phone:justify-start">
+                <span>via</span>
+                <MonnifyLogo className="h-2.5 w-auto text-white/70" />
+              </span>
+            ) : (
+              "Manage in Payouts"
+            )}
+          </small>
         </div>
-        <small className="mt-2 block text-xs text-white/50 max-phone:mt-0">
-          {automaticPayoutActive ? (
-            <span className="inline-flex items-center justify-end gap-1 max-phone:justify-start">
-              <span>via</span>
-              <MonnifyLogo className="h-2.5 w-auto text-white/70" />
-            </span>
-          ) : (
-            "Manage in Payouts"
-          )}
-        </small>
-      </div>
+      )}
     </article>
   );
 }

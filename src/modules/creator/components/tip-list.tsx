@@ -22,7 +22,7 @@ function TipListRow({ tip }: { tip: Tip }) {
         <h3 className="text-sm font-medium text-main-heading">
           {tip.anonymous ? "Anonymous" : tip.name}
         </h3>
-        {tip.note ? (
+        {tip.note && (
           <div id={noteId}>
             {expanded ? null : (
               <p className="mt-px truncate text-ui-sm leading-normal text-muted-text">
@@ -48,10 +48,6 @@ function TipListRow({ tip }: { tip: Tip }) {
               </div>
             </div>
           </div>
-        ) : (
-          <p className="mt-px truncate text-ui-sm text-muted-text-2 italic">
-            No note
-          </p>
         )}
       </div>
       <div className="shrink-0 text-right whitespace-nowrap">
@@ -91,7 +87,7 @@ function TipListRow({ tip }: { tip: Tip }) {
           </span>
         </button>
       ) : (
-        <div className="flex min-h-16 items-start gap-3 px-3.5 py-3 max-phone:px-2.5">
+        <div className="flex min-h-16 items-center gap-3 px-3.5 py-3 max-phone:px-2.5">
           {content}
         </div>
       )}

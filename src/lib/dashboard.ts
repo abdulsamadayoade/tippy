@@ -48,9 +48,9 @@ async function getTipsPage(
       tipFilterCondition(filter),
       validCursor
         ? or(
-            lt(tip.createdAt, cursorDate),
-            and(eq(tip.createdAt, cursorDate), lt(tip.id, cursor.id)),
-          )
+          lt(tip.createdAt, cursorDate),
+          and(eq(tip.createdAt, cursorDate), lt(tip.id, cursor.id)),
+        )
         : undefined,
     ),
     orderBy: [desc(tip.createdAt), desc(tip.id)],
@@ -155,6 +155,10 @@ async function getTipStats(creatorId: string): Promise<TipStats> {
         total: row.yearTotal,
         count: row.yearCount,
       },
+      all: {
+        total: row.total,
+        count: row.count,
+      },
     },
   };
 }
@@ -195,10 +199,10 @@ async function getPayoutData(creatorId: string): Promise<{
     balance,
     account: accountRow
       ? {
-          bank: accountRow.bankName,
-          accountName: accountRow.accountName,
-          accountNumber: accountRow.accountNumber,
-        }
+        bank: accountRow.bankName,
+        accountName: accountRow.accountName,
+        accountNumber: accountRow.accountNumber,
+      }
       : null,
     payouts: payoutRows.map((row) => ({
       id: row.id,
