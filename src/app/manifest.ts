@@ -8,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
     description:
       "One simple link to collect tips in naira — notes from your fans, automatic payouts to your bank every Friday.",
     id: "/",
-    start_url: "/",
+    start_url: "/overview",
     scope: "/",
     display: "standalone",
     lang: "en-NG",

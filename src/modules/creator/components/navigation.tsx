@@ -1,11 +1,10 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
 import Link from "next/link";
-import { CreatorAccountMenu } from "./account-menu";
 import { HomeTabIcon, PayoutsTabIcon, TipsTabIcon } from "./tab-icons";
-import type { CreatorAccountMenuProps } from "../types";
 
 const tabs = [
   { href: "/overview", label: "Home", id: "creator-overview-link", Icon: HomeTabIcon },
@@ -13,7 +12,7 @@ const tabs = [
   { href: "/payouts", label: "Payouts", id: "creator-payouts-link", Icon: PayoutsTabIcon },
 ] as const;
 
-export function CreatorNavigation(props: CreatorAccountMenuProps) {
+export function CreatorNavigation({ children }: { children: ReactNode }) {
   const pathname = usePathname();
 
   return (
@@ -54,7 +53,7 @@ export function CreatorNavigation(props: CreatorAccountMenuProps) {
             </Link>
           );
         })}
-        <CreatorAccountMenu {...props} />
+        {children}
       </nav>
     </>
   );
