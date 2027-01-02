@@ -28,8 +28,8 @@ export function OverviewSkeleton() {
           </div>
           <div className="text-right max-phone:flex max-phone:w-full max-phone:items-center max-phone:justify-between max-phone:border-t max-phone:border-white/12 max-phone:pt-3.5">
             <div>
-              <BannerBlock className="ml-auto h-4 w-20 max-phone:ml-0" />
-              <BannerBlock className="mt-0.75 ml-auto h-5 w-24 max-phone:mt-0 max-phone:ml-0" />
+              <BannerBlock className="ml-auto h-4 w-20 max-phone:ml-0 max-phone:h-3.5" />
+              <BannerBlock className="mt-1.75 ml-auto h-5 w-24 max-phone:mt-1 max-phone:ml-0 max-phone:h-4.5" />
             </div>
             <BannerBlock className="mt-2 ml-auto h-4 w-16 max-phone:mt-0 max-phone:ml-0" />
           </div>
