@@ -9,7 +9,7 @@ const getSession = cache(async () => {
   return auth.api.getSession({ headers: await headers() });
 });
 
-const getSessionCreator = async () => {
+const getSessionCreator = cache(async () => {
   const session = await getSession();
 
   if (!session) {
@@ -21,6 +21,6 @@ const getSessionCreator = async () => {
   });
 
   return { session, creator: creatorRow ?? null } as const;
-};
+});
 
 export { getSession, getSessionCreator };

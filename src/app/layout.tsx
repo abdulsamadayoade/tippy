@@ -1,4 +1,5 @@
 import { brand } from "@/data/brand";
+import { LAUNCH_SCREENS } from "@/data/launch-screens";
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { ThemeProvider } from "next-themes";
@@ -29,7 +30,10 @@ export const metadata: Metadata = {
     capable: true,
     title: "Tippy",
     statusBarStyle: "default",
+    startupImage: LAUNCH_SCREENS,
   },
+  // iPhones ignore launch screens without this older tag.
+  other: { "apple-mobile-web-app-capable": "yes" },
   openGraph: {
     siteName: "Tippy",
     type: "website",
