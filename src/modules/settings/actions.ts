@@ -1,11 +1,12 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { eq } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { creator } from "@/lib/db/schema";
 import { getSessionCreator } from "@/lib/session";
 import { deleteAvatarBlob, processAndUploadAvatar } from "@/lib/avatar";
+import { publicCreatorTag } from "@/modules/profile/queries";
 import { profileSchema, presetsSchema } from "./schema";
 import type { TipPreset } from "@/types";
 import type { PresetFormErrors, ProfileFormErrors } from "./types";
@@ -18,6 +19,7 @@ function pgErrorCode(error: unknown): string | undefined {
 }
 
 function revalidateTipPage(username: string) {
+  updateTag(publicCreatorTag(username));
   revalidatePath("/settings");
   revalidatePath(`/${username}`);
 }
@@ -174,8 +176,7 @@ export async function changeAvatar(
   revalidatePath("/overview");
   revalidatePath("/tips");
   revalidatePath("/payouts");
-  revalidatePath("/settings");
-  revalidatePath(`/${sessionCreator.username}`);
+  revalidateTipPage(sessionCreator.username);
 
   return {};
 }

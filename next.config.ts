@@ -3,6 +3,20 @@ import { withSentryConfig } from "@sentry/nextjs";
 
 const nextConfig: NextConfig = {
   devIndicators: false,
+  async rewrites() {
+    return {
+      beforeFiles: [
+        "better-auth.session_token",
+        "__Secure-better-auth.session_token",
+      ].map((key) => ({
+        source: "/",
+        has: [{ type: "cookie" as const, key }],
+        destination: "/signed-in",
+      })),
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   async headers() {
     return [
       {

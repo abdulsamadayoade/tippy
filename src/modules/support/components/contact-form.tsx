@@ -7,8 +7,7 @@ import { TextInput } from "@/components/ui/text-input";
 import { TextArea } from "@/components/ui/text-area";
 import { Select } from "@/components/ui/select";
 import { ErrorMessage } from "@/components/elements/error-message";
-import { getErrorMessage } from "@/lib/utils";
-import { isValidEmail } from "@/modules/auth/utils";
+import { getErrorMessage, isValidEmail } from "@/lib/utils";
 import { TOPICS } from "../data";
 
 export function ContactForm() {

@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { authClient } from "@/lib/auth-client";
 import { Button, ButtonLink } from "../ui/button";
 import { SoundToggle } from "../ui/sound-toggle";
 import { ThemeToggle } from "../ui/theme-toggle";
@@ -58,8 +57,8 @@ function SignOutButton() {
     if (signingOut) return;
     setSigningOut(true);
 
-    const { error } = await authClient
-      .signOut()
+    const { error } = await import("@/lib/auth-client")
+      .then(({ authClient }) => authClient.signOut())
       .catch(() => ({ error: true }));
     if (error) {
       setSigningOut(false);

@@ -59,6 +59,10 @@ function getErrorMessage(error: unknown, fallback: string) {
     : fallback;
 }
 
+function isValidEmail(value: string) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+}
+
 export {
   getErrorMessage,
   formatNaira,
@@ -66,4 +70,5 @@ export {
   formatDate,
   formatRelativeTime,
   getNextPayoutDate,
+  isValidEmail,
 };

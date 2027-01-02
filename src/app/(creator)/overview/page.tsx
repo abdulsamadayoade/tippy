@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { Overview } from "@/modules/overview";
 import { getPayoutData, getTipStats, getTipsPage } from "@/lib/dashboard";
 import { getSessionCreator } from "@/lib/session";
-import { OVERVIEW_RECENT_TIPS, MINIMUM_WITHDRAWAL } from "@/data/constants";
+import { OVERVIEW_RECENT_TIPS, MINIMUM_AUTO_PAYOUT } from "@/data/constants";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -24,7 +24,7 @@ export default async function OverviewPage() {
 
   return (
     <Overview
-      hasPayableBalance={payoutData.balance >= MINIMUM_WITHDRAWAL}
+      hasPayableBalance={payoutData.balance >= MINIMUM_AUTO_PAYOUT}
       displayName={creator.displayName}
       username={creator.username}
       avatarUrl={creator.avatarUrl}

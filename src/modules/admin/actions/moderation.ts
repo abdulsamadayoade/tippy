@@ -1,10 +1,12 @@
 "use server";
 
+import { updateTag } from "next/cache";
 import { eq } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { reportError } from "@/lib/monitoring";
 import { creator } from "@/lib/db/schema";
 import { writeAudit } from "@/lib/audit";
+import { publicCreatorTag } from "@/modules/profile/queries";
 import { moderationSchema } from "../schema";
 import {
   auditFields,
@@ -51,14 +53,14 @@ async function setModerationState(
             };
 
   try {
-    const changed = await db.transaction(async (tx) => {
+    const username = await db.transaction(async (tx) => {
       const [row] = await tx
         .update(creator)
         .set(update)
         .where(eq(creator.id, creatorId))
         .returning({ id: creator.id, username: creator.username });
 
-      if (!row) return false;
+      if (!row) return null;
 
       await writeAudit(tx, {
         ...auditFields(context),
@@ -67,10 +69,11 @@ async function setModerationState(
         targetId: creatorId,
         details: { username: row.username, reason },
       });
-      return true;
+      return row.username;
     });
 
-    if (!changed) return { error: "Creator not found." };
+    if (!username) return { error: "Creator not found." };
+    updateTag(publicCreatorTag(username));
   } catch (error) {
     reportError(error, {
       category: "admin.action",

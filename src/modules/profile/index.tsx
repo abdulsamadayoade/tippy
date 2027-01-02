@@ -5,9 +5,7 @@ import Link from "next/link";
 import Script from "next/script";
 import { play } from "cuelume";
 import { cn } from "@/lib/cn";
-import { formatNaira, getErrorMessage } from "@/lib/utils";
-import { reportError } from "@/lib/monitoring";
-import { isValidEmail } from "@/modules/auth/utils";
+import { formatNaira, getErrorMessage, isValidEmail } from "@/lib/utils";
 import { MAXIMUM_TIP, MINIMUM_TIP } from "@/data/constants";
 import { DEFAULT_SUGGESTED_INDEX, resolvePresets } from "./data";
 import { AnimatedNaira } from "./components/animated-naira";
@@ -191,10 +189,12 @@ export function Profile({
 
       checkout = result;
     } catch (error) {
-      reportError(error, {
-        category: "checkout.start",
-        tags: { creator: creator.username },
-      });
+      void import("@/lib/sentry-client").then(({ reportError }) =>
+        reportError(error, {
+          category: "checkout.start",
+          tags: { creator: creator.username },
+        }),
+      );
       setPaymentError(
         getErrorMessage(
           error,

@@ -3,6 +3,7 @@ import { getPayoutEnvironment } from "@/lib/payout-config";
 import { Payouts } from "@/modules/payouts";
 import { getPayoutData } from "@/lib/dashboard";
 import { reconcileStalePayouts } from "@/lib/payouts";
+import { reportError } from "@/lib/monitoring";
 import { getSessionCreator } from "@/lib/session";
 import type { Metadata } from "next";
 
@@ -18,10 +19,13 @@ export default async function PayoutsPage() {
   if (!session) redirect("/login");
   if (!creator) redirect("/onboarding");
 
-  await reconcileStalePayouts(creator.id);
-
   const { balance, account, payouts, identityVerified, destination } =
     await getPayoutData(creator.id);
+
+  const payoutsChanged = reconcileStalePayouts(creator.id).catch((error) => {
+    reportError(error, { category: "payout.reconciliation" });
+    return false;
+  });
 
   return (
     <Payouts
@@ -37,6 +41,7 @@ export default async function PayoutsPage() {
       account={account}
       autoPayout={creator.autoPayout}
       payouts={payouts}
+      payoutsChanged={payoutsChanged}
     />
   );
 }

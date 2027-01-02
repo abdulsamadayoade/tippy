@@ -8,6 +8,7 @@ import {
 import { reportError } from "@/lib/monitoring";
 
 const SANDBOX_BASE_URL = "https://sandbox.monnify.com";
+export const STATUS_CHECK_TIMEOUT_MS = 15_000;
 
 type MonnifyEnvelope<Body> = {
   requestSuccessful?: boolean;
@@ -90,7 +91,7 @@ export function isMonnifySandbox() {
 
 let cachedToken: { value: string; expiresAt: number } | null = null;
 
-async function getAccessToken() {
+async function getAccessToken(signal?: AbortSignal | null) {
   if (cachedToken && Date.now() < cachedToken.expiresAt) {
     return cachedToken.value;
   }
@@ -101,6 +102,7 @@ async function getAccessToken() {
     method: "POST",
     headers: { Authorization: `Basic ${credentials}` },
     cache: "no-store",
+    signal,
   });
 
   if (!response.ok) {
@@ -146,7 +148,7 @@ async function monnifyFetch(path: string, init: RequestInit = {}) {
       ...init,
       headers: {
         ...init.headers,
-        Authorization: `Bearer ${await getAccessToken()}`,
+        Authorization: `Bearer ${await getAccessToken(init.signal)}`,
       },
       cache: "no-store",
     });
@@ -243,9 +245,11 @@ export async function validateBankAccount(
 
 export async function getTransferByReference(
   reference: string,
+  signal?: AbortSignal,
 ): Promise<MonnifyTransfer | null> {
   const response = await monnifyFetch(
     `/api/v2/disbursements/single/summary?reference=${encodeURIComponent(reference)}`,
+    { signal },
   );
 
   if (response.status === 404) return null;
@@ -258,6 +262,7 @@ export async function getTransferByReference(
     totalFee?: number;
     completedOn?: string | null;
   }>(response);
+  signal?.throwIfAborted();
 
   if (!response.ok || !payload?.requestSuccessful) {
     const message = payload?.responseMessage ?? "";
@@ -430,8 +435,8 @@ export async function verifyBvnAccount(input: {
     const reference = body?.transactionReference ?? body?.reference;
     const safeReference =
       typeof reference === "string" &&
-      /^[A-Za-z0-9_-]{1,100}$/.test(reference) &&
-      !/\d{11}/.test(reference)
+        /^[A-Za-z0-9_-]{1,100}$/.test(reference) &&
+        !/\d{11}/.test(reference)
         ? reference
         : null;
     return {

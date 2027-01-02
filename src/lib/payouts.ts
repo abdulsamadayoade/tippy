@@ -2,7 +2,11 @@ import { and, eq, inArray, lt, or, isNull, asc, sql } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { bankAccount, creator, payout } from "@/lib/db/schema";
 import { computeAvailableBalance } from "@/lib/ledger";
-import { getTransferByReference, initiateTransfer } from "@/lib/monnify";
+import {
+  getTransferByReference,
+  initiateTransfer,
+  STATUS_CHECK_TIMEOUT_MS,
+} from "@/lib/monnify";
 import {
   getMonnifyPayoutFee,
   quotePayoutFromBalance,
@@ -17,7 +21,7 @@ import { isAccountVerified } from "@/lib/identity-verification";
 import { notifyPayoutPaid } from "@/lib/notifications";
 import { reportError, reportWarning } from "@/lib/monitoring";
 import { formatNaira } from "@/lib/utils";
-import { MINIMUM_WITHDRAWAL } from "@/data/constants";
+import { MINIMUM_AUTO_PAYOUT, MINIMUM_WITHDRAWAL } from "@/data/constants";
 
 const OPEN_STATUSES = ["pending", "processing"] as const;
 const STALE_AFTER_MS = 90_000;
@@ -253,17 +257,17 @@ export async function recordPayoutOutcome(
             : {}),
           ...(paidNow
             ? {
-                paidAt: Number.isNaN(completedOn.getTime())
-                  ? new Date()
-                  : completedOn,
-              }
+              paidAt: Number.isNaN(completedOn.getTime())
+                ? new Date()
+                : completedOn,
+            }
             : {}),
           ...(open && status === "failed"
             ? {
-                failureReason:
-                  outcome.failureReason?.slice(0, 500) ??
-                  "The transfer failed.",
-              }
+              failureReason:
+                outcome.failureReason?.slice(0, 500) ??
+                "The transfer failed.",
+            }
             : {}),
         })
         .where(eq(payout.id, row.id));
@@ -329,7 +333,12 @@ export async function reconcilePayoutWithMonnify(
     return row.status;
   if (row.status === "paid" && row.actualProviderFeeAmount !== null)
     return row.status;
-  const transfer = await getTransferByReference(paymentReference);
+
+  const transfer = await getTransferByReference(
+    paymentReference,
+    AbortSignal.timeout(STATUS_CHECK_TIMEOUT_MS),
+  );
+
   if (!transfer) {
     if (
       row.status === "pending" &&
@@ -368,7 +377,10 @@ export async function reconcilePayoutWithMonnify(
   });
 }
 
-export async function reconcileStalePayouts(creatorId: string): Promise<void> {
+/** Returns whether any payout changed status. */
+export async function reconcileStalePayouts(
+  creatorId: string,
+): Promise<boolean> {
   const stale = await db.query.payout.findMany({
     where: and(
       eq(payout.creatorId, creatorId),
@@ -385,21 +397,28 @@ export async function reconcileStalePayouts(creatorId: string): Promise<void> {
         ),
       ),
     ),
-    columns: { paymentReference: true },
+    columns: { paymentReference: true, status: true },
     orderBy: [asc(payout.updatedAt)],
     limit: 10,
   });
 
+  let changed = false;
+
   for (const row of stale) {
     try {
-      await reconcilePayoutWithMonnify(row.paymentReference);
+      const status = await reconcilePayoutWithMonnify(row.paymentReference);
+      if (status !== "unknown" && status !== row.status) changed = true;
     } catch (error) {
       reportError(error, {
         category: "payout.reconciliation",
         extra: { paymentReference: row.paymentReference },
       });
+      // Monnify isn't answering, so the rest would wait just as long.
+      if (error instanceof Error && error.name === "TimeoutError") break;
     }
   }
+
+  return changed;
 }
 
 export async function runAutoPayouts(): Promise<
@@ -433,7 +452,7 @@ export async function runAutoPayouts(): Promise<
   for (const { creatorId } of candidates) {
     try {
       const balance = await computeAvailableBalance(db, creatorId);
-      if (balance < MINIMUM_WITHDRAWAL) continue;
+      if (balance < MINIMUM_AUTO_PAYOUT) continue;
 
       const created = await createPendingPayout(creatorId, balance);
 

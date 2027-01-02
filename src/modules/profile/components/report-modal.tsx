@@ -1,8 +1,7 @@
 "use client";
 
 import { useId, useState, type SubmitEvent } from "react";
-import { getErrorMessage } from "@/lib/utils";
-import { isValidEmail } from "@/modules/auth/utils";
+import { getErrorMessage, isValidEmail } from "@/lib/utils";
 import { Modal } from "@/components/ui/modal";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";

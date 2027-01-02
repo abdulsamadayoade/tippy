@@ -24,7 +24,7 @@ const terms: LegalSection[] = [
   {
     heading: "Payouts",
     paragraphs: [
-      "Settled tips build up your available balance. Once it reaches ₦5,000 and your BVN has been verified against your payout bank account, you can withdraw or enable full-balance payouts every Friday. Changing your bank account requires a new identity check. Automatic payouts wait until your account is eligible. If a payment behind your balance is reversed or found to be fraudulent, we may adjust your balance to match.",
+      "Settled tips build up your available balance. Once it reaches ₦1,000 and your BVN has been verified against your payout bank account, you can withdraw. With automatic payouts on, we send your full balance every Friday once it reaches ₦5,000. Changing your bank account requires a new identity check. Automatic payouts wait until your account is eligible. If a payment behind your balance is reversed or found to be fraudulent, we may adjust your balance to match.",
     ],
   },
   {

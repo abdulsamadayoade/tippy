@@ -1,11 +1,13 @@
 "use server";
 
+import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { eq } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { creator } from "@/lib/db/schema";
 import { deleteAvatarBlob, processAndUploadAvatar } from "@/lib/avatar";
 import { getSessionCreator } from "@/lib/session";
+import { publicCreatorTag } from "@/modules/profile/queries";
 import { onboardingSchema, usernameSchema } from "./schema";
 import type { OnboardingError } from "./types";
 
@@ -100,5 +102,6 @@ export async function completeOnboarding(
     throw error;
   }
 
+  updateTag(publicCreatorTag(parsed.data.username));
   redirect("/overview");
 }

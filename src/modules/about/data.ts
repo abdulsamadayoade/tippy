@@ -1,7 +1,7 @@
 import { InstagramIcon } from "@/components/icons/instagram";
 import { WhatsAppIcon } from "@/components/icons/whatsapp";
 import { XIcon } from "@/components/icons/x";
-import { MINIMUM_WITHDRAWAL } from "@/data/constants";
+import { MINIMUM_AUTO_PAYOUT, MINIMUM_WITHDRAWAL } from "@/data/constants";
 import { formatNaira } from "@/lib/utils";
 
 const steps = [
@@ -15,7 +15,7 @@ const steps = [
   },
   {
     title: "Receive it in naira",
-    body: `Once your available balance reaches ${formatNaira(MINIMUM_WITHDRAWAL)} and your payout account is verified, withdraw to your Nigerian bank account or enable automatic Friday payouts.`,
+    body: `Once your available balance reaches ${formatNaira(MINIMUM_WITHDRAWAL)} and your payout account is verified, you can withdraw to your Nigerian bank account. Automatic Friday payouts start from ${formatNaira(MINIMUM_AUTO_PAYOUT)}.`,
   },
 ];
 

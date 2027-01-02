@@ -1,7 +1,6 @@
 "use client";
 
 import { brand } from "@/data/brand";
-import * as Sentry from "@sentry/nextjs";
 import { useEffect } from "react";
 
 export default function GlobalError({
@@ -12,7 +11,9 @@ export default function GlobalError({
   reset: () => void;
 }) {
   useEffect(() => {
-    Sentry.captureException(error);
+    void import("@/lib/sentry-client").then(({ captureException }) =>
+      captureException(error),
+    );
   }, [error]);
 
   return (

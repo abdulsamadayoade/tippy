@@ -7,10 +7,6 @@ function inboxUrl(email: string) {
   return INBOX_PROVIDERS[domain] ?? null;
 }
 
-function isValidEmail(value: string) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
-}
-
 async function requestMagicLink(email: string, claimUsername?: string | null) {
   const onboardingUrl = claimUsername
     ? `/onboarding?username=${encodeURIComponent(claimUsername)}`
@@ -55,4 +51,4 @@ async function signInWithGoogle({
   return error ? "We couldn’t continue with Google. Try again." : null;
 }
 
-export { inboxUrl, isValidEmail, requestMagicLink, signInWithGoogle };
+export { inboxUrl, requestMagicLink, signInWithGoogle };

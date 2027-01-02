@@ -1,6 +1,6 @@
 import { CheckIcon } from "@/components/icons/check";
 import { PayoutsIcon } from "@/components/icons/payouts";
-import { MINIMUM_WITHDRAWAL } from "@/data/constants";
+import { MINIMUM_AUTO_PAYOUT, MINIMUM_WITHDRAWAL } from "@/data/constants";
 import { formatDate, formatNaira, getNextPayoutDate } from "@/lib/utils";
 import type { BalanceBannerProps } from "../types";
 
@@ -32,8 +32,8 @@ export function BalanceBanner({
           {blockedReason
             ? blockedReason
             : hasAccount && autoPayout
-              ? `Next automatic payout · ${nextPayoutDate} · min ${formatNaira(MINIMUM_WITHDRAWAL)}`
-              : `Automatic payouts are off · min ${formatNaira(MINIMUM_WITHDRAWAL)}`}
+              ? `Next automatic payout · ${nextPayoutDate} · min ${formatNaira(MINIMUM_AUTO_PAYOUT)}`
+              : `Automatic payouts are off · withdraw from ${formatNaira(MINIMUM_WITHDRAWAL)}`}
         </small>
       </div>
       {hasAccount && (

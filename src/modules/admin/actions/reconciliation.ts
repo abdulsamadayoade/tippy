@@ -12,6 +12,7 @@ import {
 import {
   getTransactionByPaymentReference,
   getTransferByReference,
+  STATUS_CHECK_TIMEOUT_MS,
   type MonnifyTransaction,
   type MonnifyTransfer,
 } from "@/lib/monnify";
@@ -101,7 +102,12 @@ export async function fetchProviderStateAction(
     if (kind === "tip") {
       return { transaction: await getTransactionByPaymentReference(reference) };
     }
-    return { transfer: await getTransferByReference(reference) };
+    return {
+      transfer: await getTransferByReference(
+        reference,
+        AbortSignal.timeout(STATUS_CHECK_TIMEOUT_MS),
+      ),
+    };
   } catch (error) {
     reportError(error, {
       category: "admin.action",

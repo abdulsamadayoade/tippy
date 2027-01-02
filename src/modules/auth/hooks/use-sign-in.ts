@@ -3,12 +3,8 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { play } from "cuelume";
-import {
-  inboxUrl,
-  isValidEmail,
-  requestMagicLink,
-  signInWithGoogle,
-} from "../utils";
+import { isValidEmail } from "@/lib/utils";
+import { inboxUrl, requestMagicLink, signInWithGoogle } from "../utils";
 import { CONNECTION_ERROR } from "@/data/constants";
 import { RESEND_SECONDS } from "../data";
 

@@ -12,6 +12,7 @@ type PayoutsProps = {
   account: BankAccount | null;
   autoPayout: boolean;
   payouts: Payout[];
+  payoutsChanged: Promise<boolean>;
 };
 
 type BalanceBannerProps = {

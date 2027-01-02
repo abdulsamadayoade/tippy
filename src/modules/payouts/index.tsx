@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { BalanceBanner } from "./components/balance-banner";
 import { PastPayouts } from "./components/past-payouts";
 import { PayoutAccountCard } from "./components/payout-account-card";
@@ -18,8 +19,26 @@ export function Payouts({
   environment,
   destination,
   payoutBlockReason,
+  payoutsChanged,
 }: PayoutsProps) {
+  const router = useRouter();
   const [withdrawOpen, setWithdrawOpen] = useState(false);
+
+  useEffect(() => {
+    let left = false;
+
+    // Promises sent from the server can't be chained with .catch().
+    payoutsChanged.then(
+      (changed) => {
+        if (changed && !left) router.refresh();
+      },
+      () => undefined,
+    );
+
+    return () => {
+      left = true;
+    };
+  }, [payoutsChanged, router]);
 
   const destinationKey = `${destination?.id ?? "none"}:${destination?.revision ?? 0}:${environment}`;
   const blockedReason =

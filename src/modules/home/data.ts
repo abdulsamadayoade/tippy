@@ -1,7 +1,7 @@
 import { AutomaticPayoutsIcon } from "@/components/icons/automatic-payouts";
 import { FanNotesIcon } from "@/components/icons/fan-notes";
 import { PersonalLinkIcon } from "@/components/icons/personal-link";
-import { MINIMUM_WITHDRAWAL } from "@/data/constants";
+import { MINIMUM_AUTO_PAYOUT, MINIMUM_WITHDRAWAL } from "@/data/constants";
 import { formatNaira } from "@/lib/utils";
 
 const features = [
@@ -13,7 +13,7 @@ const features = [
   {
     icon: AutomaticPayoutsIcon,
     title: "Automatic payouts",
-    body: "Money lands in your bank automatically every Friday. Need it sooner? You can withdraw anytime.",
+    body: `Your balance goes to your bank every Friday once it reaches ${formatNaira(MINIMUM_AUTO_PAYOUT)}. Need it sooner? Withdraw any day, from ${formatNaira(MINIMUM_WITHDRAWAL)}.`,
   },
   {
     icon: FanNotesIcon,
@@ -56,7 +56,7 @@ const faqItems = [
   },
   {
     question: "How and when can creators withdraw their money?",
-    answer: `Once you've linked a Nigerian bank account and completed verification, you can withdraw anytime your available balance reaches ${formatNaira(MINIMUM_WITHDRAWAL)}. You can also turn on automatic payouts and have your eligible balance sent to your bank every Friday.`,
+    answer: `Once you've linked a Nigerian bank account and completed verification, you can withdraw any day, from ${formatNaira(MINIMUM_WITHDRAWAL)}. With automatic payouts on, we also send your full balance to your bank every Friday once it reaches ${formatNaira(MINIMUM_AUTO_PAYOUT)}.`,
   },
   {
     question: "Will I receive a payment receipt?",
